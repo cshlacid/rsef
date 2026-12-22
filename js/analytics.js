@@ -7,7 +7,8 @@ const SITE = 'rsef.net';
 const KEY = 'rsef.analytics'; // 'yes' or 'no', once the visitor has chosen
 
 let id = '';
-let running = false;
+let running = false; // the visitor may be counted
+let ready = false; // Google's script has started
 let redraw = () => {}; // brings the footer line up to date
 let page = null; // the page on screen, sent as soon as counting starts
 
@@ -33,15 +34,31 @@ function gtag() {
 function run() {
   if (running) return;
   running = true;
-  window[`ga-disable-${id}`] = false;
+  if (ready) return release();
   if (!window.dataLayer) {
+    // On starting, Google's script always reports a visit to the bare address, even with
+    // send_page_view off. Its own off switch holds that back, so each visit is counted once.
+    window[`ga-disable-${id}`] = true;
     window.dataLayer = [];
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
-    document.head.append(h('script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${id}` }));
+    const onload = () => setTimeout(() => {
+      ready = true;
+      if (running) release();
+    }, 300);
+    document.head.append(h('script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${id}`, onload }));
   }
-  if (page) gtag('event', 'page_view', page);
+}
+
+function release() {
+  window[`ga-disable-${id}`] = false;
+  if (page) sendPage();
+}
+
+function sendPage() {
+  gtag('set', page); // later events belong to this page too
+  gtag('event', 'page_view');
 }
 
 function stop() {
@@ -72,11 +89,11 @@ export function startAnalytics(useId = ID, host = location.hostname, zone = Intl
 
 export function countPage(hash) {
   page = { page_title: document.title, page_location: location.origin + pathOf(hash) + location.search };
-  if (running) gtag('event', 'page_view', page);
+  if (running && ready) sendPage();
 }
 
 export function count(name, details) {
-  if (running) gtag('event', name, details);
+  if (running && ready) gtag('event', name, details);
 }
 
 /** A line for the footer, with a switch. Absent while analytics isn't set up. */
