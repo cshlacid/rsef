@@ -2,22 +2,22 @@ import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
-import { LESSONS, LETTERS, WORDS, knownAt, bottomsAt, CHART, FAMILIES, VOWEL_ROWS, GUESSES, LAB, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, LOAN_HINTS, CONTRASTS, CUES, UNCLEAR_START, SCENES, LOOKS, FACES, DOUBLE_BOTTOMS, wordsWith } from '../js/lessons.en.js';
-import { RECORDINGS, sharedVoices } from '../js/audio.js';
-import { EXTRA_WORDS, LISTEN_WORDS } from '../js/words.en.js';
+import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { STROKES } from '../js/strokes.js';
-import { faceBlocks } from '../js/faces.js';
+import { FACES, faceBlocks } from '../js/faces.js';
 import { speakers, sourcePage } from '../js/credits.js';
+
+const COURSES = {};
+for (const lang of ['en', 'es'])
+  COURSES[lang] = {
+    ...(await import(`../js/lessons.${lang}.js`)), ...(await import(`../js/words.${lang}.js`)), ...(await import(`../js/text.${lang}.js`)),
+  };
 
 test('split and join are inverses for every block', () => {
   for (let c = 0xac00; c <= 0xd7a3; c++) {
     const s = String.fromCharCode(c);
     assert.equal(join(...split(s)), s);
   }
-});
-
-test('typing the letters of any course word rebuilds it', () => {
-  for (const w of Object.keys(WORDS)) assert.equal(compose(letters(w)), w);
 });
 
 test('compose shows loose letters while typing', () => {
@@ -32,90 +32,8 @@ test('homophones share a sound key; different sounds do not', () => {
   for (const [a, b] of [['코', '고'], ['너', '노'], ['산', '상']]) assert.notEqual(soundKey(a), soundKey(b));
 });
 
-for (const l of LESSONS) {
-  const known = knownAt(l.id);
-  test(`lesson ${l.id} is teachable`, () => {
-    for (const j of l.fresh) {
-      assert.ok(LETTERS[j], `${j} has a hint`);
-      assert.ok(l.words.some((w) => letters(w.ko).includes(j)), `${j} appears in a word`);
-    }
-    const bottoms = bottomsAt(l.id);
-    for (const { ko } of l.words) {
-      for (const j of letters(ko)) assert.ok(known.has(j) || (l.clusters && CLUSTERS[j]), `${ko}: ${j} is taught`);
-      for (const s of ko) {
-        const coda = split(s)[2];
-        if (coda) assert.ok(bottoms.has(coda) || (l.clusters && CLUSTERS[coda]), `${ko}: bottom ${coda} is taught`);
-      }
-      assert.ok(RECORDINGS[ko]?.length, `${ko} has a recording`);
-      const wrong = nearMisses(ko, known, bottoms);
-      assert.ok(wrong.length >= 2, `${ko} has enough wrong answers (${wrong})`);
-      for (const w of wrong) assert.notEqual(soundKey(w), soundKey(ko));
-    }
-  });
-}
-
 test('firstDifference names the confused letter', () => {
   assert.deepEqual(firstDifference('나무', '나모'), { want: 'ㅜ', got: 'ㅗ' });
-});
-
-test('plain and puffed letters are offered against each other', () => {
-  const misses = nearMisses('코', knownAt(6), bottomsAt(6));
-  assert.ok(misses.includes('고'));
-  assert.ok(samePlace(firstDifference('코', '고')));
-  assert.ok(!samePlace(firstDifference('코', '카')));
-});
-
-test('the chart shows all 40 letters once, each with a hint', () => {
-  const all = CHART.flatMap((r) => [...r.letters]);
-  assert.deepEqual([...all].sort(), [...ONSETS, ...VOWELS].sort());
-  for (const j of all) assert.ok(LETTERS[j], j);
-});
-
-test('the principles page covers every consonant once and only uses real letters', () => {
-  assert.deepEqual(FAMILIES.flatMap((r) => [...r.letters]).sort(), [...ONSETS].sort());
-  for (const j of VOWEL_ROWS.flatMap((r) => [...r.letters])) assert.ok(VOWELS.includes(j));
-  for (const g of GUESSES) assert.ok(g.options.includes(g.answer) && (!g.hear || RECORDINGS[g.hear]));
-});
-
-test('the block lab hides enough recorded words to be worth exploring', () => {
-  const words = [...LAB.onsets].flatMap((o) => [...LAB.vowels].flatMap((v) => ['', ...LAB.codas].map((c) => join(o, v, c)))).filter((s) => WORDS[s]);
-  assert.ok(words.length >= 10, words.join(' '));
-});
-
-test('letters we call identical really are treated as identical by the quizzes', () => {
-  for (const { bottom, words } of SAME_SOUND) {
-    const spell = (j) => (bottom ? join('ㅇ', 'ㅗ', j) : join('ㅇ', j));
-    assert.equal(new Set(Object.keys(words).map((j) => soundKey(spell(j)))).size, 1, Object.keys(words).join(''));
-  }
-  for (const { words } of STILL_DIFFERENT) {
-    const row = Object.keys(words), spell = (j) => (VOWELS.includes(j) ? join('ㅇ', j) : join(j, 'ㅗ'));
-    assert.equal(new Set(row.map((j) => soundKey(spell(j)))).size, row.length, row.join(''));
-  }
-});
-
-test('every letter in a sound group has recorded examples that contain it in the right place', () => {
-  for (const { bottom, words } of [...SAME_SOUND, ...STILL_DIFFERENT])
-    for (const [j, list] of Object.entries(words)) {
-      assert.ok(list.length, j);
-      for (const w of list) {
-        assert.ok(RECORDINGS[w]?.length, `${w} has a recording`);
-        const parts = [...w].map(split);
-        assert.ok(parts.some(([o, v, c]) => (bottom ? c === j : o === j || v === j)), `${w} shows ${j}`);
-      }
-    }
-  const bottoms = SAME_SOUND.filter((g) => g.bottom).flatMap((g) => Object.keys(g.words));
-  assert.deepEqual([...bottoms].sort(), [...'ㄱㄲㄷㅂㅅㅆㅈㅊㅋㅌㅍㅎ'].sort(), 'every bottom letter except the ones that keep their sound');
-});
-
-test('every letter in the chart can be heard', () => {
-  for (const j of CHART.flatMap((r) => [...r.letters])) assert.ok(wordsWith(j).some((w) => RECORDINGS[w.ko]?.length), j);
-});
-
-test('listening-only words are recorded and never reach a quiz', () => {
-  for (const [w] of LISTEN_WORDS) {
-    assert.ok(RECORDINGS[w]?.length, w);
-    assert.equal(WORDS[w].lesson, Infinity, w);
-  }
 });
 
 test('every recording has a speaker, a known licence and a source page', () => {
@@ -126,104 +44,15 @@ test('every recording has a speaker, a known licence and a source page', () => {
   }
 });
 
-test('extra words are recorded, readable, quizzable and spelled as they sound', () => {
-  const list = EXTRA_WORDS.map(([w]) => w);
-  assert.equal(new Set(list).size, list.length, 'no duplicates');
-  for (const w of list) {
-    const { lesson } = WORDS[w];
-    assert.ok(RECORDINGS[w]?.length, `${w} has a recording`);
-    assert.ok(letters(w).every((j) => knownAt(12).has(j)), w);
-    assert.ok(nearMisses(w, knownAt(lesson), bottomsAt(lesson)).length >= 2, `${w} has wrong answers`);
-    const parts = [...w].map(split);
-    parts.slice(0, -1).forEach(([, , coda], i) => {
-      const onset = parts[i + 1][0];
-      if (!coda) return;
-      assert.ok('ㄴㅁㅇㄹ'.includes(coda), `${w}: a caught stop inside a word changes sound`);
-      if (coda !== 'ㅇ') assert.ok(!'ㅇㅎ'.includes(onset), `${w}: ${coda} would carry over`);
-      assert.ok(!['ㄴㄹ', 'ㄹㄴ', 'ㅁㄹ', 'ㅇㄹ'].includes(coda + onset), `${w}: ${coda}${onset} changes sound`);
-    });
-  }
-});
-
-test('English sounds that share a letter have recorded borrowed words using that letter', () => {
-  for (const { letter, words } of SHARED_LETTER)
-    for (const w of Object.values(words).flat()) {
-      assert.ok(RECORDINGS[w]?.length, `${w} has a recording`);
-      assert.ok(WORDS[w].loan, `${w} is a borrowed word`);
-      if (letter) assert.ok(letters(w).includes(letter), `${w} shows ${letter}`);
-    }
-  for (const j of Object.keys(LOAN_HINTS)) assert.ok(SHARED_LETTER.some((g) => g.letter === j), j);
-});
-
-test('bottom letters slide into an empty seat, and only there', () => {
-  for (const [w, said] of [['음악', '으막'], ['일요일', '이료일'], ['한국어', '한구거'], ['할아버지', '하라버지'], ['중국어', '중구거'], ['안녕', '안녕'], ['강아지', '강아지']])
-    assert.equal(linked(w), said);
-  for (const { ko, said } of LESSONS.find((l) => l.linking).words) {
-    assert.ok(slides(ko).length, ko);
-    assert.equal(new Set([said, linked(ko, { drop: true }), linked(ko, { keep: true })].map(soundKey)).size, 3, `${ko} has three different answers`);
-  }
-});
-
-test('words said differently from their spelling only appear where that is taught', () => {
-  for (const w of Object.values(WORDS)) if (w.lesson !== Infinity) assert.equal(slides(w.ko).length > 0 || [...w.ko].some((s) => CLUSTERS[split(s)[2]]), !!w.said, w.ko);
-});
-
-test('contrast sets differ in one letter with a cue, and one speaker recorded the whole set', () => {
-  for (const set of Object.values(CONTRASTS).flat()) {
-    assert.ok(sharedVoices(set).length, `${set} share a speaker`);
-    for (const a of set) {
-      assert.ok(WORDS[a], a);
-      for (const b of set) if (a !== b) {
-        assert.equal(distance(a, b), 1, `${a}/${b}`);
-        assert.ok(CUES[firstDifference(a, b).want], `${a}/${b} has a cue`);
-      }
-    }
-  }
-});
-
-test('unclear recordings stay out of the contrast sets and still have wrong answers left', () => {
-  for (const w of UNCLEAR_START) {
-    assert.ok(!Object.values(CONTRASTS).flat(2).includes(w), w);
-    const left = nearMisses(w, knownAt(WORDS[w].lesson), bottomsAt(WORDS[w].lesson))
-      .filter((x) => split(x[0])[0] === split(w[0])[0] || !samePlace({ want: split(w[0])[0], got: split(x[0])[0] }));
-    assert.ok(left.length >= 2, `${w}: ${left}`);
-  }
-});
-
-test('every sign can be read with letters from the lessons, and each answer is unique', () => {
-  const known = knownAt(12), bottoms = bottomsAt(12);
-  for (const s of SCENES) {
-    assert.ok(FACES[s.face], s.name);
-    assert.equal(new Set(s.items.map(([, en]) => en)).size, s.items.length, s.name);
-    for (const [ko] of s.items)
-      for (const b of ko.replace(/ /g, '')) {
-        const [o, v, c] = split(b);
-        assert.ok(known.has(o) && known.has(v) && (!c || bottoms.has(c)), `${ko}: ${b}`);
-      }
-  }
-  for (const l of LOOKS) assert.ok(letters(l.sample).includes(l.letter), l.letter);
-});
-
 test('the font files hold every block they may have to show (if not: npm run fetch-fonts)', () => {
   const file = (f) => new URL(`../${f}`, import.meta.url);
   const have = new Set(fs.readFileSync(file('fonts/blocks.txt'), 'utf8').trim());
-  assert.deepEqual([...faceBlocks()].filter((b) => !have.has(b)), []);
+  assert.deepEqual([...faceBlocks(Object.values(COURSES))].filter((b) => !have.has(b)), []);
   const css = fs.readFileSync(file('css/fonts.css'), 'utf8');
   for (const name of Object.keys(FACES)) {
     assert.ok(css.includes(`fonts/${name}.woff2`), name);
     assert.ok(fs.existsSync(file(`fonts/${name}.woff2`)) && fs.existsSync(file(`fonts/${name}-OFL.txt`)), name);
   }
-});
-
-test('double bottoms: each quiz has three different answers, and the right one keeps the letter that is said', () => {
-  for (const { ko, said, wrongs } of LESSONS.find((l) => l.clusters).words) {
-    assert.equal(new Set([said, ...wrongs].map(soundKey)).size, 3, ko);
-    const at = [...ko].findIndex((s) => CLUSTERS[split(s)[2]]);
-    if (split(ko[at + 1] ?? '가')[0] !== 'ㅇ') assert.equal(split(said[at])[2], CLUSTERS[split(ko[at])[2]].said, ko);
-  }
-  for (const { words } of DOUBLE_BOTTOMS)
-    for (const [j, list] of Object.entries(words))
-      for (const w of list) assert.ok(RECORDINGS[w]?.length && [...w].some((s) => split(s)[2] === j), `${w} shows ${j}`);
 });
 
 test('stroke counts match the standard order', () => {
@@ -232,11 +61,221 @@ test('stroke counts match the standard order', () => {
   for (const [, j, n] of counts.matchAll(/(.)(\d)/g)) assert.equal(STROKES[j].length, Number(n), j);
 });
 
-test('the page head: lesson count is right, and every linked file exists', () => {
-  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.equal(Number(html.match(/(\d+) short lessons/)[1]), LESSONS.length);
-  const icons = JSON.parse(fs.readFileSync(new URL('../site.webmanifest', import.meta.url), 'utf8')).icons.map((i) => i.src);
-  const linked = [...html.matchAll(/(?:href|src|content)="(?:https:\/\/rsef\.net\/)?([\w./-]+\.(?:css|js|png|webmanifest))"/g)].map((m) => m[1]);
-  assert.ok(linked.includes('images/share.png'));
-  for (const file of [...linked, ...icons]) assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), file);
+test('every edition has the same interface texts, of the same kind', () => {
+  const shape = (x) => (Array.isArray(x) ? 'list' : typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, shape(x[k])])) : typeof x);
+  const [en, ...others] = Object.values(COURSES).map(({ T }) => ({ ...T, practice: { ...T.practice, kinds: '' } }));
+  for (const other of others) assert.deepEqual(shape(other), shape(en));
 });
+
+for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png']])
+  test(`${lang}: the page head has the right language and lesson count, and every linked file exists`, () => {
+    const at = new URL(`../${page}`, import.meta.url), html = fs.readFileSync(at, 'utf8');
+    assert.ok(html.includes(`<html lang="${lang}">`));
+    assert.equal(Number(html.match(count)[1]), COURSES[lang].LESSONS.length);
+    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['x-default', 'https://rsef.net/']])
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${l}" href="${url}">`), l);
+    const linked = [...html.matchAll(/(?:href|src|content)="([^"\s]+\.(?:css|js|png|webmanifest))"/g)].map((m) => m[1].replace('https://rsef.net/', page === 'index.html' ? '' : '../'));
+    assert.ok(linked.some((f) => f.endsWith(`images/${image}`)));
+    const manifest = new URL(linked.find((f) => f.endsWith('.webmanifest')), at);
+    for (const file of linked) assert.ok(fs.existsSync(new URL(file, at)), file);
+    for (const { src } of JSON.parse(fs.readFileSync(manifest, 'utf8')).icons) assert.ok(fs.existsSync(new URL(src, manifest)), src);
+  });
+
+// ---------- each language edition ----------
+for (const [lang, course] of Object.entries(COURSES)) {
+  const { LESSONS, LETTERS, WORDS, knownAt, bottomsAt, CHART, FAMILIES, VOWEL_ROWS, GUESSES, LAB, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, LOAN_HINTS, CONTRASTS, CUES, SCENES, LOOKS, DOUBLE_BOTTOMS, wordsWith, EXTRA_WORDS, LISTEN_WORDS, T } = course;
+  const last = LESSONS.length;
+
+  test(`${lang}: typing the letters of any course word rebuilds it`, () => {
+    for (const w of Object.keys(WORDS)) assert.equal(compose(letters(w)), w);
+  });
+
+  for (const l of LESSONS) {
+    const known = knownAt(l.id);
+    test(`${lang}: lesson ${l.id} is teachable`, () => {
+      for (const j of l.fresh) {
+        assert.ok(LETTERS[j], `${j} has a hint`);
+        assert.ok(l.words.some((w) => letters(w.ko).includes(j)), `${j} appears in a word`);
+      }
+      const bottoms = bottomsAt(l.id);
+      for (const { ko } of l.words) {
+        for (const j of letters(ko)) assert.ok(known.has(j) || (l.clusters && CLUSTERS[j]), `${ko}: ${j} is taught`);
+        for (const s of ko) {
+          const coda = split(s)[2];
+          if (coda) assert.ok(bottoms.has(coda) || (l.clusters && CLUSTERS[coda]), `${ko}: bottom ${coda} is taught`);
+        }
+        assert.ok(RECORDINGS[ko]?.length, `${ko} has a recording`);
+        const wrong = nearMisses(ko, known, bottoms);
+        assert.ok(wrong.length >= 2, `${ko} has enough wrong answers (${wrong})`);
+        for (const w of wrong) assert.notEqual(soundKey(w), soundKey(ko));
+      }
+    });
+  }
+
+  test(`${lang}: plain and puffed letters are offered against each other`, () => {
+    const misses = nearMisses('코', knownAt(6), bottomsAt(6));
+    assert.ok(misses.includes('고'));
+    assert.ok(samePlace(firstDifference('코', '고')));
+    assert.ok(!samePlace(firstDifference('코', '카')));
+  });
+
+  test(`${lang}: the chart shows all 40 letters once, each with a hint`, () => {
+    const all = CHART.flatMap((r) => [...r.letters]);
+    assert.deepEqual([...all].sort(), [...ONSETS, ...VOWELS].sort());
+    for (const j of all) assert.ok(LETTERS[j], j);
+  });
+
+  test(`${lang}: the principles page covers every consonant once and only uses real letters`, () => {
+    assert.deepEqual(FAMILIES.flatMap((r) => [...r.letters]).sort(), [...ONSETS].sort());
+    for (const j of VOWEL_ROWS.flatMap((r) => [...r.letters])) assert.ok(VOWELS.includes(j));
+    for (const g of GUESSES) assert.ok(g.options.includes(g.answer) && (!g.hear || RECORDINGS[g.hear]));
+  });
+
+  test(`${lang}: the block lab hides enough recorded words to be worth exploring`, () => {
+    const words = [...LAB.onsets].flatMap((o) => [...LAB.vowels].flatMap((v) => ['', ...LAB.codas].map((c) => join(o, v, c)))).filter((s) => WORDS[s]);
+    assert.ok(words.length >= 10, words.join(' '));
+  });
+
+  test(`${lang}: letters we call identical really are treated as identical by the quizzes`, () => {
+    for (const { bottom, words } of SAME_SOUND) {
+      const spell = (j) => (bottom ? join('ㅇ', 'ㅗ', j) : join('ㅇ', j));
+      assert.equal(new Set(Object.keys(words).map((j) => soundKey(spell(j)))).size, 1, Object.keys(words).join(''));
+    }
+    for (const { words } of STILL_DIFFERENT) {
+      const row = Object.keys(words), spell = (j) => (VOWELS.includes(j) ? join('ㅇ', j) : join(j, 'ㅗ'));
+      assert.equal(new Set(row.map((j) => soundKey(spell(j)))).size, row.length, row.join(''));
+    }
+  });
+
+  test(`${lang}: every letter in a sound group has recorded examples that contain it in the right place`, () => {
+    for (const { bottom, words } of [...SAME_SOUND, ...STILL_DIFFERENT])
+      for (const [j, list] of Object.entries(words)) {
+        assert.ok(list.length, j);
+        for (const w of list) {
+          assert.ok(RECORDINGS[w]?.length, `${w} has a recording`);
+          const parts = [...w].map(split);
+          assert.ok(parts.some(([o, v, c]) => (bottom ? c === j : o === j || v === j)), `${w} shows ${j}`);
+        }
+      }
+    const bottoms = SAME_SOUND.filter((g) => g.bottom).flatMap((g) => Object.keys(g.words));
+    assert.deepEqual([...bottoms].sort(), [...'ㄱㄲㄷㅂㅅㅆㅈㅊㅋㅌㅍㅎ'].sort(), 'every bottom letter except the ones that keep their sound');
+  });
+
+  test(`${lang}: every letter in the chart can be heard`, () => {
+    for (const j of CHART.flatMap((r) => [...r.letters])) assert.ok(wordsWith(j).some((w) => RECORDINGS[w.ko]?.length), j);
+  });
+
+  test(`${lang}: listening-only words are recorded and never reach a quiz`, () => {
+    for (const [w] of LISTEN_WORDS) {
+      assert.ok(RECORDINGS[w]?.length, w);
+      assert.equal(WORDS[w].lesson, Infinity, w);
+    }
+  });
+
+  test(`${lang}: extra words are recorded, readable, quizzable and spelled as they sound`, () => {
+    const list = EXTRA_WORDS.map(([w]) => w);
+    assert.equal(new Set(list).size, list.length, 'no duplicates');
+    for (const w of list) {
+      const { lesson } = WORDS[w];
+      assert.ok(RECORDINGS[w]?.length, `${w} has a recording`);
+      assert.ok(letters(w).every((j) => knownAt(last).has(j)), w);
+      assert.ok(nearMisses(w, knownAt(lesson), bottomsAt(lesson)).length >= 2, `${w} has wrong answers`);
+      const parts = [...w].map(split);
+      parts.slice(0, -1).forEach(([, , coda], i) => {
+        const onset = parts[i + 1][0];
+        if (!coda) return;
+        assert.ok('ㄴㅁㅇㄹ'.includes(coda), `${w}: a caught stop inside a word changes sound`);
+        if (coda !== 'ㅇ') assert.ok(!'ㅇㅎ'.includes(onset), `${w}: ${coda} would carry over`);
+        assert.ok(!['ㄴㄹ', 'ㄹㄴ', 'ㅁㄹ', 'ㅇㄹ'].includes(coda + onset), `${w}: ${coda}${onset} changes sound`);
+      });
+    }
+  });
+
+  test(`${lang}: English sounds that share a letter have recorded borrowed words using that letter`, () => {
+    for (const { letter, words } of SHARED_LETTER)
+      for (const w of Object.values(words).flat()) {
+        assert.ok(RECORDINGS[w]?.length, `${w} has a recording`);
+        if (!letter) continue; // a remark about borrowed words in general
+        assert.ok(WORDS[w].loan, `${w} is a borrowed word`);
+        assert.ok(letters(w).includes(letter), `${w} shows ${letter}`);
+      }
+    for (const j of Object.keys(LOAN_HINTS)) assert.ok(SHARED_LETTER.some((g) => g.letter === j), j);
+  });
+
+  test(`${lang}: bottom letters slide into an empty seat, and only there`, () => {
+    for (const [w, said] of [['음악', '으막'], ['일요일', '이료일'], ['한국어', '한구거'], ['할아버지', '하라버지'], ['중국어', '중구거'], ['안녕', '안녕'], ['강아지', '강아지']])
+      assert.equal(linked(w), said);
+    for (const { ko, said } of LESSONS.find((l) => l.linking).words) {
+      assert.ok(slides(ko).length, ko);
+      assert.equal(new Set([said, linked(ko, { drop: true }), linked(ko, { keep: true })].map(soundKey)).size, 3, `${ko} has three different answers`);
+    }
+  });
+
+  test(`${lang}: words said differently from their spelling only appear where that is taught`, () => {
+    for (const w of Object.values(WORDS)) if (w.lesson !== Infinity) assert.equal(slides(w.ko).length > 0 || [...w.ko].some((s) => CLUSTERS[split(s)[2]]), !!w.said, w.ko);
+  });
+
+  test(`${lang}: contrast sets differ in one letter with a cue, and one speaker recorded the whole set`, () => {
+    for (const set of Object.values(CONTRASTS).flat()) {
+      assert.ok(sharedVoices(set).length, `${set} share a speaker`);
+      for (const a of set) {
+        assert.ok(WORDS[a], a);
+        for (const b of set) if (a !== b) {
+          assert.equal(distance(a, b), 1, `${a}/${b}`);
+          assert.ok(CUES[firstDifference(a, b).want], `${a}/${b} has a cue`);
+        }
+      }
+    }
+  });
+
+  test(`${lang}: unclear recordings stay out of the contrast sets and still have wrong answers left`, () => {
+    for (const w of UNCLEAR_START) {
+      assert.ok(WORDS[w], w);
+      assert.ok(!Object.values(CONTRASTS).flat(2).includes(w), w);
+      const left = nearMisses(w, knownAt(WORDS[w].lesson), bottomsAt(WORDS[w].lesson))
+        .filter((x) => split(x[0])[0] === split(w[0])[0] || !samePlace({ want: split(w[0])[0], got: split(x[0])[0] }));
+      assert.ok(left.length >= 2, `${w}: ${left}`);
+    }
+  });
+
+  test(`${lang}: every sign can be read with letters from the lessons, and each answer is unique`, () => {
+    const known = knownAt(last), bottoms = bottomsAt(last);
+    for (const s of SCENES) {
+      assert.ok(FACES[s.face], s.name);
+      assert.equal(new Set(s.items.map(([, en]) => en)).size, s.items.length, s.name);
+      for (const [ko] of s.items)
+        for (const b of ko.replace(/ /g, '')) {
+          const [o, v, c] = split(b);
+          assert.ok(known.has(o) && known.has(v) && (!c || bottoms.has(c)), `${ko}: ${b}`);
+        }
+    }
+    for (const l of LOOKS) assert.ok(letters(l.sample).includes(l.letter), l.letter);
+  });
+
+  test(`${lang}: double bottoms: each quiz has three different answers, and the right one keeps the letter that is said`, () => {
+    for (const { ko, said, wrongs } of LESSONS.find((l) => l.clusters).words) {
+      assert.equal(new Set([said, ...wrongs].map(soundKey)).size, 3, ko);
+      const at = [...ko].findIndex((s) => CLUSTERS[split(s)[2]]);
+      if (split(ko[at + 1] ?? '가')[0] !== 'ㅇ') assert.equal(split(said[at])[2], CLUSTERS[split(ko[at])[2]].said, ko);
+    }
+    for (const { words } of DOUBLE_BOTTOMS)
+      for (const [j, list] of Object.entries(words))
+        for (const w of list) assert.ok(RECORDINGS[w]?.length && [...w].some((s) => split(s)[2] === j), `${w} shows ${j}`);
+  });
+
+  test(`${lang}: every practice kind has a name, and lesson sets use only letters already taught`, () => {
+    for (const k of Object.keys(CONTRASTS)) assert.ok(T.practice.kinds[k], k);
+    for (const l of LESSONS)
+      for (const set of l.sets ?? []) {
+        assert.ok(sharedVoices(set).length, `${set} share a speaker`);
+        for (const w of set) {
+          assert.ok(WORDS[w], w);
+          for (const s of w) {
+            const [o, v, c] = split(s);
+            assert.ok(knownAt(l.id).has(o) && knownAt(l.id).has(v) && (!c || bottomsAt(l.id).has(c)), `lesson ${l.id}: ${w}`);
+          }
+          for (const x of set) if (x !== w) assert.ok(distance(w, x) === 1 && CUES[firstDifference(w, x).want], `${w}/${x}`);
+        }
+      }
+  });
+}

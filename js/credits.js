@@ -1,6 +1,7 @@
 // Who recorded what, where it came from and under which licence.
 import { RECORDINGS } from './audio.js';
-import { FACES } from './lessons.en.js';
+import { FACES } from './faces.js';
+import { T } from './course.js';
 import { h, ko, show } from './ui.js';
 
 const LICENCES = {
@@ -28,18 +29,18 @@ export function speakers() {
 }
 
 export function creditsPage() {
-  document.title = 'Voices – Hangul';
+  document.title = T.title.voices;
   const faces = Object.entries(FACES);
   show(
-    h('h1', {}, 'Voices'),
-    h('p', {}, 'Every word was recorded by a volunteer and shared on Wikimedia Commons. Tap a word to see its original page.'),
+    h('h1', {}, T.voices.title),
+    h('p', {}, T.voices.intro),
     ...speakers().map(({ by, license, takes }) => h('section', { className: 'rule' },
       h('h2', {}, by),
       h('p', {}, h('a', { href: LICENCES[license] }, license),
-        license !== 'CC0' && '. Converted from Ogg to MP3, otherwise unchanged.'),
+        license !== 'CC0' && T.voices.converted),
       h('p', { className: 'sources' }, takes.flatMap(([word, take]) => [h('a', { href: sourcePage(take) }, ko(word)), ' '])))),
     h('section', { className: 'rule' },
-      h('h2', {}, 'Lettering'),
-      h('p', {}, 'The typefaces on the Signs page are free under the SIL Open Font License: ',
-        faces.map(([name, f], i) => [i > 0 && ', ', h('a', { href: `fonts/${name}-OFL.txt` }, f.source)]), '.')));
+      h('h2', {}, T.voices.lettering),
+      h('p', {}, T.voices.letteringText,
+        faces.map(([name, f], i) => [i > 0 && ', ', h('a', { href: new URL(`../fonts/${name}-OFL.txt`, import.meta.url) }, f.source)]), '.')));
 }

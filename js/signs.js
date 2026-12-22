@@ -1,7 +1,7 @@
 // The Signs page: menus, shop signs and place names to read, and how letters change shape.
-import { SCENES, LOOKS, FACES } from './lessons.en.js';
+import { SCENES, LOOKS, T } from './course.js';
 import { RECORDINGS, play } from './audio.js';
-import { faceStyle } from './faces.js';
+import { FACES, faceStyle } from './faces.js';
 import { h, ko, shuffle, show } from './ui.js';
 
 const inFace = (text, face) => h('span', { lang: 'ko', style: faceStyle(face) }, text);
@@ -13,7 +13,7 @@ function board(scene) {
   const actions = h('div', { className: 'row' });
   const again = (label) => h('button', { className: 'primary', onclick: start }, label);
 
-  const items = scene.items.map(([word, en, side]) => {
+  const items = scene.items.map(([word, means, side]) => {
     const meaning = h('span', { className: 'side-note' }, side ?? '');
     const button = h('button', { onclick: () => {
       if (studying || !queue.length) {
@@ -21,7 +21,7 @@ function board(scene) {
         return;
       }
       const ok = word === queue[0][0];
-      said.replaceChildren(ok ? 'Yes, ' : 'No, ', ko(word), ` says “${en}”.`);
+      said.replaceChildren(...T.signs.says(ok, ko(word), means));
       if (RECORDINGS[word]) play(word);
       if (!ok) return;
       button.classList.add('found');
@@ -29,14 +29,14 @@ function board(scene) {
       found++;
       next();
     } }, inFace(word, scene.face), meaning);
-    return { word, en, side, button, meaning };
+    return { word, means, side, button, meaning };
   });
 
   function next() {
-    if (queue.length) ask.textContent = `Where does it say “${queue[0][1]}”?`;
+    if (queue.length) ask.textContent = T.signs.where(queue[0][1]);
     else {
-      ask.textContent = `That’s all ${found}. You can read ${scene.thing}.`;
-      actions.replaceChildren(again('Once more'));
+      ask.textContent = T.signs.done(found, scene.thing);
+      actions.replaceChildren(again(T.signs.again));
     }
   }
   function start() {
@@ -52,15 +52,15 @@ function board(scene) {
     next();
   }
   if (studying) {
-    for (const i of items) i.meaning.textContent = i.en;
-    ask.textContent = 'These are Korean words, so you can’t guess them. Read them aloud, then hide the meanings.';
-    actions.replaceChildren(again('Hide the meanings'));
+    for (const i of items) i.meaning.textContent = i.means;
+    ask.textContent = T.signs.study;
+    actions.replaceChildren(again(T.signs.hide));
   } else start();
   return h('div', {}, h('p', {}, scene.intro), ask, h('div', { className: `board ${scene.face}` }, items.map((i) => i.button)), said, actions);
 }
 
 export function signsPage() {
-  document.title = 'Signs – Hangul';
+  document.title = T.title.signs;
   const place = h('div');
   const tabs = SCENES.map((s) => h('button', { 'aria-pressed': 'false', onclick: () => open(s) }, s.name));
   const open = (s) => {
@@ -69,16 +69,16 @@ export function signsPage() {
   };
   open(SCENES[0]);
   show(
-    h('h1', {}, 'Read real signs'),
-    h('p', {}, 'Many Korean signs are English words in Hangul, or names you have heard before. These use letters from all the lessons, so come back whenever a sign beats you.'),
+    h('h1', {}, T.signs.title),
+    h('p', {}, T.signs.intro),
     h('div', { className: 'row tabs' }, tabs),
     place,
     h('section', { className: 'rule' },
-      h('h2', {}, 'The same letter in different lettering'),
-      h('p', {}, 'Signs, books and handwriting don’t draw letters the way a textbook does. Five letters cause most of the trouble.'),
+      h('h2', {}, T.signs.looks),
+      h('p', {}, T.signs.looksText),
       h('ul', { className: 'groups' }, LOOKS.map((l) => h('li', {},
         h('p', {}, h('b', {}, ko(l.letter)), ' ', l.note),
-        h('div', { className: 'looks' }, Object.entries(FACES).map(([name, f]) =>
-          h('figure', {}, h('div', { className: 'look' }, inFace(l.sample, name)), h('figcaption', {}, f.label)))))))),
-    h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#practice-faces' }, 'Practise reading them')));
+        h('div', { className: 'looks' }, Object.keys(FACES).map((name) =>
+          h('figure', {}, h('div', { className: 'look' }, inFace(l.sample, name)), h('figcaption', {}, T.signs.faces[name])))))))),
+    h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#practice-faces' }, T.signs.practise)));
 }

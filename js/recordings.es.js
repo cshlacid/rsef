@@ -1,0 +1,809 @@
+// Recordings for words only the Spanish edition uses, from Wikimedia Commons. CC0 unless `license` says otherwise.
+// `url` is what the site plays, `source` is where a local copy came from.
+export const RECORDINGS = {
+ "아이": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7e/Ko-%EC%95%84%EC%9D%B4.ogg/Ko-%EC%95%84%EC%9D%B4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "네": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/LL-Q9176_%28kor%29-HappyMidnight-%EB%84%A4.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "나라": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/Ko-%EB%82%98%EB%9D%BC.ogg/Ko-%EB%82%98%EB%9D%BC.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "오리": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/LL-Q9176_%28kor%29-HappyMidnight-%EC%98%A4%EB%A6%AC.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "아시아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%84%EC%8B%9C%EC%95%84.wav",
+   "by": "호로조"
+  }
+ ],
+ "루마니아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LL-Q9176_%28kor%29-CHK2605-%EB%A3%A8%EB%A7%88%EB%8B%88%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "리비아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/LL-Q9176_%28kor%29-CHK2605-%EB%A6%AC%EB%B9%84%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "나미비아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/LL-Q9176_%28kor%29-CHK2605-%EB%82%98%EB%AF%B8%EB%B9%84%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "어디": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Ko-%EC%96%B4%EB%94%94.ogg/Ko-%EC%96%B4%EB%94%94.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "버리다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/Ko-%EB%B2%84%EB%A6%AC%EB%8B%A4.ogg/Ko-%EB%B2%84%EB%A6%AC%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "하루": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/LL-Q9176_%28kor%29-HappyMidnight-%ED%95%98%EB%A3%A8.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "그리고": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b5/Ko-%EA%B7%B8%EB%A6%AC%EA%B3%A0.ogg/Ko-%EA%B7%B8%EB%A6%AC%EA%B3%A0.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "그러나": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Ko-%EA%B7%B8%EB%9F%AC%EB%82%98.ogg/Ko-%EA%B7%B8%EB%9F%AC%EB%82%98.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "누르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%88%84%EB%A5%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "부르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/Ko-%EB%B6%80%EB%A5%B4%EB%8B%A4.ogg/Ko-%EB%B6%80%EB%A5%B4%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "자르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9E%90%EB%A5%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "그리스": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B7%B8%EB%A6%AC%EC%8A%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "라오스": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%9D%BC%EC%98%A4%EC%8A%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "세르비아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-CHK2605-%EC%84%B8%EB%A5%B4%EB%B9%84%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "브루나이": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q9176_%28kor%29-CHK2605-%EB%B8%8C%EB%A3%A8%EB%82%98%EC%9D%B4.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "고추": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/Ko-%EA%B3%A0%EC%B6%94.ogg/Ko-%EA%B3%A0%EC%B6%94.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "지키다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/LL-Q9176_%28kor%29-HappyMidnight-%EC%A7%80%ED%82%A4%EB%8B%A4.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "커피": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/LL-Q9176_%28kor%29-HappyMidnight-%EC%BB%A4%ED%94%BC.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "아프리카": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4.wav",
+   "by": "호로조"
+  }
+ ],
+ "코스타리카": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/LL-Q9176_%28kor%29-CHK2605-%EC%BD%94%EC%8A%A4%ED%83%80%EB%A6%AC%EC%B9%B4.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "또": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Ko-%EB%98%90.ogg/Ko-%EB%98%90.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "아빠": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/LL-Q9176_%28kor%29-HappyMidnight-%EC%95%84%EB%B9%A0.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "치다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/LL-Q9176_%28kor%29-HappyMidnight-%EC%B9%98%EB%8B%A4.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "터키": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%84%B0%ED%82%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "돈": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Ko-%EB%8F%88.ogg/Ko-%EB%8F%88.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "물": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Ko-%EB%AC%BC.ogg/Ko-%EB%AC%BC.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "사람": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/89/Ko-%EC%82%AC%EB%9E%8C.ogg/Ko-%EC%82%AC%EB%9E%8C.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "볼리비아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/LL-Q9176_%28kor%29-CHK2605-%EB%B3%BC%EB%A6%AC%EB%B9%84%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "콜롬비아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q9176_%28kor%29-CHK2605-%EC%BD%9C%EB%A1%AC%EB%B9%84%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "공": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Ko-%EA%B3%B5.ogg/Ko-%EA%B3%B5.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "방": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/59/Ko-%EB%B0%A9.ogg/Ko-%EB%B0%A9.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "사랑": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/LL-Q9176_%28kor%29-HappyMidnight-%EC%82%AC%EB%9E%91.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "앙골라": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%99%EA%B3%A8%EB%9D%BC.wav",
+   "by": "호로조"
+  }
+ ],
+ "몽골": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/LL-Q9176_%28kor%29-CHK2605-%EB%AA%BD%EA%B3%A8.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "홍콩": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/LL-Q9176_%28kor%29-CHK2605-%ED%99%8D%EC%BD%A9.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "책": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/Ko-%EC%B1%85.ogg/Ko-%EC%B1%85.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "집": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Ko-%EC%A7%91.ogg/Ko-%EC%A7%91.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "밥": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/LL-Q9176_%28kor%29-HappyMidnight-%EB%B0%A5.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "멕시코": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-CHK2605-%EB%A9%95%EC%8B%9C%EC%BD%94.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "영화": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/Ko-%EC%98%81%ED%99%94.ogg/Ko-%EC%98%81%ED%99%94.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "스위스": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LL-Q9176_%28kor%29-CHK2605-%EC%8A%A4%EC%9C%84%EC%8A%A4.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "언니": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/Ko-%EC%96%B8%EB%8B%88.ogg/Ko-%EC%96%B8%EB%8B%88.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "엄마": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Ko-%EC%97%84%EB%A7%88.ogg/Ko-%EC%97%84%EB%A7%88.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "아내": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%84%EB%82%B4.wav",
+   "by": "호로조"
+  }
+ ],
+ "친구": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Ko-%EC%B9%9C%EA%B5%AC.ogg/Ko-%EC%B9%9C%EA%B5%AC.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "여성": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Ko-%EC%97%AC%EC%84%B1.ogg/Ko-%EC%97%AC%EC%84%B1.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "몸": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Ko-%EB%AA%B8.ogg/Ko-%EB%AA%B8.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "얼굴": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/Ko-%EC%96%BC%EA%B5%B4.ogg/Ko-%EC%96%BC%EA%B5%B4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "뼈": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%BC%88.wav",
+   "by": "호로조"
+  }
+ ],
+ "염소": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%BC%EC%86%8C.wav",
+   "by": "호로조"
+  }
+ ],
+ "포도주": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LL-Q9176_%28kor%29-CHK2605-%ED%8F%AC%EB%8F%84%EC%A3%BC.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "살구": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/LL-Q9176_%28kor%29-CHK2605-%EC%82%B4%EA%B5%AC.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "하늘": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/Ko-%ED%95%98%EB%8A%98.ogg/Ko-%ED%95%98%EB%8A%98.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "불": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Ko-%EB%B6%88.ogg/Ko-%EB%B6%88.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "오늘": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Ko-%EC%98%A4%EB%8A%98.ogg/Ko-%EC%98%A4%EB%8A%98.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "지금": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Ko-%EC%A7%80%EA%B8%88.ogg/Ko-%EC%A7%80%EA%B8%88.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "시간": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/Ko-%EC%8B%9C%EA%B0%84.ogg/Ko-%EC%8B%9C%EA%B0%84.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "아침": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Ko-%EC%95%84%EC%B9%A8.ogg/Ko-%EC%95%84%EC%B9%A8.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "오월": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/03/Ko-%EC%98%A4%EC%9B%94.ogg/Ko-%EC%98%A4%EC%9B%94.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "거실": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B1%B0%EC%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "컴퓨터": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/Ko-%EC%BB%B4%ED%93%A8%ED%84%B0.ogg/Ko-%EC%BB%B4%ED%93%A8%ED%84%B0.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "프로그램": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-HappyMidnight-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8.wav",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "다르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/Ko-%EB%8B%A4%EB%A5%B4%EB%8B%A4.ogg/Ko-%EB%8B%A4%EB%A5%B4%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "구리": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/LL-Q9176_%28kor%29-CHK2605-%EA%B5%AC%EB%A6%AC.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "사다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%AC%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/Ko-%EC%82%AC%EB%8B%A4.ogg/Ko-%EC%82%AC%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "걸다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B1%B8%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "얼다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%96%BC%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "알다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%8C%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/47/Ko-%EC%95%8C%EB%8B%A4.ogg/Ko-%EC%95%8C%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "몰다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%AA%B0%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "물다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%AC%BC%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "가지": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/Ko-%EA%B0%80%EC%A7%80.ogg/Ko-%EA%B0%80%EC%A7%80.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "가치": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e2/Ko-%EA%B0%80%EC%B9%98.ogg/Ko-%EA%B0%80%EC%B9%98.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "안다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%88%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "간": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Ko-%EA%B0%84.ogg/Ko-%EA%B0%84.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "감": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/Ko-%EA%B0%90.ogg/Ko-%EA%B0%90.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "광": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/55/Ko-%EA%B4%91.ogg/Ko-%EA%B4%91.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "관": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/Ko-%EA%B4%80.ogg/Ko-%EA%B4%80.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "전": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Ko-%EC%A0%84.ogg/Ko-%EC%A0%84.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "검": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/Ko-%EA%B2%80.ogg/Ko-%EA%B2%80.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "건": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/66/Ko-%EA%B1%B4.ogg/Ko-%EA%B1%B4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "천": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/LL-Q9176_%28kor%29-CHK2605-%EC%B2%9C.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "모르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%AA%A8%EB%A5%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3a/Ko-%EB%AA%A8%EB%A5%B4%EB%8B%A4.ogg/Ko-%EB%AA%A8%EB%A5%B4%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "무르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%AC%B4%EB%A5%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "이르다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B4%EB%A5%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0b/Ko-%EC%9D%B4%EB%A5%B4%EB%8B%A4.ogg/Ko-%EC%9D%B4%EB%A5%B4%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "이루다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Ko-%EC%9D%B4%EB%A3%A8%EB%8B%A4.ogg/Ko-%EC%9D%B4%EB%A3%A8%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "글자": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B8%80%EC%9E%90.wav",
+   "by": "호로조"
+  }
+ ],
+ "이름": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0c/Ko-%EC%9D%B4%EB%A6%84.ogg/Ko-%EC%9D%B4%EB%A6%84.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "보다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B3%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/Ko-%EB%B3%B4%EB%8B%A4.ogg/Ko-%EB%B3%B4%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "주다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A3%BC%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/Ko-%EC%A3%BC%EB%8B%A4.ogg/Ko-%EC%A3%BC%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "기다리다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ko-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.ogg/Ko-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "다니다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%8B%A4%EB%8B%88%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/Ko-%EB%8B%A4%EB%8B%88%EB%8B%A4.ogg/Ko-%EB%8B%A4%EB%8B%88%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "지나다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A7%80%EB%82%98%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/03/Ko-%EC%A7%80%EB%82%98%EB%8B%A4.ogg/Ko-%EC%A7%80%EB%82%98%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "가르치다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B0%80%EB%A5%B4%EC%B9%98%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "노래하다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%85%B8%EB%9E%98%ED%95%98%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "열다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%B4%EB%8B%A4.wav",
+   "by": "호로조"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/Ko-%EC%97%B4%EB%8B%A4.ogg/Ko-%EC%97%B4%EB%8B%A4.ogg.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "달리다": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%8B%AC%EB%A6%AC%EB%8B%A4.wav",
+   "by": "호로조"
+  }
+ ],
+ "아르헨티나": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EB%A5%B4%ED%97%A8%ED%8B%B0%EB%82%98.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "온두라스": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/LL-Q9176_%28kor%29-CHK2605-%EC%98%A8%EB%91%90%EB%9D%BC%EC%8A%A4.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "에스파냐": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/LL-Q9176_%28kor%29-CHK2605-%EC%97%90%EC%8A%A4%ED%8C%8C%EB%83%90.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "포르투갈": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/LL-Q9176_%28kor%29-CHK2605-%ED%8F%AC%EB%A5%B4%ED%88%AC%EA%B0%88.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "오스트리아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%98%A4%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%95%84.wav",
+   "by": "호로조"
+  }
+ ],
+ "우크라이나": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-CHK2605-%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "아르메니아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EB%A5%B4%EB%A9%94%EB%8B%88%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "니제르": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/LL-Q9176_%28kor%29-CHK2605-%EB%8B%88%EC%A0%9C%EB%A5%B4.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "인도네시아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84.wav",
+   "by": "호로조"
+  }
+ ],
+ "에스토니아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%90%EC%8A%A4%ED%86%A0%EB%8B%88%EC%95%84.wav",
+   "by": "호로조"
+  }
+ ],
+ "불가리아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LL-Q9176_%28kor%29-CHK2605-%EB%B6%88%EA%B0%80%EB%A6%AC%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "폴란드": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%8F%B4%EB%9E%80%EB%93%9C.wav",
+   "by": "호로조"
+  }
+ ],
+ "파키스탄": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q9176_%28kor%29-CHK2605-%ED%8C%8C%ED%82%A4%EC%8A%A4%ED%83%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "캄보디아": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/LL-Q9176_%28kor%29-CHK2605-%EC%BA%84%EB%B3%B4%EB%94%94%EC%95%84.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "안도라": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/LL-Q9176_%28kor%29-CHK2605-%EC%95%88%EB%8F%84%EB%9D%BC.wav",
+   "by": "CHK2605"
+  }
+ ],
+ "바레인": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EB%A0%88%EC%9D%B8.wav",
+   "by": "CHK2605"
+  }
+ ]
+};

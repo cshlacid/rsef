@@ -1,5 +1,6 @@
 // Visit counts with Google Analytics 4. Nothing is loaded or sent while ID is empty,
 // on any address other than the real site, or when the visitor said no.
+import { LANG, T } from './course.js';
 import { h } from './ui.js';
 
 const ID = 'G-P3LTZ48T4M'; // measurement ID
@@ -25,7 +26,7 @@ export const asksFirst = (zone) =>
   ['Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta'].includes(zone);
 
 /** The site's pages live after the # sign, which Google Analytics leaves out, so give each one a path. */
-export const pathOf = (hash) => (hash === '#lessons' ? '/' : `/${hash.slice(1)}`);
+export const pathOf = (hash, lang = LANG) => (lang === 'en' ? '/' : `/${lang}/`) + (hash === '#lessons' ? '' : hash.slice(1));
 
 function gtag() {
   window.dataLayer.push(arguments); // Google's script expects the arguments object itself
@@ -79,11 +80,11 @@ export function startAnalytics(useId = ID, host = location.hostname, zone = Intl
     if (value === 'yes') run();
     redraw();
   };
-  const box = h('section', { id: 'consent', 'aria-label': 'Visit statistics' },
-    h('p', {}, 'May we count your visit and lesson scores with Google Analytics? It uses cookies and shows us which lessons need work. The course is the same either way.'),
+  const box = h('section', { id: 'consent', 'aria-label': T.analytics.label },
+    h('p', {}, T.analytics.ask),
     h('div', { className: 'row' },
-      h('button', { onclick: answer('yes') }, 'Allow'),
-      h('button', { onclick: answer('no') }, 'No thanks')));
+      h('button', { onclick: answer('yes') }, T.analytics.allow),
+      h('button', { onclick: answer('no') }, T.analytics.deny)));
   document.getElementById('app').before(box);
 }
 
@@ -101,14 +102,14 @@ export function analyticsNote() {
   if (!id) return null;
   const note = h('p');
   const draw = () => note.replaceChildren(
-    running ? 'We count visits and lesson scores, without names, using Google Analytics and its cookies. ' : 'Your visits are not being counted. ',
+    running ? T.analytics.on : T.analytics.off,
     h('button', { className: 'link', onclick: () => {
       remember(running ? 'no' : 'yes');
       document.getElementById('consent')?.remove();
       if (running) stop();
       else run();
       draw();
-    } }, running ? 'Turn this off' : 'Allow counting'));
+    } }, running ? T.analytics.turnOff : T.analytics.turnOn));
   redraw = draw;
   draw();
   return note;

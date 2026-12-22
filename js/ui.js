@@ -1,5 +1,6 @@
 // Small building blocks shared by every page.
 import { play } from './audio.js';
+import { T } from './course.js';
 
 /** Make an element: h('p', { className: 'muted' }, 'text', child, [more]) */
 export function h(tag, props = {}, ...kids) {
@@ -38,15 +39,15 @@ export function listenButtons(word, by) {
   const hit = async (rate) => {
     const r = await play(word, rate, by);
     note.textContent =
-      r === 'failed' ? 'The recording didn’t load. Check your connection and tap Listen again.'
-      : r === 'blocked' ? 'Tap Listen to hear it.' : '';
+      r === 'failed' ? T.audio.failed
+      : r === 'blocked' ? T.audio.blocked : '';
   };
   return {
     start: () => hit(1),
     el: h('div', {},
       h('div', { className: 'row center' },
-        h('button', { onclick: () => hit(1) }, 'Listen'),
-        h('button', { onclick: () => hit(0.7) }, 'Slower')),
+        h('button', { onclick: () => hit(1) }, T.audio.listen),
+        h('button', { onclick: () => hit(0.7) }, T.audio.slower)),
       note),
   };
 }

@@ -43,6 +43,17 @@ header { position: sticky; top: 0; z-index: 5; display: flex; align-items: cente
 #menu a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--teal); }
 #menu a:focus-visible { outline-offset: -3px; }
 
+/* Languages */
+#languages { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); font-size: .92rem; }
+#languages summary { display: flex; align-items: center; gap: .35rem; min-height: 38px; padding: 0 .5rem; border-radius: 8px; color: var(--muted); cursor: pointer; list-style: none; }
+#languages summary::-webkit-details-marker { display: none; }
+#languages summary:hover, #languages[open] summary { color: var(--ink); background: var(--teal-soft); }
+#languages .globe { display: grid; }
+#languages div { position: absolute; right: 0; top: calc(100% + .3rem); min-width: 10rem; padding: .3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 20px rgb(0 0 0 / .15); }
+#languages a { display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 8px; color: inherit; text-decoration: none; }
+#languages a:hover { background: var(--teal-soft); }
+#languages a[aria-current] { font-weight: 600; color: var(--teal); }
+
 /* Home */
 .lessons { list-style: none; margin: 1.5rem 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .lessons li + li { border-top: 1px solid var(--line); }
@@ -155,6 +166,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 
 /* Signs */
 @media (max-width: 26rem) { #menu { gap: 0; padding-inline: .1rem; } #menu a { padding-inline: .5rem; font-size: .94rem; } }
+@media (max-width: 23rem) { #menu a { padding-inline: .3rem; font-size: .84rem; } }
 .tabs { margin-bottom: 1rem; }
 .tabs [aria-pressed=true] { background: var(--teal); color: var(--on-teal); border-color: var(--teal); }
 .ask { font-weight: 600; font-size: 1.15rem; min-height: 1.6em; margin-bottom: .6rem; }
@@ -198,7 +210,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 #brand .flip > * { border-radius: 6px; background: var(--teal-soft); color: var(--teal); }
 #brand .back { background: var(--teal); color: var(--on-teal); }
 /* On phones the name has its own row, which scrolls away; only the menu row stays. */
-@media (max-width: 40rem) { header { flex-direction: column; top: calc(-28px - .65rem); } #menu { width: 100%; padding-top: 0; } #brand { padding: .55rem .5rem .1rem; } }
+@media (max-width: 52rem) { header { flex-direction: column; top: calc(-28px - .65rem); } #menu { width: 100%; padding-top: 0; } #brand { padding: .55rem .5rem .1rem; } #languages { top: 0; transform: none; right: .25rem; } }
 @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
 
 /* Visit statistics */

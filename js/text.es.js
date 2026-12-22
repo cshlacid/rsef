@@ -1,0 +1,165 @@
+// Interface text for the Spanish edition. Same keys as text.en.js; see the notes there.
+// Neutral Spanish that works in Spain and Latin America, addressing the learner as "tú".
+export const T = {
+  menu: { lessons: 'Lecciones', how: 'Reglas', letters: 'Letras', practice: 'Práctica', signs: 'Letreros' },
+  home: 'rsef, inicio',
+  progress: 'Progreso',
+  languages: 'Idiomas',
+  continue: 'Continuar',
+
+  title: {
+    home: 'rsef – Aprende a leer hangul', step: (name) => `${name} – Hangul`, how: 'Cómo funciona el hangul', letters: 'Letras – Hangul',
+    practice: 'Práctica – Hangul', signs: 'Letreros – Hangul', voices: 'Voces – Hangul',
+  },
+
+  audio: {
+    listen: 'Escuchar', slower: 'Más lento', blocked: 'Toca Escuchar para oírlo.',
+    failed: 'La grabación no se ha cargado. Revisa tu conexión y toca Escuchar otra vez.',
+    failedTap: 'La grabación no se ha cargado. Revisa tu conexión e inténtalo de nuevo.',
+  },
+
+  lessons: {
+    firstTitle: 'Aprende a leer hangul', title: 'Lecciones',
+    intro: 'El alfabeto coreano, explicado desde el español y con voces coreanas reales. Ya tienes cinco de sus vocales. Empieza como prefieras: puedes cambiar en cualquier momento desde el menú.',
+    seeHow: 'Ver primero cómo funciona', jumpIn: 'Ir a la lección 1',
+    stillOpen: (name) => `${name}: la tienes a medias.`,
+    due: (n) => (n === 1 ? 'Hay 1 palabra lista para repasar.' : `Hay ${n} palabras listas para repasar.`),
+    reviewNow: 'Repasar ahora', next: 'Siguiente',
+    scope: 'Este curso enseña a leer y escribir el alfabeto, no la gramática coreana. Tu progreso se guarda solo en este navegador.',
+    voices: (names) => `Voces: ${names}, que las grabaron como voluntarios para Wikimedia Commons. `, sources: 'Fuentes y licencias',
+  },
+
+  lesson: {
+    name: (id) => `Lección ${id}`,
+    result: (percent) => `${percent} % a la primera`,
+    another: 'Vale la pena repasar: ', comeBack: '. Las palabras de hoy vuelven mañana para repasarlas.',
+    noMistakes: 'Sin errores. Las palabras de hoy vuelven para repasarlas a partir de mañana.',
+    nextUp: (title) => `Siguiente: ${title}`, again: 'Repetir', all: 'Todas las lecciones', start: 'Empezar',
+  },
+
+  review: {
+    name: 'Repaso', result: (percent) => `Recuerdas el ${percent} %`,
+    missed: 'Las que fallaste vuelven mañana. Las demás tardarán más.', allRight: 'Estas palabras tardarán más en volver.',
+  },
+
+  practice: {
+    name: 'Práctica', title: 'Práctica', finished: 'Ronda terminada',
+    kinds: {
+      mix: 'Un poco de todo', read: 'Leer y buscar el sonido que corresponde', faces: 'Leer letreros y letra manuscrita',
+      vowels: 'Sonidos parecidos: ㅓ, ㅗ, ㅜ, ㅡ', finals: 'Sonidos parecidos debajo: ㄴ, ㅁ, ㅇ', strength: 'Sonidos parecidos: floja, con aire o tensa',
+      pick: 'Escuchar y elegir cómo se escribe', build: 'Escuchar y armar la palabra', write: 'Escribir de memoria', decode: 'Leer palabras que ya conoces',
+    },
+    intro: (n) => `Entra por donde quieras. Una ronda tiene hasta ${n} preguntas, y las que falles vuelven una vez.`,
+    what: 'Qué practicar', which: 'Con qué palabras', done: 'Lecciones que he terminado', upTo: (n) => `Lecciones 1 a ${n}`, all: 'Todas las lecciones',
+    fixed: 'Los sonidos parecidos usan siempre los mismos grupos, elijas las palabras que elijas.',
+    none: 'Todavía no hay palabras así en ese grupo. Prueba con uno más amplio.',
+    start: 'Empezar una ronda', another: 'Otra ronda', change: 'Cambiar la práctica', lookUp: 'Consultar las letras',
+    lab: 'O simplemente juega con los bloques', labText: 'Combina letras y busca las palabras escondidas.',
+  },
+
+  // ---------- ejercicios ----------
+  step: {
+    meet: 'Escucha y mira la forma entera', apart: 'Separar las letras',
+    which: '¿Cuál oyes?',
+    yesMeans: (word, means) => ['Sí. ', word, ` significa «${means}».`],
+    itIs: (word) => ['Es ', word],
+    withBottom: (letter) => [', con ', letter, ' debajo'], noBottom: (letter) => [', sin ', letter, ' debajo'],
+    with: (letter) => [', con ', letter], not: (letter) => [', no ', letter],
+    listenAgain: '. Escucha otra vez.', lookAgain: '. Mira otra vez la de arriba.',
+
+    read: 'Léela tú', readNew: 'Esta palabra es nueva, pero conoces todas sus letras. Léela en voz alta y busca la grabación que coincide.',
+    readKnown: 'Léela en voz alta. Después busca la grabación que coincide.',
+    itsTake: (name) => `Es la ${name}`, playTake: (name) => `Oír ${name}`,
+    readRight: (word, means, isNew) => ['Sí. ', word, ` significa «${means}».`, isNew && ' Has leído una palabra que nadie te había enseñado.'],
+    readWrong: (word, means) => ['Esa no. ', word, ` significa «${means}». Escúchalas otra vez y compara.`],
+
+    whichWord: '¿Qué palabra es?', style: (label) => `Estilo: ${label.toLowerCase()}`,
+
+    sideBySide: (ok, word) => [ok ? 'Sí, es ' : 'Es ', word, '. Escúchalas una al lado de la otra:'], hear: (word) => `Oír ${word}`,
+
+    slides: (letter, block) => [letter, ' pasa a ', block, '. '],
+    hSilent: (h, first) => [h, ' desaparece y ', first, ' cambia de bloque. '],
+    secondSlides: (first, second) => [first, ' se queda y ', second, ' cambia de bloque. '],
+    hPuffs: (first, h) => [first, ' se dice, y ', h, ' da aire a la letra siguiente. '],
+    oneSaid: (said, silent) => [said, ' se dice y ', silent, ' no. '],
+    tightens: (letter) => ['Deja tensa la ', letter, ' siguiente. '],
+    twoWays: 'Se escribe de una forma y se dice de otra', itIsSaid: (said) => ['Se dice ', said, '.'],
+    howSaid: '¿Cómo se dice?', howSaidText: 'Léela en voz alta. ¿Qué escritura muestra lo que has dicho?',
+    linkReply: (ok, why) => [ok ? 'Sí. ' : 'No del todo. ', why, 'Escucha:'],
+
+    build: 'Arma lo que oyes', undo: 'Deshacer',
+    built: (means) => `Sí. Significa «${means}».`,
+    sameSound: (word) => ['De oído está bien: suenan igual. Esta palabra se escribe ', word, '.'],
+    youBuilt: (got, word, letters) => ['Has armado ', got, '. La palabra es ', word, ': ', letters, '.'],
+
+    clear: 'Borrar', writingArea: (s) => `Zona para escribir ${s}`, partOf: (word) => ['Este bloque es parte de ', word, '.'],
+    trace: 'Repásalo', traceText: 'Sigue los números. Toca una letra pequeña para ver cómo se traza. Di el sonido mientras escribes.', hideGuide: 'Ocultar la guía',
+    recall: 'Ahora de memoria', recallText: 'Escribe el mismo bloque sin la guía.', compare: 'Comparar',
+    compareText: '¿Están todos los trazos, y en el lado correcto?', tryAgain: 'Otra vez', looksRight: 'Está bien',
+    strokes: (letter, n) => `${letter}: ${n} ${n === 1 ? 'trazo' : 'trazos'}. Ver el orden`,
+
+    decode: 'Esta palabra ya la conoces', decodeText: 'Léela en voz alta, bloque a bloque. ¿Qué es?', hint: '¿Necesitas una pista?',
+    decoded: 'La has leído tú. Así la dicen los coreanos:', decodeWrong: (means) => `Dice «${means}». Así la dicen los coreanos:`,
+  },
+
+  // ---------- Cómo funciona ----------
+  lab: {
+    tall: (vowel, onset) => [vowel, ' es alta, así que va a la derecha de ', onset, '. '],
+    flat: (vowel, onset) => [vowel, ' es plana, así que va debajo de ', onset, '. '],
+    coda: (coda) => [coda, ' va abajo del todo.'],
+    realWord: (word, means) => ['Es una palabra de verdad: ', word, `, «${means}».`],
+    notWord: 'Puedes leer este bloque, pero no es una de las palabras escondidas.',
+    found: (n, all) => `Palabras escondidas encontradas: ${n} de ${all}`,
+    consonant: 'Consonante', vowel: 'Vocal', bottom: 'Debajo', none: 'Nada',
+  },
+  how: {
+    title: 'Cómo funciona el hangul',
+    intro: 'El hangul se inventó a propósito, en la década de 1440, para que fuera fácil de aprender. Unas pocas reglas explican casi todo. No hace falta memorizar ninguna letra de esta página.',
+    blocks: 'Las letras se agrupan en bloques', blocksText: 'Un bloque es una sílaba. Empieza con una consonante, sigue con una vocal y a veces termina con otra consonante debajo. Prueba algunas combinaciones.',
+    mouth: 'Las consonantes son dibujos de la boca', mouthText: 'Cinco formas básicas muestran lo que hace la boca. La cabeza del dibujo mira hacia la izquierda.', mouthLabel: (j) => `Vista lateral de la boca al decir ${j}`,
+    strokes: 'Más trazos, un sonido más fuerte', strokesText: 'Las demás consonantes salen de esas cinco. Un trazo de más refuerza el sonido, muchas veces con un golpe de aire. Una letra doble es tensa y sin aire, como tus p, t y c. Toca cualquier letra para oírla.',
+    vowels: 'Las vocales son una línea y un trazo corto', vowelsText: 'Parte de una línea alta o de una plana. Un trazo corto a un lado cambia la vocal, y un segundo trazo añade una i rápida, como en «piano».',
+    linking: 'Las letras de abajo ocupan los asientos vacíos', linkingText: 'ㅇ al principio de un bloque es muda: un asiento vacío. Si el bloque anterior termina en consonante, esa consonante se cambia ahí, igual que «los otros» suena «lo-so-tros». 음악 (música) se dice 으막.',
+    linkingTry: 'Escúchalo y pruébalo',
+    guess: 'Ahora adivina, solo con las reglas', yes: 'Sí. ', no: 'No del todo. ',
+    start: 'Empezar la lección 1', practice: 'Ir a la práctica',
+  },
+
+  // ---------- Letras ----------
+  letters: {
+    title: 'Todas las letras', intro: 'Toca una letra para ver cómo se escribe y cómo suena, y para oírla en palabras reales.',
+    more: (n) => `${n} más`, hear: (word, means) => `Oír ${word}, ${means}`, practise: (id) => `Practícala en la lección ${id}`,
+    same: 'Diferencias que puedes dejar de buscar', sameText: 'Algunas letras se escriben distinto pero suenan igual en el coreano de cada día. Si no oyes la diferencia, la mayoría de los coreanos tampoco. Aprende la escritura con cada palabra. Los ejercicios nunca te piden distinguirlas de oído.',
+    double: 'Dos letras debajo', doubleText: 'Once parejas pueden compartir la parte de abajo de un bloque. Solo se dice una de las dos, salvo que después venga una vocal. También existen ㄳ y ㄽ, pero casi no las verás.', doubleTry: 'Practicarlas',
+    different: 'Diferencias que merecen el esfuerzo', differentText: 'Al principio pueden sonarte iguales, pero para los coreanos son sonidos distintos. Confundirlos puede cambiar la palabra.',
+    shared: 'Cómo pasa el español al hangul',
+    sharedText: [
+      'Cuando un nombre o una palabra se escribe en hangul, algunos sonidos distintos acaban en la misma letra. Si un préstamo no te dice nada, prueba con el otro sonido.',
+      'Esto es solo ortografía. Al hablar coreano, usa el sonido coreano: ㅍ es una p con aire, nunca una f.',
+    ],
+  },
+
+  // ---------- Letreros ----------
+  signs: {
+    title: 'Lee letreros de verdad', intro: 'Muchos letreros coreanos son palabras internacionales escritas en hangul, o nombres que ya has oído. Usan letras de todas las lecciones, así que vuelve cuando alguno se te resista.',
+    where: (means) => `¿Dónde dice «${means}»?`, says: (ok, word, means) => [ok ? 'Sí, ' : 'No, ', word, ` es «${means}».`],
+    done: (n, thing) => `Ya están los ${n}. Puedes leer ${thing}.`, again: 'Otra vez',
+    study: 'Son palabras coreanas, así que no puedes adivinarlas. Léelas en voz alta y después oculta los significados.', hide: 'Ocultar los significados',
+    looks: 'La misma letra con otros estilos', looksText: 'Los letreros, los libros y la escritura a mano no dibujan las letras como un libro de texto. Cinco letras causan casi todos los problemas.',
+    practise: 'Practicar la lectura',
+    faces: { serif: 'Libros', sign: 'Letreros de tienda', road: 'Señales', round: 'Carteles', pen: 'A mano', brush: 'Pincel' },
+  },
+
+  voices: {
+    title: 'Voces', intro: 'Cada palabra la grabó una persona voluntaria y la compartió en Wikimedia Commons. Toca una palabra para ver su página original.',
+    converted: '. Los archivos Ogg se convirtieron a MP3; por lo demás, sin cambios.',
+    lettering: 'Tipos de letra', letteringText: 'Los tipos de letra de la página Letreros son libres, con la licencia SIL Open Font License: ',
+  },
+
+  analytics: {
+    label: 'Estadísticas de visitas', ask: '¿Podemos contar tu visita y los resultados de las lecciones con Google Analytics? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.',
+    allow: 'Permitir', deny: 'No, gracias',
+    on: 'Contamos las visitas y los resultados de las lecciones, sin nombres, con Google Analytics y sus cookies. ', off: 'No estamos contando tus visitas. ',
+    turnOff: 'Desactivar', turnOn: 'Permitir que se cuenten',
+  },
+};

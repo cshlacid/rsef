@@ -1,4 +1,4 @@
-import { letters, linked, split } from './hangul.js';
+import { makeCourse } from './make-course.js';
 import { EXTRA_WORDS, LISTEN_WORDS } from './words.en.js';
 
 // The course for English speakers. Rules the tests enforce:
@@ -69,7 +69,7 @@ export const BOTTOM = {
   ㅎ: 'At the bottom: no sound of its own. It adds a puff to the next consonant, or goes silent before a vowel.',
 };
 
-export const LESSONS = [
+const lessons = [
   {
     title: 'Your first blocks', fresh: 'ㅇㄴㅣㅏㅗ',
     tip: 'Korean letters are packed into square blocks, one block per syllable. Tall vowels (ㅣ ㅏ) sit to the right. Flat vowels (ㅗ) sit underneath.',
@@ -148,45 +148,12 @@ export const LESSONS = [
       ['싫어하다', 'to dislike', false, '시러하다', ['실허하다', '시허하다']],
     ],
   },
-].map((l, i) => ({
-  bottom: '', ...l, id: i + 1,
-  // `said` is set where the spelling and the sound part ways. Those words never go into hear-and-spell
-  // quizzes, where someone who hears correctly would be marked wrong.
-  words: l.words.map(([ko, en, loan = false, said, wrongs]) => ({
-    ko, en, loan,
-    ...(l.linking && { said: linked(ko), wrongs: [linked(ko, { drop: true }), linked(ko, { keep: true })] }),
-    ...(said && { said, wrongs }),
-  })),
-}));
+];
 
-export const WORDS = Object.fromEntries(LESSONS.flatMap((l) => l.words.map((w) => [w.ko, { ...w, lesson: l.id }])));
+export const { LESSONS, WORDS, wordsWith, knownAt, bottomsAt } = makeCourse(lessons, EXTRA_WORDS, LISTEN_WORDS);
 
-/** Every word the site can use. Extra words count as belonging to the first lesson where they can be read. */
-for (const [ko, en, loan = false] of EXTRA_WORDS)
-  WORDS[ko] ??= { ko, en, loan, extra: true, lesson: readableFrom(ko) };
-
-// Listening-only words belong to no lesson, which keeps them out of every quiz.
-for (const [ko, en] of LISTEN_WORDS) WORDS[ko] ??= { ko, en, loan: false, lesson: Infinity };
-
-function readableFrom(word) {
-  const top = new Set([...word].flatMap((s) => split(s).slice(0, 2)));
-  const bottom = [...word].map((s) => split(s)[2]).filter(Boolean);
-  return Math.max(
-    ...[...top].map((j) => LESSONS.find((l) => l.fresh.includes(j)).id),
-    ...bottom.map((j) => LESSONS.find((l) => l.bottom.includes(j)).id));
-}
-
-/** Words that use a letter, clearest first: letter at the start, then shorter words. */
-export const wordsWith = (j) =>
-  Object.values(WORDS)
-    .filter((w) => letters(w.ko).includes(j))
-    .sort((a, b) => !split(a.ko[0]).slice(0, 2).includes(j) - !split(b.ko[0]).slice(0, 2).includes(j) || a.ko.length - b.ko.length);
-
-/** Letters taught up to and including a lesson. */
-export const knownAt = (id) => new Set(LESSONS.filter((l) => l.id <= id).flatMap((l) => [...l.fresh]));
-
-/** Consonants taught at the bottom of a block, up to and including a lesson. */
-export const bottomsAt = (id) => new Set(LESSONS.filter((l) => l.id <= id).flatMap((l) => [...l.bottom]));
+/** Practice ranges: "lessons 1 to n". */
+export const RANGES = [4, 8];
 
 // ---------- How it works ----------
 export const LAB = { onsets: 'ㄱㄴㅁㅅ', vowels: 'ㅏㅓㅣㅗㅜㅡ', codas: 'ㄱㄴㅁㅇ' };
@@ -275,12 +242,6 @@ export const CONTRASTS = {
   ],
 };
 
-/**
- * Recordings whose first consonant is hard to place even for a Korean ear, or whose starting pitch
- * is unusual for the speaker. No quiz offers their plain/puffed/tight rival (비 for 피).
- */
-export const UNCLEAR_START = new Set(['비', '피', '도시', '차']);
-
 /** What to listen for. */
 export const CUES = {
   ...Object.fromEntries([...'ㄱㄷㅂㅈㅅ'].map((j) => [j, 'soft, and starts low'])),
@@ -290,19 +251,6 @@ export const CUES = {
 };
 
 // ---------- Signs ----------
-/**
- * Typefaces from Google Fonts (all under the SIL Open Font License). Every stroke must be there:
- * Gugi was dropped because it cuts ㅜ short, so it reads like ㄱ.
- */
-export const FACES = {
-  serif: { source: 'Nanum Myeongjo', label: 'Books', scale: 1 },
-  sign: { source: 'Black Han Sans', label: 'Shop signs', scale: 1 },
-  road: { source: 'Gothic A1', weight: 700, label: 'Road signs', scale: 0.95 },
-  round: { source: 'Jua', label: 'Posters', scale: 1 },
-  pen: { source: 'Nanum Pen Script', label: 'Handwriting', scale: 1.4 },
-  brush: { source: 'East Sea Dokdo', label: 'Brush', scale: 1.45 },
-};
-
 export const LOOKS = [
   { letter: 'ㅈ', sample: '자', note: 'comes in two shapes: a flat line with two legs, or a ㄱ with one extra leg. Same letter.' },
   { letter: 'ㅊ', sample: '차', note: 'is ㅈ plus a stroke on top. That stroke can lie flat, stand up or lean.' },

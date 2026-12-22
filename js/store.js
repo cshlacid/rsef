@@ -1,5 +1,7 @@
 // Progress lives in this browser only.
-const KEY = 'hangul-first.en.v1';
+import { LANG } from './course.js';
+
+const KEY = `hangul-first.${LANG}.v1`; // each language edition has its own lessons
 const DAY = 86400000;
 const GAPS = [0, 1, 3, 7, 16, 35]; // days until a word returns, by box
 

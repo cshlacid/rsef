@@ -1,20 +1,20 @@
 // The exercises. Each one is a function of its content that returns a step: step(ctx) -> { el, start }.
-import { LETTERS, BOTTOM, WORDS, LOAN_HINTS, CUES, UNCLEAR_START, FACES, knownAt, bottomsAt } from './lessons.en.js';
+import { LESSONS, LETTERS, BOTTOM, WORDS, LOAN_HINTS, CUES, knownAt, bottomsAt, T } from './course.js';
 import { split, letters, compose, soundKey, nearMisses, firstDifference, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
 import { h, ko, shuffle, listenButtons, mark } from './ui.js';
-import { play, preload, sharedVoices } from './audio.js';
-import { faceStyle } from './faces.js';
+import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
+import { FACES, faceStyle } from './faces.js';
 import { strokeOrder } from './strokes.js';
 
-const nextButton = (ctx, label = 'Continue') => h('button', { className: 'primary', onclick: () => ctx.next() }, label);
+const nextButton = (ctx, label = T.continue) => h('button', { className: 'primary', onclick: () => ctx.next() }, label);
 
 // ---------- step: the idea of the lesson ----------
 export const tip = (l) => (ctx) =>
   h('section', {},
-    h('p', { className: 'muted' }, `Lesson ${l.id}`),
+    h('p', { className: 'muted' }, T.lesson.name(l.id)),
     h('h2', {}, l.title),
     h('p', {}, l.tip),
-    h('div', { className: 'row' }, nextButton(ctx, 'Start')));
+    h('div', { className: 'row' }, nextButton(ctx, T.lesson.start)));
 
 // ---------- step: meet a block, whole first, then its letters ----------
 export const meet = (word, fresh, bottoms) => (ctx) => {
@@ -35,14 +35,14 @@ export const meet = (word, fresh, bottoms) => (ctx) => {
     const go = nextButton(ctx);
     open.replaceWith(go);
     go.focus();
-  } }, 'Take it apart');
+  } }, T.step.apart);
   return {
     start: audio.start,
     el: h('section', {},
-      h('h2', {}, 'Listen and look at the whole shape'),
+      h('h2', {}, T.step.meet),
       h('div', { className: 'stage' },
         h('div', { className: 'block' + (word.length > 1 ? ' long' : ''), lang: 'ko' }, word),
-        h('p', { className: 'muted meaning' }, WORDS[word].en),
+        h('p', { className: 'muted meaning' }, WORDS[word].means),
         audio.el, more),
       h('div', { className: 'row' }, open)),
   };
@@ -54,19 +54,21 @@ function feedback(box, message, ctx, extra) {
   go.focus();
 }
 
-/** Would telling these two apart rest on a first consonant that isn't clear in the recording? */
-const unfair = (word, other) => {
-  if (![word, other].some((w) => UNCLEAR_START.has(w))) return false;
+/** Do two words start with a plain/puffed/tight pair, like 고 and 코? */
+const rivalStart = (word, other) => {
   const [a, b] = [split(word[0])[0], split(other[0])[0]];
   return a !== b && samePlace({ want: a, got: b });
 };
+/** Would telling these two apart rest on a first consonant that isn't clear in the recording? */
+const unfair = (word, other) => [word, other].some((w) => UNCLEAR_START.has(w)) && rivalStart(word, other);
 
 const feedbackBox = () => h('div', { className: 'feedback', 'aria-live': 'polite' });
 
 // ---------- step: hear it, pick the spelling ----------
 export const pick = (word, lessonId) => (ctx) => {
   const audio = listenButtons(word);
-  const misses = shuffle(nearMisses(word, knownAt(lessonId), bottomsAt(lessonId)).filter((w) => !unfair(word, w)));
+  const misses = shuffle(nearMisses(word, knownAt(lessonId), bottomsAt(lessonId))
+    .filter((w) => !unfair(word, w) && !(LESSONS[lessonId - 1].middle && rivalStart(word, w))));
   // Always offer a plain/puffed/tight rival (고 for 코) when there is one: it's the hardest contrast.
   const rival = misses.find((w) => samePlace(firstDifference(word, w)));
   const wrong = [...new Set([rival, ...misses])].filter(Boolean).slice(0, 3);
@@ -75,23 +77,24 @@ export const pick = (word, lessonId) => (ctx) => {
     const ok = w === word;
     mark(buttons, word, w);
     ctx.answer(word, ok);
-    feedback(fb, ok ? ['Yes. ', ko(word), ` means “${WORDS[word].en}”.`] : explain(word, w), ctx);
+    feedback(fb, ok ? T.step.yesMeans(ko(word), WORDS[word].means) : [...explain(word, w), T.step.listenAgain], ctx);
     if (!ok) audio.start();
   } }, w));
   return {
     start: audio.start,
     el: h('section', {},
-      h('h2', {}, 'Which one do you hear?'),
+      h('h2', {}, T.step.which),
       h('div', { className: 'stage' }, audio.el),
       h('div', { className: 'choices' }, buttons), fb),
   };
 };
 
 function explain(word, got) {
-  const { want, got: heard } = firstDifference(word, got);
-  if (!heard) return ['It is ', ko(word), ', with ', ko(want), ' at the bottom. Listen again.'];
-  if (!want) return ['It is ', ko(word), ', with no ', ko(heard), ' at the bottom. Listen again.'];
-  return ['It is ', ko(word), ', with ', ko(want), ', not ', ko(heard), '. Listen again.'];
+  const { want, got: heard } = firstDifference(word, got) ?? {};
+  const is = T.step.itIs(ko(word));
+  if (want && !heard) return [...is, ...T.step.withBottom(ko(want))];
+  if (heard && !want) return [...is, ...T.step.noBottom(ko(heard))];
+  return want ? [...is, ...T.step.with(ko(want)), ...T.step.not(ko(heard))] : is;
 }
 
 // ---------- step: read it, then find the matching sound ----------
@@ -114,22 +117,21 @@ export const read = (word, isNew = false) => (ctx) => {
       const ok = w === word;
       rows.forEach((r) => {
         r.choose.disabled = true;
-        r.choose.replaceChildren(ko(r.w), h('span', { className: 'muted' }, ` ${WORDS[r.w].en}`));
+        r.choose.replaceChildren(ko(r.w), h('span', { className: 'muted' }, ` ${WORDS[r.w].means}`));
         if (r.w === word) r.choose.className = 'right';
         else if (r.w === w) r.choose.className = 'wrong';
       });
       ctx.answer(word, ok);
-      feedback(fb, [ok ? 'Yes. ' : 'Not that one. ', ko(word), ` means “${WORDS[word].en}”.`,
-        ok && isNew && ' You read a word nobody taught you.', !ok && ' Play them again and compare.'], ctx);
-    } }, `It’s ${name}`);
+      feedback(fb, (ok ? T.step.readRight(ko(word), WORDS[word].means, isNew) : T.step.readWrong(ko(word), WORDS[word].means)), ctx);
+    } }, T.step.itsTake(name));
     const hear = h('button', { onclick: async () => {
-      note.textContent = (await play(w)) === 'failed' ? 'The recording didn’t load. Check your connection and try again.' : '';
-    } }, `Play ${name}`);
+      note.textContent = (await play(w)) === 'failed' ? T.audio.failedTap : '';
+    } }, T.step.playTake(name));
     return { w, choose, el: h('div', { className: 'take' }, hear, choose) };
   });
   return h('section', {},
-    h('h2', {}, 'Read it yourself'),
-    h('p', {}, isNew ? 'This word is new, but you know all its letters. Say it aloud, then find the recording that matches.' : 'Say it aloud. Then find the recording that matches.'),
+    h('h2', {}, T.step.read),
+    h('p', {}, isNew ? T.step.readNew : T.step.readKnown),
     h('div', { className: 'stage' }, h('div', { className: 'block long', lang: 'ko' }, word)),
     h('div', { className: 'takes' }, rows.map((r) => r.el)), note, fb);
 };
@@ -144,14 +146,12 @@ export const typeface = (word, lessonId) => (ctx) => {
     const ok = w === word;
     mark(buttons, word, w);
     ctx.answer(word, ok);
-    const { want, got } = firstDifference(word, w) ?? {};
-    feedback(fb, ok ? ['Yes. ', ko(word), ` means “${WORDS[word].en}”.`]
-      : ['It is ', ko(word), want ? [', with ', ko(want)] : '', got ? [', not ', ko(got)] : '', '. Look at the top one again.'], ctx, audio.el);
+    feedback(fb, ok ? T.step.yesMeans(ko(word), WORDS[word].means) : [...explain(word, w), T.step.lookAgain], ctx, audio.el);
     audio.start();
   } }, w));
   return h('section', {},
-    h('h2', {}, 'Which word is this?'),
-    h('p', { className: 'muted' }, `Style: ${FACES[face].label.toLowerCase()}`),
+    h('h2', {}, T.step.whichWord),
+    h('p', { className: 'muted' }, T.step.style(T.signs.faces[face])),
     h('div', { className: 'stage' }, h('div', { className: 'block long' }, h('span', { lang: 'ko', style: faceStyle(face) }, word))),
     h('div', { className: 'choices' }, buttons), fb);
 };
@@ -166,15 +166,15 @@ export const compare = (set, word) => (ctx) => {
     mark(buttons, word, w);
     ctx.answer(word, ok);
     const letterOf = (x) => firstDifference(x, set.find((y) => y !== x)).want;
-    feedback(fb, [ok ? 'Yes, ' : 'It is ', ko(word), '. Hear them side by side:'], ctx,
+    feedback(fb, T.step.sideBySide(ok, ko(word)), ctx,
       h('div', { className: 'side' }, set.map((x) => h('div', {},
-        h('button', { onclick: () => play(x, 1, by), 'aria-label': `Hear ${x}` }, ko(x), h('span', { className: 'muted' }, ` ${WORDS[x].en}`)),
+        h('button', { onclick: () => play(x, 1, by), 'aria-label': T.step.hear(x) }, ko(x), h('span', { className: 'muted' }, ` ${WORDS[x].means}`)),
         h('p', { className: 'muted' }, ko(letterOf(x)), `: ${CUES[letterOf(x)]}`)))));
   } }, w));
   return {
     start: audio.start,
     el: h('section', {},
-      h('h2', {}, 'Which one do you hear?'),
+      h('h2', {}, T.step.which),
       h('div', { className: 'stage' }, audio.el),
       h('div', { className: 'choices' }, buttons), fb),
   };
@@ -184,14 +184,14 @@ export const compare = (set, word) => (ctx) => {
 /** Why the word is said that way. */
 function reason(word) {
   const at = [...word].findIndex((s) => CLUSTERS[split(s)[2]]);
-  if (at < 0) return slides(word).map(({ at: i, letter }) => [ko(letter, 'c'), ' slides over to ', ko(word[i + 1]), '. ']);
+  if (at < 0) return slides(word).map(({ at: i, letter }) => T.step.slides(ko(letter, 'c'), ko(word[i + 1])));
   const { first, second, said, silent } = CLUSTERS[split(word[at])[2]];
   const vowelNext = word[at + 1] && split(word[at + 1])[0] === 'ㅇ';
-  if (vowelNext && second === 'ㅎ') return [ko('ㅎ', 'c'), ' goes silent and ', ko(first, 'c'), ' slides over. '];
-  if (vowelNext) return [ko(first, 'c'), ' stays and ', ko(second, 'c'), ' slides over. '];
-  if (second === 'ㅎ') return [ko(first, 'c'), ' is said, and ', ko('ㅎ', 'c'), ' adds a puff to the next letter. '];
+  if (vowelNext && second === 'ㅎ') return T.step.hSilent(ko('ㅎ', 'c'), ko(first, 'c'));
+  if (vowelNext) return T.step.secondSlides(ko(first, 'c'), ko(second, 'c'));
+  if (second === 'ㅎ') return T.step.hPuffs(ko(first, 'c'), ko('ㅎ', 'c'));
   const tight = WORDS[word].said[at + 1] && split(WORDS[word].said[at + 1])[0] === 'ㄸ';
-  return [ko(said, 'c'), ' is said and ', ko(silent, 'c'), ' is not. ', tight && ['It leaves the next ', ko('ㄷ'), ' tight. ']];
+  return [T.step.oneSaid(ko(said, 'c'), ko(silent, 'c')), tight && T.step.tightens(ko('ㄷ'))];
 }
 
 export const meetLink = (word) => (ctx) => {
@@ -199,12 +199,12 @@ export const meetLink = (word) => (ctx) => {
   return {
     start: audio.start,
     el: h('section', {},
-      h('h2', {}, 'Spelled one way, said another'),
+      h('h2', {}, T.step.twoWays),
       h('div', { className: 'stage' },
         h('div', { className: 'block long', lang: 'ko' }, word),
-        h('p', { className: 'muted meaning' }, WORDS[word].en),
+        h('p', { className: 'muted meaning' }, WORDS[word].means),
         audio.el,
-        h('p', {}, reason(word), 'It is said ', h('b', {}, ko(WORDS[word].said)), '.')),
+        h('p', {}, reason(word), T.step.itIsSaid(h('b', {}, ko(WORDS[word].said))))),
       h('div', { className: 'row center' }, nextButton(ctx))),
   };
 };
@@ -217,13 +217,13 @@ export const link = (word) => (ctx) => {
     const ok = t === answer;
     mark(buttons, answer, t);
     ctx.answer(word, ok);
-    feedback(fb, [ok ? 'Yes. ' : 'Not quite. ', reason(word), 'Listen:'], ctx, audio.el);
+    feedback(fb, T.step.linkReply(ok, reason(word)), ctx, audio.el);
     audio.start();
   } }, t));
   return h('section', {},
-    h('h2', {}, 'How is it said?'),
-    h('p', {}, 'Read it aloud. Which spelling shows what you said?'),
-    h('div', { className: 'stage' }, h('div', { className: 'block long', lang: 'ko' }, word), h('p', { className: 'muted meaning' }, WORDS[word].en)),
+    h('h2', {}, T.step.howSaid),
+    h('p', {}, T.step.howSaidText),
+    h('div', { className: 'stage' }, h('div', { className: 'block long', lang: 'ko' }, word), h('p', { className: 'muted meaning' }, WORDS[word].means)),
     h('div', { className: 'choices' }, buttons), fb);
 };
 
@@ -257,7 +257,7 @@ export const build = (word, lessonId) => (ctx) => {
   const undo = h('button', { onclick: () => {
     typed.pop().button.disabled = false;
     draw();
-  } }, 'Undo');
+  } }, T.step.undo);
 
   function finish() {
     const got = text();
@@ -267,16 +267,16 @@ export const build = (word, lessonId) => (ctx) => {
     slot.classList.add(ok ? 'yes' : 'no');
     ctx.answer(word, ok);
     feedback(fb,
-      got === word ? `Yes. It means “${WORDS[word].en}”.`
-      : ok ? ['Right by ear: they sound the same. This word is spelled ', ko(word), '.']
-      : ['You built ', ko(got), '. The word is ', ko(word), ': ', ko(need.join(' ')), '.'], ctx);
+      got === word ? T.step.built(WORDS[word].means)
+      : ok ? T.step.sameSound(ko(word))
+      : T.step.youBuilt(ko(got), ko(word), ko(need.join(' '))), ctx);
     if (!ok) audio.start();
   }
   draw();
   return {
     start: audio.start,
     el: h('section', {},
-      h('h2', {}, 'Build what you hear'),
+      h('h2', {}, T.step.build),
       h('div', { className: 'stage' }, audio.el, slot),
       h('div', { className: 'tiles' }, tiles),
       h('div', { className: 'row center' }, undo), fb),
@@ -288,7 +288,7 @@ export const write = (syllable, word) => (ctx) => {
   const SIZE = 640;
   const audio = listenButtons(word);
   const guide = h('span', { lang: 'ko', 'aria-hidden': 'true' }, syllable);
-  const canvas = h('canvas', { width: SIZE, height: SIZE, 'aria-label': `Writing area for ${syllable}` });
+  const canvas = h('canvas', { width: SIZE, height: SIZE, 'aria-label': T.step.writingArea(syllable) });
   const pen = canvas.getContext('2d');
   let drawing = false;
   const point = (e) => {
@@ -315,7 +315,7 @@ export const write = (syllable, word) => (ctx) => {
   const text = h('p');
   const actions = h('div', { className: 'row center' });
   const clear = () => pen.clearRect(0, 0, SIZE, SIZE);
-  const clearButton = () => h('button', { onclick: clear }, 'Clear');
+  const clearButton = () => h('button', { onclick: clear }, T.step.clear);
   const stage = (heading, body, showGuide, ...buttons) => {
     title.textContent = heading;
     text.textContent = body;
@@ -325,48 +325,48 @@ export const write = (syllable, word) => (ctx) => {
   };
   const trace = () => {
     clear();
-    stage('Trace it', 'Follow the numbers. Tap a small letter to see its strokes drawn. Say the sound as you write.', true,
-      clearButton(), h('button', { className: 'primary', onclick: recall }, 'Hide the guide'));
+    stage(T.step.trace, T.step.traceText, true,
+      clearButton(), h('button', { className: 'primary', onclick: recall }, T.step.hideGuide));
   };
   const recall = () => {
     clear();
-    stage('Now from memory', 'Write the same block without the guide.', false,
-      clearButton(), h('button', { className: 'primary', onclick: compare }, 'Compare'));
+    stage(T.step.recall, T.step.recallText, false,
+      clearButton(), h('button', { className: 'primary', onclick: compare }, T.step.compare));
     audio.start();
   };
   const compare = () =>
-    stage('Compare', 'Is every stroke there, on the correct side?', true,
-      h('button', { onclick: trace }, 'Try again'), nextButton(ctx, 'Looks right'));
+    stage(T.step.compare, T.step.compareText, true,
+      h('button', { onclick: trace }, T.step.tryAgain), nextButton(ctx, T.step.looksRight));
   trace();
   return {
     start: audio.start,
     el: h('section', {}, title, text,
-      word !== syllable && h('p', { className: 'muted' }, 'This block is part of ', ko(word), '.'),
+      word !== syllable && h('p', { className: 'muted' }, T.step.partOf(ko(word))),
       audio.el, order, h('div', { className: 'pad' }, guide, canvas), actions),
   };
 };
 
-// ---------- step: read a word English speakers already know ----------
+// ---------- step: read a word learners already know ----------
 const LOANS = Object.values(WORDS).filter((w) => w.loan);
 
 export const decode = (word) => (ctx) => {
-  const answer = WORDS[word].en;
+  const answer = WORDS[word].means;
   const audio = listenButtons(word);
   const fb = feedbackBox();
-  const options = shuffle(LOANS.filter((w) => w.ko !== word)).slice(0, 3).map((w) => w.en);
+  const options = shuffle(LOANS.filter((w) => w.ko !== word)).slice(0, 3).map((w) => w.means);
   const hints = Object.entries(LOAN_HINTS).filter(([j]) => letters(word).includes(j));
   const buttons = shuffle([answer, ...options]).map((t) => h('button', { onclick: () => {
     const ok = t === answer;
     mark(buttons, answer, t);
     ctx.answer(word, ok);
-    feedback(fb, ok ? 'You read that yourself. Here is how Koreans say it:' : `It says “${answer}”. Here is how Koreans say it:`, ctx, audio.el);
+    feedback(fb, ok ? T.step.decoded : T.step.decodeWrong(answer), ctx, audio.el);
     audio.start();
   } }, t));
   return h('section', {},
-    h('h2', {}, 'You already know this word'),
-    h('p', {}, 'Read it aloud, block by block. What is it?'),
+    h('h2', {}, T.step.decode),
+    h('p', {}, T.step.decodeText),
     h('div', { className: 'stage' }, h('div', { className: 'block long', lang: 'ko' }, word)),
-    hints.length > 0 && h('details', { className: 'hint' }, h('summary', {}, 'Need a hint?'),
+    hints.length > 0 && h('details', { className: 'hint' }, h('summary', {}, T.step.hint),
       hints.map(([j, text]) => h('p', {}, ko(j), ` ${text}.`))),
     h('div', { className: 'choices text' }, buttons), fb);
 };

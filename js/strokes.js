@@ -1,5 +1,6 @@
 // Standard stroke order for all 40 letters, drawn as numbered lines that can be played back.
 // A stroke is a list of points in a 100 x 100 box, in the direction it is written.
+import { T } from './course.js';
 const circle = (cx, cy, r) =>
   Array.from({ length: 33 }, (_, i) => {
     const a = -Math.PI / 2 - (i / 32) * 2 * Math.PI; // from the top, anticlockwise
@@ -75,7 +76,7 @@ export function strokeOrder(j, autoplay = false) {
     ...strokes.map((points) => svg('polyline', { points, class: 'under' })), ...lines, ...strokes.map((s, i) => label(s, i + 1)));
   const button = document.createElement('button');
   button.className = 'strokes';
-  button.setAttribute('aria-label', `${j}: ${strokes.length} ${strokes.length === 1 ? 'stroke' : 'strokes'}. Play the order`);
+  button.setAttribute('aria-label', T.step.strokes(j, strokes.length));
   button.append(picture);
   const start = () => {
     picture.classList.remove('playing');

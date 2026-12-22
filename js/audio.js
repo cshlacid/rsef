@@ -1,7 +1,16 @@
 import { RECORDINGS as COURSE } from './recordings.js';
 import { RECORDINGS as EXTRA } from './recordings.extra.js';
+import { RECORDINGS as SPANISH } from './recordings.es.js';
 
-export const RECORDINGS = { ...EXTRA, ...COURSE };
+export const RECORDINGS = { ...SPANISH, ...EXTRA, ...COURSE };
+
+/**
+ * Recordings whose first consonant is hard to place even for a Korean ear, or whose starting pitch
+ * is unusual for the speaker. No quiz offers their plain/puffed/tight rival (비 for 피).
+ */
+export const UNCLEAR_START = new Set(['비', '피', '도시', '차']);
+
+const site = new URL('../', import.meta.url); // pages in other languages live one folder down
 
 let current;
 const cache = new Map();
@@ -13,7 +22,7 @@ export function preload(words) {
       if (!cache.has(url)) {
         const a = new Audio();
         a.preload = 'auto';
-        a.src = url;
+        a.src = new URL(url, site);
         cache.set(url, a);
       }
 }

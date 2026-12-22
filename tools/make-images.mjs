@@ -20,6 +20,7 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'rsef-images-'));
 // Browser windows can't be very small, so small icons are the big one at a smaller scale.
 for (const [name, kind, width, height, scale] of [
   ['share', 'share', 1200, 630, 1],
+  ['share-es', 'share-es', 1200, 630, 1],
   ['icon-512', 'icon', 512, 512, 1],
   ['icon-192', 'icon', 512, 512, 192 / 512],
   ['icon-180', 'icon', 512, 512, 180 / 512],

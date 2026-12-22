@@ -1,0 +1,25 @@
+{
+  "name": "rsef – Aprende a leer hangul",
+  "short_name": "rsef",
+  "description": "Aprende a leer, oír y escribir el alfabeto coreano.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#eef2f0",
+  "theme_color": "#0b5d52",
+  "icons": [
+    {
+      "src": "../images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

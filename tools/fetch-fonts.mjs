@@ -1,11 +1,12 @@
 // Copies the typefaces used on the Signs page into fonts/, cut down to the blocks the site shows.
 // Run it again after adding words or signs (a test fails if a block is missing). Usage: npm run fetch-fonts
 import fs from 'node:fs';
-import { FACES } from '../js/lessons.en.js';
-import { faceBlocks } from '../js/faces.js';
+import * as en from '../js/lessons.en.js';
+import * as es from '../js/lessons.es.js';
+import { FACES, faceBlocks } from '../js/faces.js';
 
 const root = new URL('../', import.meta.url);
-const text = faceBlocks();
+const text = faceBlocks([en, es]);
 // Google serves the compact woff2 format only to browsers it recognises.
 const headers = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' };
 

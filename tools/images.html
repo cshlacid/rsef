@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share or ?kind=icon. -->
+<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share, ?kind=share-es or ?kind=icon. -->
 <html lang="en">
 <meta charset="utf-8">
 <style>
@@ -22,12 +22,17 @@
 <script type="module">
   import { STROKES } from '../js/strokes.js';
   const letter = (j) => `<svg viewBox="8 8 84 84">${STROKES[j].map((points) => `<polyline points="${points}"/>`).join('')}</svg>`;
-  const kind = new URLSearchParams(location.search).get('kind');
+  const [kind, lang = 'en'] = new URLSearchParams(location.search).get('kind').split('-');
+  const text = {
+    en: ['Learn to read Hangul', 'Short lessons for English speakers, with real Korean voices'],
+    es: ['Aprende a leer hangul', 'Lecciones cortas en español, con voces coreanas reales'],
+  }[lang];
+  document.documentElement.lang = lang;
   document.body.className = kind;
   document.body.innerHTML = kind === 'icon'
     ? [...'ㄱㄴㄷㄹ'].map(letter).join('')
     : `<div class="keys">${[...'ㄱㄴㄷㄹ'].map((j, i) => `<div class="key"><span>${'rsef'[i]}</span>${letter(j)}</div>`).join('')}</div>
-       <div><h1>Learn to read Hangul</h1><p>Short lessons for English speakers, with real Korean voices</p></div>`;
+       <div><h1>${text[0]}</h1><p>${text[1]}</p></div>`;
 </script>
 </body>
 </html>

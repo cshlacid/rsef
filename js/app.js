@@ -1,6 +1,6 @@
 // Pages, menu and the running of lessons. Pages live in the address (#how, #lesson-3),
 // so the browser's back button works and learners can move around freely.
-import { LESSONS, WORDS, CONTRASTS } from './lessons.en.js';
+import { LANG, LESSONS, WORDS, CONTRASTS, RANGES, T } from './course.js';
 import { split } from './hangul.js';
 import { preload } from './audio.js';
 import { h, ko, shuffle, show } from './ui.js';
@@ -10,6 +10,7 @@ import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
 import { creditsPage, speakers } from './credits.js';
 import { brandLink } from './brand.js';
+import { languageMenu } from './languages.js';
 import { startAnalytics, countPage, count, analyticsNote } from './analytics.js';
 import * as store from './store.js';
 
@@ -19,7 +20,7 @@ let session = null; // survives moving to another page, so it can be continued
 function begin(hash, name, steps, onEnd) {
   let i = 0, asked = 0, right = 0, answered = false;
   const missed = new Set(), seen = new Set(), retries = new Set();
-  const bar = h('progress', { 'aria-label': 'Progress' });
+  const bar = h('progress', { 'aria-label': T.progress });
   const top = h('div', { className: 'top' }, h('span', { className: 'muted' }, name), bar);
 
   function next() {
@@ -49,7 +50,7 @@ function begin(hash, name, steps, onEnd) {
     },
   };
   function draw() {
-    document.title = `${name} – Hangul`;
+    document.title = T.title.step(name);
     bar.max = steps.length;
     bar.value = i;
     const body = steps[i](ctx);
@@ -67,6 +68,9 @@ function begin(hash, name, steps, onEnd) {
 
 const recordAnswers = ({ seen, missed }) => seen.forEach((w) => store.grade(w, !missed.includes(w)));
 
+/** Two passes over the sets, so most contrasts come up with either word as the answer. */
+const twoPasses = (sets) => [...shuffle(sets), ...shuffle(sets)];
+
 function lesson(l) {
   preload(l.words.map((w) => w.ko));
   const fresh = new Set(l.fresh), bottoms = new Set(l.bottom);
@@ -82,6 +86,10 @@ function lesson(l) {
     some.slice(8).forEach((w) => steps.push(read(w)));
   } else {
     for (const w of meets) steps.push(meet(w, fresh, bottoms), pick(w, l.id));
+    if (l.sets) {
+      preload(l.sets.flat());
+      twoPasses(l.sets).slice(0, 6).forEach((set) => steps.push(compare(set, shuffle(set)[0])));
+    }
     shuffle(plain).slice(0, 8).forEach((w, i) => steps.push([build, pick, read][i % 3](w, i % 3 < 2 && l.id)));
     // Words from outside the course show whether the letters were learned, not just the words.
     shuffle(Object.values(WORDS).filter((w) => w.extra && !w.loan && w.lesson === l.id)).slice(0, 2).forEach((w) => steps.push(read(w.ko, true)));
@@ -95,82 +103,71 @@ function lesson(l) {
   shuffle([...blocks]).slice(0, 2).forEach(([s, w]) => steps.push(write(s, w)));
   shuffle(loans).slice(0, 3).forEach((w) => steps.push(decode(w)));
 
-  begin(`#lesson-${l.id}`, `Lesson ${l.id}`, steps, (result) => {
+  begin(`#lesson-${l.id}`, T.lesson.name(l.id), steps, (result) => {
     recordAnswers(result);
     store.finishLesson(l.id, result.percent);
-    count('lesson_complete', { lesson: l.id, percent: result.percent });
+    count('lesson_complete', { language: LANG, lesson: l.id, percent: result.percent });
     const next = LESSONS[l.id];
     show(
-      h('h1', {}, `${result.percent}% right first time`),
+      h('h1', {}, T.lesson.result(result.percent)),
       result.missed.length
-        ? h('p', {}, 'Worth another look: ', ko(result.missed.join(', ')), '. Today’s words come back for review tomorrow.')
-        : h('p', {}, 'No mistakes. Today’s words come back for review, starting tomorrow.'),
+        ? h('p', {}, T.lesson.another, ko(result.missed.join(', ')), T.lesson.comeBack)
+        : h('p', {}, T.lesson.noMistakes),
       h('div', { className: 'row' },
-        next && h('a', { className: 'button primary', href: `#lesson-${next.id}` }, `Next: ${next.title}`),
-        h('button', { onclick: () => lesson(l) }, 'Do it again'),
-        h('a', { className: 'button', href: '#lessons' }, 'All lessons')));
+        next && h('a', { className: 'button primary', href: `#lesson-${next.id}` }, T.lesson.nextUp(next.title)),
+        h('button', { onclick: () => lesson(l) }, T.lesson.again),
+        h('a', { className: 'button', href: '#lessons' }, T.lesson.all)));
   });
 }
 
 function review(words) {
   preload(words);
-  begin('#session', 'Review', shuffle(words).map((w, i) => (WORDS[w].said ? link(w) : i % 3 === 2 ? read(w) : (i % 3 ? build : pick)(w, WORDS[w].lesson))), (result) => {
+  begin('#session', T.review.name, shuffle(words).map((w, i) => (WORDS[w].said ? link(w) : i % 3 === 2 ? read(w) : (i % 3 ? build : pick)(w, WORDS[w].lesson))), (result) => {
     recordAnswers(result);
     show(
-      h('h1', {}, `${result.percent}% remembered`),
-      h('p', {}, result.missed.length ? 'Missed words come back tomorrow. The others wait longer.' : 'These words now wait longer before they return.'),
-      h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#lessons' }, 'All lessons')));
+      h('h1', {}, T.review.result(result.percent)),
+      h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
+      h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#lessons' }, T.lesson.all)));
   });
 }
 
 // ---------- pages ----------
 const resumeBox = () => session && h('section', { className: 'notice' },
-  h('p', {}, `${session.name} is still open.`),
-  h('a', { className: 'button primary', href: session.hash }, 'Continue'));
+  h('p', {}, T.lessons.stillOpen(session.name)),
+  h('a', { className: 'button primary', href: session.hash }, T.continue));
 
 function lessonsPage() {
-  document.title = 'rsef – Learn to read Hangul';
+  document.title = T.title.home;
   const fresh = !store.started();
   const next = LESSONS.find((l) => store.scoreOf(l.id) == null);
   const due = store.dueWords().filter((w) => WORDS[w]);
   show(
-    h('h1', {}, fresh ? 'Learn to read Hangul' : 'Lessons'),
+    h('h1', {}, fresh ? T.lessons.firstTitle : T.lessons.title),
     fresh && !session && h('div', {},
-      h('p', {}, 'Made for English speakers, with real Korean voices and no romanization to unlearn later. Start whichever way suits you. You can switch at any time from the menu.'),
+      h('p', {}, T.lessons.intro),
       h('div', { className: 'row' },
-        h('a', { className: 'button primary', href: '#how' }, 'See how it works first'),
-        h('a', { className: 'button', href: '#lesson-1' }, 'Jump into lesson 1'))),
+        h('a', { className: 'button primary', href: '#how' }, T.lessons.seeHow),
+        h('a', { className: 'button', href: '#lesson-1' }, T.lessons.jumpIn))),
     resumeBox(),
     due.length > 0 && h('section', { className: 'notice' },
-      h('p', {}, due.length === 1 ? '1 word is ready to review.' : `${due.length} words are ready to review.`),
-      h('button', { className: 'primary', onclick: () => review(due.slice(0, 12)) }, 'Review now')),
+      h('p', {}, T.lessons.due(due.length)),
+      h('button', { className: 'primary', onclick: () => review(due.slice(0, 12)) }, T.lessons.reviewNow)),
     h('ol', { className: 'lessons' }, LESSONS.map((l) => {
       const score = store.scoreOf(l.id);
       return h('li', {}, h('a', { className: l === next ? 'next' : '', href: `#lesson-${l.id}` },
         h('b', {}, `${l.id}. ${l.title}`),
-        h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? 'Next' : ''),
+        h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
     h('footer', {},
-      h('p', {}, 'This course teaches reading and writing the alphabet, not Korean grammar. Your progress is saved in this browser only.'),
-      h('p', {}, `Voices: volunteers ${speakers().map((s) => s.by).join(', ')}, on Wikimedia Commons. `,
-        h('a', { href: '#credits' }, 'Sources and licences')),
+      h('p', {}, T.lessons.scope),
+      h('p', {}, T.lessons.voices([...new Set(speakers().map((s) => s.by))].join(', ')),
+        h('a', { href: '#credits' }, T.lessons.sources)),
       analyticsNote()),
   );
 }
 
 const ROUND = 10;
-const KINDS = {
-  mix: 'A mix of everything',
-  read: 'Read it, find the matching sound',
-  faces: 'Read signs and handwriting',
-  strength: 'Similar sounds: plain, puffed or tight',
-  vowels: 'Similar sounds: ㅓ or ㅗ, ㅡ or ㅜ',
-  pick: 'Hear it, pick the spelling',
-  build: 'Hear it, build the word',
-  write: 'Write from memory',
-  decode: 'Read words you already know',
-};
 const choice = { kind: 'mix', upTo: null }; // remembered while the page is open
 
 function practice() {
@@ -187,66 +184,67 @@ function practice() {
   };
   let steps;
   if (CONTRASTS[choice.kind]) {
-    // Two passes over the sets, so most contrasts come up with either word as the answer.
     const sets = CONTRASTS[choice.kind];
-    steps = [...shuffle(sets), ...shuffle(sets)].slice(0, ROUND).map((set) => compare(set, shuffle(set)[0]));
+    steps = twoPasses(sets).slice(0, ROUND).map((set) => compare(set, shuffle(set)[0]));
     preload(sets.flat());
   } else if (choice.kind === 'decode') steps = loans.slice(0, ROUND).map(make.decode);
   else if (choice.kind === 'mix')
     steps = words.slice(0, ROUND).map((w, i) => (WORDS[w].loan ? make.decode : WORDS[w].said ? link : [make.pick, make.build, make.read, make.write, make.read][i % 5])(w));
   else steps = words.slice(0, ROUND).map(make[choice.kind]);
 
-  if (!steps.length) return practicePage('There are no words like that in this range yet. Try a wider one.');
+  if (!steps.length) return practicePage(T.practice.none);
   if (!CONTRASTS[choice.kind]) preload(words.slice(0, ROUND));
-  begin('#session', 'Practice', steps, (result) => {
+  begin('#session', T.practice.name, steps, (result) => {
     // Words from lessons not yet taken stay out of the review pile.
     recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
     show(
-      h('h1', {}, result.asked ? `${result.percent}% right first time` : 'Round finished'),
-      result.missed.length > 0 && h('p', {}, 'Worth another look: ', ko(result.missed.join(', ')), '.'),
+      h('h1', {}, result.asked ? T.lesson.result(result.percent) : T.practice.finished),
+      result.missed.length > 0 && h('p', {}, T.lesson.another, ko(result.missed.join(', ')), '.'),
       h('div', { className: 'row' },
-        h('button', { className: 'primary', onclick: practice }, 'Another round'),
-        h('a', { className: 'button', href: '#practice' }, 'Change practice'),
-        h('a', { className: 'button', href: '#letters' }, 'Look up letters')));
+        h('button', { className: 'primary', onclick: practice }, T.practice.another),
+        h('a', { className: 'button', href: '#practice' }, T.practice.change),
+        h('a', { className: 'button', href: '#letters' }, T.practice.lookUp)));
   });
 }
 
 function practicePage(problem) {
-  document.title = 'Practice – Hangul';
+  document.title = T.title.practice;
   const ranges = [
-    ...(store.started() ? [['done', 'Lessons I’ve finished']] : []),
-    [4, 'Lessons 1 to 4'], [8, 'Lessons 1 to 8'], [LESSONS.length, 'All lessons'],
+    ...(store.started() ? [['done', T.practice.done]] : []),
+    ...RANGES.map((n) => [n, T.practice.upTo(n)]), [LESSONS.length, T.practice.all],
   ];
   choice.upTo ??= ranges[0][0];
   const option = (name, value, label) => h('label', { className: 'option' },
     h('input', { type: 'radio', name, value, ...(choice[name] === value && { checked: '' }), onchange: () => (choice[name] = value) }), label);
   show(
-    h('h1', {}, 'Practice'),
+    h('h1', {}, T.practice.title),
     resumeBox(),
-    h('p', {}, `Jump in anywhere. A round is up to ${ROUND} questions, and wrong answers come back once.`),
-    h('fieldset', {}, h('legend', {}, 'What to do'), Object.entries(KINDS).map(([k, label]) => option('kind', k, label))),
-    h('fieldset', {}, h('legend', {}, 'Which words'), ranges.map(([v, label]) => option('upTo', v, label))),
-    h('p', { className: 'muted' }, 'Similar sounds always use the same fixed sets, whichever words you choose.'),
+    h('p', {}, T.practice.intro(ROUND)),
+    h('fieldset', {}, h('legend', {}, T.practice.what), Object.entries(T.practice.kinds).map(([k, label]) => option('kind', k, label))),
+    h('fieldset', {}, h('legend', {}, T.practice.which), ranges.map(([v, label]) => option('upTo', v, label))),
+    h('p', { className: 'muted' }, T.practice.fixed),
     problem && h('p', { role: 'alert' }, problem),
-    h('button', { className: 'primary', onclick: practice }, 'Start a round'),
+    h('button', { className: 'primary', onclick: practice }, T.practice.start),
     h('section', { className: 'rule' },
-      h('h2', {}, 'Or just play with blocks'),
-      h('p', {}, 'Combine letters and hunt for the hidden words.'),
+      h('h2', {}, T.practice.lab),
+      h('p', {}, T.practice.labText),
       blockLab()));
 }
 
 // ---------- menu and routing ----------
 const PAGES = {
-  '#lessons': ['Lessons', lessonsPage],
-  '#how': ['How it works', () => howPage(letterRows)],
-  '#letters': ['Letters', lettersPage],
-  '#practice': ['Practice', () => practicePage()],
-  '#signs': ['Signs', signsPage],
+  '#lessons': [T.menu.lessons, lessonsPage],
+  '#how': [T.menu.how, () => howPage(letterRows)],
+  '#letters': [T.menu.letters, lettersPage],
+  '#practice': [T.menu.practice, () => practicePage()],
+  '#signs': [T.menu.signs, signsPage],
 };
 
 history.scrollRestoration = 'manual'; // every page starts at the top
 const brand = brandLink();
 document.getElementById('menu').before(brand);
+const languages = languageMenu();
+document.getElementById('menu').after(languages.menu);
 
 function route() {
   const hash = location.hash || '#lessons';
@@ -255,6 +253,8 @@ function route() {
   const here = PAGES[hash] ? hash : l ? '#lessons' : '';
   document.getElementById('menu').replaceChildren(...Object.entries(PAGES).map(([href, [label]]) =>
     h('a', { href, ...(href === here && { 'aria-current': PAGES[hash] ? 'page' : 'true' }) }, label)));
+  // The pages exist in every language; the lessons differ, so from a lesson you land on the other list.
+  languages.keep(PAGES[hash] && hash !== '#lessons' || hash === '#credits' ? hash : '');
   if (session?.hash === hash) session.resume();
   else if (l) lesson(l);
   else if (PAGES[hash]) PAGES[hash][1]();
