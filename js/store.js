@@ -1,0 +1,41 @@
+// Progress lives in this browser only.
+const KEY = 'hangul-first.en.v1';
+const DAY = 86400000;
+const GAPS = [0, 1, 3, 7, 16, 35]; // days until a word returns, by box
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s?.done && s?.cards) return s;
+  } catch {}
+  return { done: {}, cards: {} };
+}
+const state = load();
+const save = () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {} // private mode: the lesson still works, it just isn't remembered
+};
+
+export const scoreOf = (id) => state.done[id];
+export const started = () => Object.keys(state.done).length > 0;
+
+export function finishLesson(id, percent) {
+  state.done[id] = Math.max(percent, state.done[id] ?? 0);
+  save();
+}
+
+/** Right moves a due word one box up (longer gap); wrong sends it back to tomorrow. */
+export function grade(word, right, now = Date.now()) {
+  const card = state.cards[word];
+  if (right && card && card.due > now) return; // practising early doesn't earn a longer gap
+  const box = right ? Math.min((card?.box ?? 0) + 1, GAPS.length - 1) : 1;
+  state.cards[word] = { box, due: now + GAPS[box] * DAY };
+  save();
+}
+
+export const dueWords = (now = Date.now()) =>
+  Object.entries(state.cards)
+    .filter(([, c]) => c.due <= now)
+    .sort((a, b) => a[1].due - b[1].due)
+    .map(([w]) => w);

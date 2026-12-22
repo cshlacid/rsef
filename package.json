@@ -1,0 +1,11 @@
+{
+  "name": "hangul-first",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node test/serve.mjs",
+    "test": "node --test test/hangul.test.mjs",
+    "fetch-audio": "node tools/fetch-audio.mjs",
+    "fetch-fonts": "node tools/fetch-fonts.mjs"
+  }
+}

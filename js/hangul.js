@@ -1,0 +1,148 @@
+// Hangul syllable arithmetic, plus "do these two spellings sound the same?".
+export const ONSETS = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+export const VOWELS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
+export const CODAS = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+
+export const isVowel = (j) => VOWELS.includes(j);
+
+export function split(syllable) {
+  const n = syllable.charCodeAt(0) - 0xac00;
+  if (n < 0 || n > 11171) return null;
+  return [ONSETS[Math.floor(n / 588)], VOWELS[Math.floor((n % 588) / 28)], CODAS[n % 28]];
+}
+
+export function join(onset, vowel, coda = '') {
+  return String.fromCharCode(
+    0xac00 + ONSETS.indexOf(onset) * 588 + VOWELS.indexOf(vowel) * 28 + CODAS.indexOf(coda)
+  );
+}
+
+/** Every letter of a word in writing order: 산 -> ㅅㅏㄴ */
+export const letters = (word) => [...word].flatMap((s) => split(s).filter(Boolean));
+
+/** Letters typed one by one become blocks; leftovers stay as loose letters. */
+export function compose(jamo) {
+  let out = '';
+  for (let i = 0; i < jamo.length; ) {
+    if (isVowel(jamo[i]) || !isVowel(jamo[i + 1] ?? '')) {
+      out += jamo[i++];
+      continue;
+    }
+    const [onset, vowel] = [jamo[i], jamo[i + 1]];
+    i += 2;
+    let coda = '';
+    const next = jamo[i];
+    if (next && CODAS.includes(next) && !isVowel(jamo[i + 1] ?? '')) {
+      coda = next;
+      i++;
+    }
+    out += join(onset, vowel, coda);
+  }
+  return out;
+}
+
+const CODA_SOUND = {
+  ㄲ: 'ㄱ', ㅋ: 'ㄱ', ㅅ: 'ㄷ', ㅆ: 'ㄷ', ㅈ: 'ㄷ', ㅊ: 'ㄷ', ㅌ: 'ㄷ', ㅎ: 'ㄷ', ㅍ: 'ㅂ',
+};
+const VOWEL_SOUND = { ㅐ: 'ㅔ', ㅒ: 'ㅖ', ㅙ: 'ㅞ', ㅚ: 'ㅞ' };
+
+/** Spellings with equal keys can't be told apart by ear, so never quiz them against each other. */
+export function soundKey(word) {
+  return [...word]
+    .map((s) => {
+      const [on, v, co] = split(s);
+      let vowel = VOWEL_SOUND[v] ?? v;
+      if (vowel === 'ㅖ' && on !== 'ㅇ' && on !== 'ㄹ') vowel = 'ㅔ';
+      if (vowel === 'ㅢ' && on !== 'ㅇ') vowel = 'ㅣ';
+      if ('ㅈㅉㅊ'.includes(on)) vowel = { ㅑ: 'ㅏ', ㅕ: 'ㅓ', ㅛ: 'ㅗ', ㅠ: 'ㅜ' }[vowel] ?? vowel;
+      return on + vowel + (CODA_SOUND[co] ?? co);
+    })
+    .join('.');
+}
+
+// Letters English speakers mix up, by shape or by ear. Used to make useful wrong answers.
+const CONFUSABLE = [
+  'ㅏㅓ', 'ㅗㅜ', 'ㅓㅗ', 'ㅜㅡ', 'ㅣㅡ', 'ㅏㅑ', 'ㅓㅕ', 'ㅗㅛ', 'ㅜㅠ', 'ㅏㅗ', 'ㅏㅣ', 'ㅗㅣ', 'ㅐㅏ', 'ㅔㅓ',
+  'ㅘㅝ', 'ㅟㅢ', 'ㅚㅟ', 'ㅞㅝ', 'ㅙㅘ', 'ㅖㅕ',
+  'ㄱㅋ', 'ㄱㄲ', 'ㅋㄲ', 'ㄷㅌ', 'ㄷㄸ', 'ㅌㄸ', 'ㅂㅍ', 'ㅂㅃ', 'ㅍㅃ', 'ㅈㅊ', 'ㅈㅉ', 'ㅊㅉ', 'ㅅㅆ',
+  'ㄴㄷ', 'ㅁㅂ', 'ㅅㅈ', 'ㄴㄱ', 'ㅇㅎ', 'ㄹㄷ', 'ㄴㅁ', 'ㄴㅇ', 'ㅁㅇ', 'ㄴㅅ', 'ㅇㅁ', 'ㄱㄷ', 'ㄱㅂ', 'ㄹㄴ',
+];
+export const confusableWith = (j) =>
+  CONFUSABLE.filter((p) => p.includes(j)).map((p) => p.replace(j, ''));
+
+/**
+ * One-letter variations of `word` that sound different from it, using only `known` letters
+ * and only `bottoms` underneath. Caught stops (ㄱㅂㅅㅊ) are only tried in the last block,
+ * because before another block they change sound and could end up matching the answer.
+ */
+export function nearMisses(word, known, bottoms) {
+  const seen = new Set([soundKey(word)]);
+  const out = [];
+  [...word].forEach((s, i) => {
+    const parts = split(s);
+    parts.forEach((p, slot) => {
+      if (!p) return;
+      for (const alt of confusableWith(p)) {
+        if (!known.has(alt)) continue;
+        if (slot === 2 && (!bottoms.has(alt) || ('ㄱㅂㅅㅊ'.includes(alt) && i < word.length - 1))) continue;
+        const next = [...parts];
+        next[slot] = alt;
+        const w = [...word];
+        w[i] = join(...next);
+        const candidate = w.join('');
+        const key = soundKey(candidate);
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push(candidate);
+        }
+      }
+    });
+  });
+  return out;
+}
+
+/** First letter where two same-length spellings differ: { want, got } */
+export function firstDifference(want, got) {
+  const a = [...want].map(split);
+  const b = [...got].map((s) => split(s) ?? []);
+  for (let i = 0; i < a.length; i++)
+    for (let k = 0; k < 3; k++) if (a[i][k] !== b[i]?.[k]) return { want: a[i][k], got: b[i]?.[k] };
+  return null;
+}
+
+const FAMILIES = ['ㄱㅋㄲ', 'ㄷㅌㄸ', 'ㅂㅍㅃ', 'ㅈㅊㅉ', 'ㅅㅆ'];
+/** True for differences like ㄱ/ㅋ/ㄲ: same mouth position, different breath and pitch. */
+export const samePlace = ({ want, got }) => FAMILIES.some((f) => want && got && f.includes(want) && f.includes(got));
+
+/** Where a bottom letter slides into the empty ㅇ of the next block: [{ at, letter }] */
+export const slides = (word) =>
+  [...word].map(split).flatMap(([, , coda], i, all) =>
+    'ㄱㄴㄷㄹㅁㅂㅅㅈㅊㅋㅌㅍㄲㅆ'.includes(coda || '-') && all[i + 1]?.[0] === 'ㅇ' ? [{ at: i, letter: coda }] : []);
+
+/** The word written the way it is said once those letters have moved: 음악 -> 으막 */
+export function linked(word, { keep = false, drop = false } = {}) {
+  const parts = [...word].map(split);
+  for (const { at, letter } of slides(word)) {
+    if (!keep) parts[at][2] = '';
+    if (!drop) parts[at + 1][0] = letter;
+  }
+  return parts.map((p) => join(...p)).join('');
+}
+
+/** How many letters must change to turn one word into another. */
+export function distance(a, b) {
+  const [x, y] = [letters(a), letters(b)];
+  let row = y.map((_, i) => i + 1);
+  row.unshift(0);
+  x.forEach((p, i) => {
+    const next = [i + 1];
+    y.forEach((q, k) => next.push(Math.min(row[k + 1] + 1, next[k] + 1, row[k] + (p !== q))));
+    row = next;
+  });
+  return row.at(-1);
+}
+
+/** Two letters at the bottom of a block: which one is said when no vowel follows. */
+export const CLUSTERS = Object.fromEntries(
+  ['ㄳㄱㅅㄱ', 'ㄵㄴㅈㄴ', 'ㄶㄴㅎㄴ', 'ㄺㄹㄱㄱ', 'ㄻㄹㅁㅁ', 'ㄼㄹㅂㄹ', 'ㄽㄹㅅㄹ', 'ㄾㄹㅌㄹ', 'ㄿㄹㅍㅍ', 'ㅀㄹㅎㄹ', 'ㅄㅂㅅㅂ']
+    .map(([cluster, first, second, said]) => [cluster, { first, second, said, silent: said === first ? second : first }]));

@@ -1,0 +1,7 @@
+/* Made by tools/fetch-fonts.mjs. Licences are next to the files in fonts/. */
+@font-face { font-family: "face-serif"; src: url("../fonts/serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "face-sign"; src: url("../fonts/sign.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "face-road"; src: url("../fonts/road.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "face-round"; src: url("../fonts/round.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "face-pen"; src: url("../fonts/pen.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "face-brush"; src: url("../fonts/brush.woff2") format("woff2"); font-display: swap; }
