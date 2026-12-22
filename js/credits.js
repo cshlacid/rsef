@@ -42,5 +42,5 @@ export function creditsPage() {
     h('section', { className: 'rule' },
       h('h2', {}, T.voices.lettering),
       h('p', {}, T.voices.letteringText,
-        faces.map(([name, f], i) => [i > 0 && ', ', h('a', { href: new URL(`../fonts/${name}-OFL.txt`, import.meta.url) }, f.source)]), '.')));
+        faces.map(([name, f], i) => [i > 0 && ', ', h('a', { href: new URL(`../fonts/${name}-OFL.txt`, import.meta.url) }, f.source)]), T.stop)));
 }

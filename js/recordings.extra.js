@@ -204,68 +204,79 @@ export const RECORDINGS = {
  ],
  "벌": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/LL-Q9176_%28kor%29-CHK2605-%EB%B2%8C.wav",
-   "by": "CHK2605"
+   "url": "audio/bc8c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b8/LL-Q9176_%28kor%29-CHK2605-%EB%B2%8C.wav"
   }
  ],
  "벌레": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B2%8C%EB%A0%88.wav",
-   "by": "호로조"
+   "url": "audio/bc8c-b808.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/90/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B2%8C%EB%A0%88.wav"
   }
  ],
  "뱀": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B1%80.wav",
-   "by": "호로조"
+   "url": "audio/bc40.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B1%80.wav"
   }
  ],
  "사자": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%AC%EC%9E%90.wav",
-   "by": "호로조"
+   "url": "audio/c0ac-c790.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/81/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%AC%EC%9E%90.wav"
   }
  ],
  "호랑이": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%98%B8%EB%9E%91%EC%9D%B4.wav",
-   "by": "호로조"
+   "url": "audio/d638-b791-c774.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%98%B8%EB%9E%91%EC%9D%B4.wav"
   }
  ],
  "원숭이": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9B%90%EC%88%AD%EC%9D%B4.wav",
-   "by": "호로조"
+   "url": "audio/c6d0-c22d-c774.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9B%90%EC%88%AD%EC%9D%B4.wav"
   }
  ],
  "다람쥐": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/LL-Q9176_%28kor%29-CHK2605-%EB%8B%A4%EB%9E%8C%EC%A5%90.wav",
-   "by": "CHK2605"
+   "url": "audio/b2e4-b78c-c950.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8b/LL-Q9176_%28kor%29-CHK2605-%EB%8B%A4%EB%9E%8C%EC%A5%90.wav"
   }
  ],
  "돌고래": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LL-Q9176_%28kor%29-CHK2605-%EB%8F%8C%EA%B3%A0%EB%9E%98.wav",
-   "by": "CHK2605"
+   "url": "audio/b3cc-ace0-b798.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LL-Q9176_%28kor%29-CHK2605-%EB%8F%8C%EA%B3%A0%EB%9E%98.wav"
   }
  ],
  "상어": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/LL-Q9176_%28kor%29-CHK2605-%EC%83%81%EC%96%B4.wav",
-   "by": "CHK2605"
+   "url": "audio/c0c1-c5b4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1b/LL-Q9176_%28kor%29-CHK2605-%EC%83%81%EC%96%B4.wav"
   }
  ],
  "참새": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/LL-Q9176_%28kor%29-CHK2605-%EC%B0%B8%EC%83%88.wav",
-   "by": "CHK2605"
+   "url": "audio/cc38-c0c8.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/07/LL-Q9176_%28kor%29-CHK2605-%EC%B0%B8%EC%83%88.wav"
   }
  ],
  "표범": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/LL-Q9176_%28kor%29-CHK2605-%ED%91%9C%EB%B2%94.wav",
-   "by": "CHK2605"
+   "url": "audio/d45c-bc94.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8c/LL-Q9176_%28kor%29-CHK2605-%ED%91%9C%EB%B2%94.wav"
   }
  ],
  "황소": [

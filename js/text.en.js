@@ -6,6 +6,7 @@ export const T = {
   home: 'rsef, home',
   progress: 'Progress',
   languages: 'Languages',
+  stop: '.',
   continue: 'Continue',
 
   title: {

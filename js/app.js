@@ -199,7 +199,7 @@ function practice() {
     recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
     show(
       h('h1', {}, result.asked ? T.lesson.result(result.percent) : T.practice.finished),
-      result.missed.length > 0 && h('p', {}, T.lesson.another, ko(result.missed.join(', ')), '.'),
+      result.missed.length > 0 && h('p', {}, T.lesson.another, ko(result.missed.join(', ')), T.stop),
       h('div', { className: 'row' },
         h('button', { className: 'primary', onclick: practice }, T.practice.another),
         h('a', { className: 'button', href: '#practice' }, T.practice.change),

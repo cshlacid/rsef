@@ -30,11 +30,11 @@ export const EXTRA_WORDS = [
   ['가다', 'ir'], ['까다', 'pelar'], ['자다', 'dormir'], ['덜다', 'quitar una parte'], ['털다', 'sacudir'], ['떨다', 'temblar'], ['돌다', 'girar'], ['갈다', 'moler'], ['깔다', 'extender'],
   ['팔다', 'vender'], ['빨다', 'lavar (ropa)'], ['깨다', 'despertarse; romper'], ['캐다', 'desenterrar'], ['비우다', 'vaciar'], ['피우다', 'fumar; encender'], ['다르다', 'ser diferente'],
   ['뛰다', 'correr; saltar'], ['튀다', 'rebotar'], ['뿔', 'cuerno'], ['구리', 'cobre'], ['사다', 'comprar'], ['걸다', 'colgar'], ['얼다', 'congelarse'], ['울다', 'llorar'], ['알다', 'saber, conocer'],
-  ['몰다', 'conducir (un animal, un coche)'], ['물다', 'morder'], ['골', 'gol'], ['점', 'punto'], ['좀', 'un poco; por favor'], ['도시', 'ciudad'], ['차', 'té; coche, carro'], ['구', 'nueve'], ['비', 'lluvia'], ['피', 'sangre'], ['가지', 'berenjena'], ['가치', 'valor'], ['안다', 'abrazar'],
+  ['몰다', 'conducir (un animal, un coche)'], ['물다', 'morder'], ['골', 'gol'], ['점', 'punto'], ['좀', 'un poco; por favor'], ['도시', 'ciudad'], ['차', 'té; coche, carro'], ['구', 'nueve'], ['비', 'lluvia'], ['피', 'sangre'], ['가지', 'berenjena'], ['가치', 'valor'],
   ['간', 'hígado'], ['감', 'caqui'], ['광', 'brillo'], ['관', 'tubo; ataúd'], ['전', 'antes'], ['검', 'espada'], ['건', 'asunto, caso'], ['천', 'mil; tela'], ['모르다', 'no saber'], ['무르다', 'ser blando'],
   ['이르다', 'ser temprano; llegar a'], ['이루다', 'lograr'],
   // ideas
-  ['꿈', 'sueño'], ['춤', 'baile'], ['글씨', 'letra (caligrafía)'], ['글자', 'letra, carácter'], ['냄새', 'olor'], ['과학', 'ciencia'], ['화학', 'química'], ['교육', 'educación'], ['평화', 'paz'],
+  ['꿈', 'sueño'], ['춤', 'baile'], ['글씨', 'letra (caligrafía)'], ['냄새', 'olor'], ['과학', 'ciencia'], ['화학', 'química'], ['교육', 'educación'], ['평화', 'paz'],
   ['이름', 'nombre'], ['농구', 'baloncesto'], ['배구', 'voleibol'], ['둘', 'dos'], ['셋', 'tres'], ['다섯', 'cinco'], ['여섯', 'seis'], ['일곱', 'siete'], ['아홉', 'nueve'], ['열', 'diez'],
   // verbos y adjetivos, en la forma del diccionario
   ['하다', 'hacer'], ['오다', 'venir'], ['보다', 'ver, mirar'], ['주다', 'dar'], ['크다', 'ser grande'], ['쉬다', 'descansar'], ['살다', 'vivir'], ['놀다', 'jugar, divertirse'],

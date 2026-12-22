@@ -517,12 +517,6 @@ export const RECORDINGS = {
    "license": "CC BY-SA 4.0"
   }
  ],
- "안다": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%95%88%EB%8B%A4.wav",
-   "by": "호로조"
-  }
- ],
  "간": [
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Ko-%EA%B0%84.ogg/Ko-%EA%B0%84.ogg.mp3",
@@ -611,12 +605,6 @@ export const RECORDINGS = {
    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Ko-%EC%9D%B4%EB%A3%A8%EB%8B%A4.ogg/Ko-%EC%9D%B4%EB%A3%A8%EB%8B%A4.ogg.mp3",
    "by": "HappyMidnight",
    "license": "CC BY-SA 4.0"
-  }
- ],
- "글자": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B8%80%EC%9E%90.wav",
-   "by": "호로조"
   }
  ],
  "이름": [

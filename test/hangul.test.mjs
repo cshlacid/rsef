@@ -8,7 +8,7 @@ import { FACES, faceBlocks } from '../js/faces.js';
 import { speakers, sourcePage } from '../js/credits.js';
 
 const COURSES = {};
-for (const lang of ['en', 'es'])
+for (const lang of ['en', 'es', 'ja'])
   COURSES[lang] = {
     ...(await import(`../js/lessons.${lang}.js`)), ...(await import(`../js/words.${lang}.js`)), ...(await import(`../js/text.${lang}.js`)),
   };
@@ -67,12 +67,12 @@ test('every edition has the same interface texts, of the same kind', () => {
   for (const other of others) assert.deepEqual(shape(other), shape(en));
 });
 
-for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png']])
+for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png'], ['ja', 'ja/index.html', /(\d+)の短いレッスン/, 'share-ja.png']])
   test(`${lang}: the page head has the right language and lesson count, and every linked file exists`, () => {
     const at = new URL(`../${page}`, import.meta.url), html = fs.readFileSync(at, 'utf8');
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.equal(Number(html.match(count)[1]), COURSES[lang].LESSONS.length);
-    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['x-default', 'https://rsef.net/']])
+    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['ja', 'https://rsef.net/ja/'], ['x-default', 'https://rsef.net/']])
       assert.ok(html.includes(`<link rel="alternate" hreflang="${l}" href="${url}">`), l);
     const linked = [...html.matchAll(/(?:href|src|content)="([^"\s]+\.(?:css|js|png|webmanifest))"/g)].map((m) => m[1].replace('https://rsef.net/', page === 'index.html' ? '' : '../'));
     assert.ok(linked.some((f) => f.endsWith(`images/${image}`)));
@@ -113,7 +113,8 @@ for (const [lang, course] of Object.entries(COURSES)) {
   }
 
   test(`${lang}: plain and puffed letters are offered against each other`, () => {
-    const misses = nearMisses('코', knownAt(6), bottomsAt(6));
+    const id = LESSONS.find((l) => l.fresh.includes('ㅋ')).id;
+    const misses = nearMisses('코', knownAt(id), bottomsAt(id));
     assert.ok(misses.includes('고'));
     assert.ok(samePlace(firstDifference('코', '고')));
     assert.ok(!samePlace(firstDifference('코', '카')));

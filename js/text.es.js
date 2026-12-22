@@ -6,6 +6,7 @@ export const T = {
   progress: 'Progreso',
   languages: 'Idiomas',
   continue: 'Continuar',
+  stop: '.',
 
   title: {
     home: 'rsef – Aprende a leer hangul', step: (name) => `${name} – Hangul`, how: 'Cómo funciona el hangul', letters: 'Letras – Hangul',
