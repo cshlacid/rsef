@@ -35,7 +35,8 @@ a.button:hover { border-color: var(--teal); }
 a.button.primary { background: var(--teal); color: var(--on-teal); border-color: var(--teal); }
 
 /* Menu */
-header { display: flex; align-items: center; justify-content: center; gap: 0 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+html { scroll-padding-top: 4rem; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 0 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 #menu { display: flex; justify-content: center; gap: .25rem; padding: .4rem .5rem 0; }
 #menu a { padding: .7rem .7rem; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; font-size: .98rem; }
 #menu a:hover { color: var(--ink); }
@@ -196,5 +197,6 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 #brand .flip { width: 26px; height: 28px; transition-delay: calc(var(--i) * 90ms); }
 #brand .flip > * { border-radius: 6px; background: var(--teal-soft); color: var(--teal); }
 #brand .back { background: var(--teal); color: var(--on-teal); }
-@media (max-width: 40rem) { header { flex-direction: column; } #menu { width: 100%; padding-top: 0; } #brand { padding: .55rem .5rem .1rem; } }
+/* On phones the name has its own row, which scrolls away; only the menu row stays. */
+@media (max-width: 40rem) { header { flex-direction: column; top: calc(-28px - .65rem); } #menu { width: 100%; padding-top: 0; } #brand { padding: .55rem .5rem .1rem; } }
 @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
