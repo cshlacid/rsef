@@ -3,43 +3,50 @@
 export const RECORDINGS = {
  "아기": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EA%B8%B0.wav",
-   "by": "CHK2605"
+   "url": "audio/c544-ae30.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/46/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EA%B8%B0.wav"
   }
  ],
  "누나": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/LL-Q9176_%28kor%29-CHK2605-%EB%88%84%EB%82%98.wav",
-   "by": "CHK2605"
+   "url": "audio/b204-b098.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f0/LL-Q9176_%28kor%29-CHK2605-%EB%88%84%EB%82%98.wav"
   }
  ],
  "형": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/LL-Q9176_%28kor%29-CHK2605-%ED%98%95.wav",
-   "by": "CHK2605"
+   "url": "audio/d615.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ed/LL-Q9176_%28kor%29-CHK2605-%ED%98%95.wav"
   }
  ],
  "형제": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LL-Q9176_%28kor%29-CHK2605-%ED%98%95%EC%A0%9C.wav",
-   "by": "CHK2605"
+   "url": "audio/d615-c81c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LL-Q9176_%28kor%29-CHK2605-%ED%98%95%EC%A0%9C.wav"
   }
  ],
  "할머니": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%95%A0%EB%A8%B8%EB%8B%88.wav",
-   "by": "호로조"
+   "url": "audio/d560-ba38-b2c8.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/23/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%95%A0%EB%A8%B8%EB%8B%88.wav"
   }
  ],
  "남자": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%82%A8%EC%9E%90.wav",
-   "by": "호로조"
+   "url": "audio/b0a8-c790.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%82%A8%EC%9E%90.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Ko-%EB%82%A8%EC%9E%90.ogg/Ko-%EB%82%A8%EC%9E%90.ogg.mp3",
+   "url": "audio/b0a8-c790_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Ko-%EB%82%A8%EC%9E%90.ogg/Ko-%EB%82%A8%EC%9E%90.ogg.mp3"
   }
  ],
  "남편": [

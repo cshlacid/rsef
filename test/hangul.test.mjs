@@ -231,3 +231,12 @@ test('stroke counts match the standard order', () => {
   assert.equal(Object.keys(STROKES).length, 40);
   for (const [, j, n] of counts.matchAll(/(.)(\d)/g)) assert.equal(STROKES[j].length, Number(n), j);
 });
+
+test('the page head: lesson count is right, and every linked file exists', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.equal(Number(html.match(/(\d+) short lessons/)[1]), LESSONS.length);
+  const icons = JSON.parse(fs.readFileSync(new URL('../site.webmanifest', import.meta.url), 'utf8')).icons.map((i) => i.src);
+  const linked = [...html.matchAll(/(?:href|src|content)="(?:https:\/\/rsef\.net\/)?([\w./-]+\.(?:css|js|png|webmanifest))"/g)].map((m) => m[1]);
+  assert.ok(linked.includes('images/share.png'));
+  for (const file of [...linked, ...icons]) assert.ok(fs.existsSync(new URL(`../${file}`, import.meta.url)), file);
+});

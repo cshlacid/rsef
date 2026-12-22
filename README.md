@@ -20,6 +20,7 @@
 - `js/hangul.js` 글자 조합·분해, 오답 만들기
 - `js/words.en.js` 레슨 밖의 추가 단어와 듣기 전용 단어
 - `js/recordings.js`, `js/recordings.extra.js` 원어민 녹음 목록 (Wikimedia Commons). 대부분 CC0이고, `license`가 적힌 것은 CC BY-SA 4.0이라 출처 표시가 필요하다. `js/credits.js`가 출처 페이지(`#credits`)를 만든다.
+- `images/` 공유 미리보기 그림과 아이콘. `npm start`를 켠 채 `npm run make-images`로 다시 만든다(원본은 `tools/images.html`).
 - `tools/fetch-audio.mjs` 목록에 있는 녹음을 `audio/`로 내려받는다. `npm run fetch-audio`, 중단 후 다시 실행해도 이어서 받는다.
 
 ## 설계 근거

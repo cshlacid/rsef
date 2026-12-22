@@ -793,32 +793,37 @@ export const RECORDINGS = {
  ],
  "의사": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/LL-Q9176_%28kor%29-CHK2605-%EC%9D%98%EC%82%AC.wav",
-   "by": "CHK2605"
+   "url": "audio/c758-c0ac.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1a/LL-Q9176_%28kor%29-CHK2605-%EC%9D%98%EC%82%AC.wav"
   }
  ],
  "돼지": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%8F%BC%EC%A7%80.wav",
-   "by": "호로조"
+   "url": "audio/b3fc-c9c0.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%8F%BC%EC%A7%80.wav"
   }
  ],
  "시계": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/LL-Q9176_%28kor%29-CHK2605-%EC%8B%9C%EA%B3%84.wav",
-   "by": "CHK2605"
+   "url": "audio/c2dc-acc4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f6/LL-Q9176_%28kor%29-CHK2605-%EC%8B%9C%EA%B3%84.wav"
   }
  ],
  "병원": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B3%91%EC%9B%90.wav",
-   "by": "호로조"
+   "url": "audio/bcd1-c6d0.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e0/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B3%91%EC%9B%90.wav"
   }
  ],
  "스웨덴": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%8A%A4%EC%9B%A8%EB%8D%B4.wav",
-   "by": "호로조"
+   "url": "audio/c2a4-c6e8-b374.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%8A%A4%EC%9B%A8%EB%8D%B4.wav"
   }
  ]
 };

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share or ?kind=icon. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #14211e; }
+  svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+  .share { background: #eef2f0; padding: 70px 80px; display: flex; flex-direction: column; justify-content: space-between; }
+  .keys { display: flex; gap: 26px; }
+  .key { position: relative; width: 210px; height: 210px; border-radius: 34px; background: #0b5d52; color: #fff; box-shadow: 0 14px 0 #073f38; }
+  .key svg { position: absolute; right: 18px; bottom: 14px; width: 142px; stroke-width: 11; }
+  .key span { position: absolute; left: 24px; top: 8px; font-size: 50px; font-weight: 600; color: #a9d8cb; }
+  h1 { font-size: 84px; line-height: 1.1; letter-spacing: -.02em; }
+  p { font-size: 36px; color: #53645f; margin-top: 12px; }
+
+  .icon { background: #0b5d52; color: #fff; display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: 13vw; gap: 5vw; }
+  .icon svg { width: 100%; stroke-width: 14; }
+</style>
+<body>
+<script type="module">
+  import { STROKES } from '../js/strokes.js';
+  const letter = (j) => `<svg viewBox="8 8 84 84">${STROKES[j].map((points) => `<polyline points="${points}"/>`).join('')}</svg>`;
+  const kind = new URLSearchParams(location.search).get('kind');
+  document.body.className = kind;
+  document.body.innerHTML = kind === 'icon'
+    ? [...'ㄱㄴㄷㄹ'].map(letter).join('')
+    : `<div class="keys">${[...'ㄱㄴㄷㄹ'].map((j, i) => `<div class="key"><span>${'rsef'[i]}</span>${letter(j)}</div>`).join('')}</div>
+       <div><h1>Learn to read Hangul</h1><p>Short lessons for English speakers, with real Korean voices</p></div>`;
+</script>
+</body>
+</html>
