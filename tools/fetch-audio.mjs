@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const LISTS = ['js/recordings.js', 'js/recordings.extra.js', 'js/recordings.es.js', 'js/recordings.ja.js'];
+const LISTS = ['js/recordings.js', 'js/recordings.extra.js', 'js/recordings.es.js', 'js/recordings.ja.js', 'js/recordings.zh.js'];
 const PAUSE = 8000; // Wikimedia limits how fast files may be fetched
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toTimeString().slice(0, 8), ...a);

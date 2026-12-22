@@ -77,6 +77,7 @@ export const T = {
     whichWord: '¿Qué palabra es?', style: (label) => `Estilo: ${label.toLowerCase()}`,
 
     sideBySide: (ok, word) => [ok ? 'Sí, es ' : 'Es ', word, '. Escúchalas una al lado de la otra:'], hear: (word) => `Oír ${word}`,
+    pitch: 'La línea muestra lo alta que está la voz en esta grabación. El punto marca dónde empieza.',
 
     slides: (letter, block) => [letter, ' pasa a ', block, '. '],
     hSilent: (h, first) => [h, ' desaparece y ', first, ' cambia de bloque. '],

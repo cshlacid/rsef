@@ -7,7 +7,7 @@
 // Someone arriving at rsef.net/ gets the language they used last or, on a first visit, the one their browser prefers.
 // Links to a certain page, and moves within the site (the language menu), are left alone.
 (() => {
-  const editions = ['en', 'es', 'ja'];
+  const editions = ['en', 'es', 'ja', 'zh'];
   if (!['', '#lessons'].includes(location.hash) || document.referrer.startsWith(location.origin + '/')) return;
   let lang;
   try { lang = localStorage.getItem('rsef.language') || (localStorage.getItem('hangul-first.en.v1') && 'en'); } catch {}
@@ -24,6 +24,7 @@
 <link rel="alternate" hreflang="en" href="https://rsef.net/">
 <link rel="alternate" hreflang="es" href="https://rsef.net/es/">
 <link rel="alternate" hreflang="ja" href="https://rsef.net/ja/">
+<link rel="alternate" hreflang="zh" href="https://rsef.net/zh/">
 <link rel="alternate" hreflang="x-default" href="https://rsef.net/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rsef">

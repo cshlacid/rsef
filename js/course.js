@@ -3,7 +3,7 @@
 // separately for each language, not translated.
 if (globalThis.leaving) await new Promise(() => {}); // index.html is opening another language: start nothing here
 
-export const LANG = globalThis.document?.documentElement.lang || 'en';
+export const LANG = globalThis.document?.documentElement.lang.split('-')[0] || 'en'; // zh-Hans → zh
 
 export const {
   LESSONS, WORDS, wordsWith, knownAt, bottomsAt, RANGES,

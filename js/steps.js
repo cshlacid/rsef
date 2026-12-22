@@ -3,6 +3,7 @@ import { LESSONS, LETTERS, BOTTOM, WORDS, LOAN_HINTS, CUES, knownAt, bottomsAt, 
 import { split, letters, compose, soundKey, nearMisses, firstDifference, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
 import { h, ko, shuffle, listenButtons, mark } from './ui.js';
 import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
+import { PITCH } from './pitch.js';
 import { FACES, faceStyle } from './faces.js';
 import { strokeOrder } from './strokes.js';
 
@@ -50,7 +51,7 @@ export const meet = (word, fresh, bottoms) => (ctx) => {
 
 function feedback(box, message, ctx, extra) {
   const go = nextButton(ctx);
-  box.replaceChildren(...[h('p', {}, message), extra, h('div', { className: 'row' }, go)].filter(Boolean));
+  box.replaceChildren(...[h('p', {}, message), extra, h('div', { className: 'row' }, go)].flat().filter(Boolean));
   go.focus();
 }
 
@@ -157,19 +158,37 @@ export const typeface = (word, lessonId) => (ctx) => {
 };
 
 // ---------- step: similar sounds side by side, always in one voice ----------
+/**
+ * How the voice moved in this recording, on one scale for every word. Drawn only where pitch is what
+ * tells the words apart: a plain consonant at the start (it begins low) against a puffed or tight one.
+ */
+export function pitchLines(set, by) {
+  if (!set.some((w) => 'ㄱㄷㅂㅈ'.includes(split(w[0])[0])) || !set.every((w) => PITCH[w]?.[by])) return null;
+  const at = ([ms, semitones]) => `${8 + ms * 0.36},${(8 + (7 - semitones) * 4.6).toFixed(1)}`;
+  return (word) => {
+    const runs = PITCH[word][by], box = h('div', { className: 'pitch' });
+    box.innerHTML = `<svg viewBox="0 0 160 68" aria-hidden="true"><path class="middle" d="M4 40.2h152"/>${
+      runs.map((run, i) => `<polyline class="${i ? '' : 'first'}" points="${run.map(at).join(' ')}"/>`).join('')}<circle cx="${at(runs[0][0]).split(',')[0]}" cy="${at(runs[0][0]).split(',')[1]}" r="4"/></svg>`;
+    return box;
+  };
+}
+
 export const compare = (set, word) => (ctx) => {
   const by = shuffle(sharedVoices(set))[0];
-  const audio = listenButtons(word, by);
+  const audio = listenButtons(word, by), lines = pitchLines(set, by);
   const fb = feedbackBox();
   const buttons = set.map((w) => h('button', { lang: 'ko', onclick: () => {
     const ok = w === word;
     mark(buttons, word, w);
     ctx.answer(word, ok);
     const letterOf = (x) => firstDifference(x, set.find((y) => y !== x)).want;
-    feedback(fb, T.step.sideBySide(ok, ko(word)), ctx,
+    feedback(fb, T.step.sideBySide(ok, ko(word)), ctx, [
       h('div', { className: 'side' }, set.map((x) => h('div', {},
         h('button', { onclick: () => play(x, 1, by), 'aria-label': T.step.hear(x) }, ko(x), h('span', { className: 'muted' }, ` ${WORDS[x].means}`)),
-        h('p', { className: 'muted' }, ko(letterOf(x)), `: ${CUES[letterOf(x)]}`)))));
+        lines?.(x),
+        h('p', { className: 'muted' }, ko(letterOf(x)), `: ${CUES[letterOf(x)]}`)))),
+      lines && h('p', { className: 'muted note' }, T.step.pitch),
+    ]);
   } }, w));
   return {
     start: audio.start,

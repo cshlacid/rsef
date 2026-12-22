@@ -5,10 +5,11 @@ import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, fi
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
+import { PITCH } from '../js/pitch.js';
 import { speakers, sourcePage } from '../js/credits.js';
 
 const COURSES = {};
-for (const lang of ['en', 'es', 'ja'])
+for (const lang of ['en', 'es', 'ja', 'zh'])
   COURSES[lang] = {
     ...(await import(`../js/lessons.${lang}.js`)), ...(await import(`../js/words.${lang}.js`)), ...(await import(`../js/text.${lang}.js`)),
   };
@@ -55,6 +56,22 @@ test('the font files hold every block they may have to show (if not: npm run fet
   }
 });
 
+test('where a pitch line is drawn, the plain word really starts lower than its rivals', () => {
+  let drawn = 0;
+  for (const { CONTRASTS, LESSONS } of Object.values(COURSES))
+    for (const set of [...CONTRASTS.strength, ...LESSONS.flatMap((l) => l.sets ?? [])]) {
+      const plain = set.find((w) => 'ㄱㄷㅂㅈ'.includes(split(w[0])[0]));
+      if (!plain) continue;
+      for (const by of sharedVoices(set)) {
+        if (!set.every((w) => PITCH[w]?.[by])) continue;
+        drawn++;
+        const start = (w) => PITCH[w][by][0][0][1];
+        for (const w of set) if (w !== plain) assert.ok(start(w) - start(plain) >= 1.5, `${plain} ${start(plain)}, ${w} ${start(w)}`);
+      }
+    }
+  assert.ok(drawn >= 6);
+});
+
 test('stroke counts match the standard order', () => {
   const counts = 'ㄱ1ㄴ1ㄷ2ㄹ3ㅁ3ㅂ4ㅅ2ㅇ1ㅈ2ㅊ3ㅋ2ㅌ3ㅍ4ㅎ3ㄲ2ㄸ4ㅃ8ㅆ4ㅉ4ㅏ2ㅑ3ㅓ2ㅕ3ㅗ2ㅛ3ㅜ2ㅠ3ㅡ1ㅣ1ㅐ3ㅒ4ㅔ3ㅖ4ㅘ4ㅙ5ㅚ3ㅝ4ㅞ5ㅟ3ㅢ2';
   assert.equal(Object.keys(STROKES).length, 40);
@@ -67,12 +84,12 @@ test('every edition has the same interface texts, of the same kind', () => {
   for (const other of others) assert.deepEqual(shape(other), shape(en));
 });
 
-for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png'], ['ja', 'ja/index.html', /(\d+)の短いレッスン/, 'share-ja.png']])
+for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png'], ['ja', 'ja/index.html', /(\d+)の短いレッスン/, 'share-ja.png'], ['zh', 'zh/index.html', /(\d+)节短课程/, 'share-zh.png']])
   test(`${lang}: the page head has the right language and lesson count, and every linked file exists`, () => {
     const at = new URL(`../${page}`, import.meta.url), html = fs.readFileSync(at, 'utf8');
-    assert.ok(html.includes(`<html lang="${lang}">`));
+    assert.ok(html.includes(`<html lang="${lang === 'zh' ? 'zh-Hans' : lang}">`));
     assert.equal(Number(html.match(count)[1]), COURSES[lang].LESSONS.length);
-    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['ja', 'https://rsef.net/ja/'], ['x-default', 'https://rsef.net/']])
+    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['ja', 'https://rsef.net/ja/'], ['zh', 'https://rsef.net/zh/'], ['x-default', 'https://rsef.net/']])
       assert.ok(html.includes(`<link rel="alternate" hreflang="${l}" href="${url}">`), l);
     const linked = [...html.matchAll(/(?:href|src|content)="([^"\s]+\.(?:css|js|png|webmanifest))"/g)].map((m) => m[1].replace('https://rsef.net/', page === 'index.html' ? '' : '../'));
     assert.ok(linked.some((f) => f.endsWith(`images/${image}`)));
@@ -101,6 +118,7 @@ test('rsef.net/ opens the language used last, or the one the browser prefers', (
   assert.equal(goes({ prefers: ['es-MX', 'en'] }), 'es/');
   assert.equal(goes({ prefers: ['ca', 'ES-es', 'en'] }), 'es/', 'the first one we have');
   assert.equal(goes({ prefers: ['en-GB', 'ja'] }), null);
+  assert.equal(goes({ prefers: ['zh-TW', 'en'] }), 'zh/');
   assert.equal(goes({ prefers: ['ko-KR'] }), null, 'no edition: English');
   assert.equal(goes({ prefers: ['ja'], blocked: true }), 'ja/');
   // later visits

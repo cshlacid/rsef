@@ -19,6 +19,7 @@ main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 4rem; outline: 0;
 h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.12; letter-spacing: -.02em; margin: 1.5rem 0 .6rem; text-wrap: balance; }
 h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 .5rem; text-wrap: balance; }
 p { margin: 0 0 1rem; max-width: 60ch; }
+body:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
 body:lang(ja) { font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif; } /* else a Korean system font draws the kanji */
 :lang(ja) :is(h1, h2, h3, .button, button) { word-break: auto-phrase; }
 .muted { color: var(--muted); }
@@ -44,6 +45,12 @@ header { position: sticky; top: 0; z-index: 5; display: flex; align-items: cente
 #menu a:hover { color: var(--ink); }
 #menu a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--teal); }
 #menu a:focus-visible { outline-offset: -3px; }
+
+/* Pitch lines in the side-by-side comparison */
+.pitch svg { display: block; width: 100%; max-width: 13rem; margin: .4rem auto 0; fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pitch .middle { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.pitch .first { stroke: var(--teal); stroke-width: 4.5; }
+.pitch circle { fill: var(--teal); stroke: none; }
 
 /* Languages */
 #languages { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); font-size: .92rem; }

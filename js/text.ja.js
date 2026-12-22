@@ -76,6 +76,7 @@ export const T = {
     whichWord: 'どの単語でしょう？', style: (label) => `書体：${label}`,
 
     sideBySide: (ok, word) => [ok ? '正解。' : '正解は', word, ok ? 'です。並べて聞いてみましょう。' : '。並べて聞いてみましょう。'], hear: (word) => `${word}を聞く`,
+    pitch: '線は、この録音の声の高さです。点が出だしの高さを示します。',
 
     slides: (letter, block) => [letter, 'が', block, 'の席に移ります。'],
     hSilent: (h, first) => [h, 'は消え、', first, 'が隣の席に移ります。'],

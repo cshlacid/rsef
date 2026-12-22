@@ -1,0 +1,166 @@
+// Interface text for the Chinese edition (simplified). Same keys as text.en.js; see the notes there.
+export const T = {
+  menu: { lessons: '课程', how: '原理', letters: '字母', practice: '练习', signs: '招牌' },
+  home: 'rsef，首页',
+  progress: '进度',
+  languages: '语言',
+  continue: '继续',
+  stop: '。',
+
+  title: {
+    home: 'rsef – 学会读韩文字母', step: (name) => `${name} – 韩文字母`, how: '韩文字母的原理', letters: '字母表 – 韩文字母',
+    practice: '练习 – 韩文字母', signs: '读招牌 – 韩文字母', voices: '录音 – 韩文字母',
+  },
+
+  audio: {
+    listen: '听', slower: '慢一点', blocked: '点“听”播放录音。',
+    failed: '录音没有加载出来。请检查网络，再点一次“听”。',
+    failedTap: '录音没有加载出来。请检查网络后再试一次。',
+  },
+
+  lessons: {
+    firstTitle: '学会读韩文字母', title: '课程',
+    intro: '从造字原理开始，借助拼音和汉字，学会读写韩文字母（한글）。所有录音都来自韩语母语者。从哪里开始都可以，随时能从菜单切换。',
+    seeHow: '先看原理', jumpIn: '直接上第1课',
+    stillOpen: (name) => `“${name}”还没有学完。`,
+    due: (n) => `有${n}个词该复习了。`,
+    reviewNow: '现在复习', next: '下一课',
+    scope: '这里只教字母的读写，不教韩语语法。学习进度只保存在这个浏览器里。',
+    voices: (names) => `录音：${names}，由志愿者录制，发布在 Wikimedia Commons。`, sources: '来源和许可',
+  },
+
+  lesson: {
+    name: (id) => `第${id}课`,
+    result: (percent) => `一次答对 ${percent}%`,
+    another: '值得再看一遍的词：', comeBack: '。今天的词明天会再出现，供你复习。',
+    noMistakes: '全部答对。今天的词从明天起会再出现，供你复习。',
+    nextUp: (title) => `下一课：${title}`, again: '再来一遍', all: '全部课程', start: '开始',
+  },
+
+  review: {
+    name: '复习', result: (percent) => `你记住了 ${percent}%`,
+    missed: '答错的词明天会再出现，其他的词会隔得更久。', allRight: '这些词下次会隔得更久再出现。',
+  },
+
+  practice: {
+    name: '练习', title: '练习', finished: '这一轮完成了',
+    kinds: {
+      mix: '混合练习', strength: '相近的音：松音、送气音、紧音（听高低）', vowels: '相近的音：ㅗ、ㅜ、ㅓ、ㅡ', finals: '相近的音：收音ㄴ、ㅁ、ㅇ',
+      read: '读出来，选对应的录音', faces: '读招牌和手写字',
+      pick: '听录音，选写法', build: '听录音，拼出单词', write: '凭记忆书写', decode: '读你已经认识的词',
+    },
+    intro: (n) => `从哪里开始都可以。一轮最多${n}题，答错的会再出现一次。`,
+    what: '练什么', which: '用哪些词', done: '我学完的课', upTo: (n) => `第1至${n}课`, all: '全部课程',
+    fixed: '“相近的音”总是用固定的几组词，不受所选范围影响。每天听一小会儿，比一次听很久更好。',
+    none: '这个范围里还没有合适的词，换一个更大的范围试试。',
+    start: '开始一轮', another: '再来一轮', change: '换个练习', lookUp: '查字母',
+    lab: '或者随便拼拼看', labText: '组合字母，找出藏起来的单词。',
+  },
+
+  // ---------- 题目 ----------
+  step: {
+    meet: '边听边看整体的形状', apart: '拆开来看',
+    which: '你听到的是哪一个？',
+    yesMeans: (word, means) => ['对了。', word, `的意思是“${means}”。`],
+    itIs: (word) => ['答案是', word, '。'],
+    withBottom: (letter) => ['下面有', letter, '。'], noBottom: (letter) => ['下面没有', letter, '。'],
+    with: (letter) => ['是', letter], not: (letter) => ['，不是', letter, '。'],
+    listenAgain: '再听一遍。', lookAgain: '再看看上面的字。',
+
+    read: '自己读', readNew: '这个词你没学过，但每个字母都认识。先读出声，再选出对应的录音。',
+    readKnown: '先读出声，再选出对应的录音。',
+    itsTake: (name) => `选${name}`, playTake: (name) => `播放${name}`,
+    readRight: (word, means, isNew) => ['对了。', word, `的意思是“${means}”。`, isNew && '没人教过你这个词，你自己读出来了。'],
+    readWrong: (word, means) => ['不是这个。', word, `的意思是“${means}”。再听一遍，比较一下。`],
+
+    whichWord: '这是哪个词？', style: (label) => `字体：${label}`,
+
+    sideBySide: (ok, word) => [ok ? '对了，是' : '答案是', word, '。放在一起听听看：'], hear: (word) => `听${word}`,
+    pitch: '线表示这段录音里声音的高低，圆点是起点。',
+
+    slides: (letter, block) => [letter, '搬到', block, '的空位上。'],
+    hSilent: (h, first) => [h, '消失，', first, '搬到下一块。'],
+    secondSlides: (first, second) => [first, '留下，', second, '搬到下一块。'],
+    hPuffs: (first, h) => ['读', first, '，', h, '让后面的字母送气。'],
+    oneSaid: (said, silent) => ['读', said, '，不读', silent, '。'],
+    tightens: (letter) => ['后面的', letter, '变成紧音。'],
+    twoWays: '写法和读法不一样', itIsSaid: (said) => ['读作', said, '。'],
+    howSaid: '怎么读？', howSaidText: '先读出声。哪一个写出了你的读音？',
+    linkReply: (ok, why) => [ok ? '对了。' : '不对。', why, '听一听：'],
+
+    build: '听到什么，就拼什么', undo: '撤销',
+    built: (means) => `对了，意思是“${means}”。`,
+    sameSound: (word) => ['读音对了，两个听起来一样。不过这个词写作', word, '。'],
+    youBuilt: (got, word, letters) => ['你拼的是', got, '，答案是', word, '（', letters, '）。'],
+
+    clear: '清除', writingArea: (s) => `书写${s}的区域`, partOf: (word) => ['这一块是', word, '的一部分。'],
+    trace: '描一遍', traceText: '按数字的顺序写。点小字母可以看笔顺。一边写一边读出声。', hideGuide: '隐藏范字',
+    recall: '现在凭记忆写', recallText: '不看范字，写出同一块。', compare: '对照',
+    compareText: '每一笔都有吗？都在正确的一边吗？', tryAgain: '再写一次', looksRight: '写对了',
+    strokes: (letter, n) => `${letter}：${n}画。看笔顺`,
+
+    decode: '这个词你已经认识', decodeText: '一块一块读出声。这是什么？', hint: '需要提示吗？',
+    decoded: '你自己读出来了。韩国人是这样说的：', decodeWrong: (means) => `写的是“${means}”。韩国人是这样说的：`,
+  },
+
+  // ---------- 原理 ----------
+  lab: {
+    tall: (vowel, onset) => [vowel, '是竖的，写在', onset, '的右边。'],
+    flat: (vowel, onset) => [vowel, '是横的，写在', onset, '的下面。'],
+    coda: (coda) => [coda, '写在最下面。'],
+    realWord: (word, means) => ['这是一个真实的词：', word, `，“${means}”。`],
+    notWord: '这一块你会读，不过它不是藏起来的单词。',
+    found: (n, all) => `找到的单词：${n} / ${all}`,
+    consonant: '声母', vowel: '元音', bottom: '收音', none: '无',
+  },
+  how: {
+    title: '韩文字母的原理',
+    intro: '韩文字母创制于1440年代，目的就是让人容易学会。几条规则就能解释几乎所有字母。这一页的字母都不用背。',
+    vowels: '元音：天、地、人', vowelsText: '最初的元音只有三个形象：圆点是天，横线是地，竖线是人。点放在人的左右、地的上下，就得到不同的元音。后来圆点写成了短线。短线变成两条，前面就多一个很短的 i。',
+    blocks: '字母拼成方块', blocksText: '一个方块就是一个音节：先写声母，再写元音，有时下面还有一个收音。这很像用偏旁拼成汉字，但部件表示的是声音，不是意思。试着拼一拼。',
+    mouth: '辅音：发音时的口型', mouthText: '五个基本形状画的是嘴、舌头和喉咙。图中的脸朝左。', mouthLabel: (j) => `发${j}时嘴部的侧面图`,
+    strokes: '多一笔，声音更强', strokesText: '其他辅音都从这五个来。加一笔，声音更强，多数会送气；写两遍，喉咙绷紧，不送气。点任何一个字母都可以听。',
+    linking: '收音会搬进空位', linkingText: '方块开头的ㅇ不发音，是一个空位。如果前一块有收音，它就搬到这个空位上。음악（音乐）读作으막。普通话里“西安”不会读成“先”，韩语正好相反。',
+    linkingTry: '听一听，试一试',
+    guess: '只用规则，猜猜看', yes: '对了。', no: '不对。',
+    start: '开始第1课', practice: '去练习',
+  },
+
+  // ---------- 字母表 ----------
+  letters: {
+    title: '全部字母', intro: '点一个字母，看笔顺和发音，听真实的单词。',
+    more: (n) => `还有${n}个`, hear: (word, means) => `听${word}（${means}）`, practise: (id) => `在第${id}课练习`,
+    same: '不用分辨的区别', sameText: '有些字母写法不同，但在日常韩语里听起来一样。听不出区别很正常，多数韩国人也不区分。写法跟着单词记就好，练习里不会让你用耳朵分辨它们。',
+    double: '两个收音写在一起', doubleText: '方块下面可以并排写两个字母，这样的组合有十一种。平时只读其中一个，后面接元音时两个都能听到。还有ㄳ和ㄽ，但很少见到。', doubleTry: '练习一下',
+    different: '值得花力气分辨的区别', differentText: '刚开始可能觉得一样，但对韩国人来说是不同的音，弄混了会变成另一个词。',
+    shared: '从拼音和汉字找线索',
+    sharedText: [
+      '韩语里有大量汉字词。知道一个字的拼音，常常能猜到它的韩语读音，特别是收音。规则有例外，拿不准的时候当作线索就好。',
+      '外来语也有固定的写法。不过这只是写法，说韩语时请发韩语的音：ㅍ是双唇音，不是 f。',
+    ],
+  },
+
+  // ---------- 招牌 ----------
+  signs: {
+    title: '读真实的招牌', intro: '韩国的招牌和菜单上，有很多汉字词、外来语和你熟悉的地名。这里会用到所有课的字母，读不出来的，学完再回来看。',
+    where: (means) => `哪个是“${means}”？`, says: (ok, word, means) => [ok ? '对了，' : '不对，', word, `是“${means}”。`],
+    done: (n, thing) => `${n}个全部读对了。${thing}你都会读了。`, again: '再来一次',
+    study: '先看着意思读出声，然后把意思藏起来。', hide: '隐藏意思',
+    looks: '同一个字母，不同的字体', looksText: '招牌、书本和手写字，跟课本上的样子不完全一样。容易认错的主要是这五个字母。',
+    practise: '练习阅读',
+    faces: { serif: '书本', sign: '店铺招牌', road: '路牌', round: '海报', pen: '手写', brush: '毛笔' },
+  },
+
+  voices: {
+    title: '录音', intro: '每个词都由志愿者录制，发布在 Wikimedia Commons。点单词可以打开原始页面。',
+    converted: '。Ogg 文件转换成了 MP3，其他没有改动。',
+    lettering: '字体', letteringText: '招牌页面使用的字体都是免费字体，采用 SIL Open Font License：',
+  },
+
+  analytics: {
+    label: '访问统计', ask: '可以用 Google Analytics 统计你的访问和答题结果吗？它会使用 Cookie，帮助我们了解哪些课需要改进。无论怎么选，课程内容都一样。',
+    allow: '允许', deny: '不允许',
+    on: '我们用 Google Analytics（使用 Cookie）统计访问和答题结果，不记录姓名。', off: '目前没有统计你的访问。',
+    turnOff: '关闭统计', turnOn: '允许统计',
+  },
+};

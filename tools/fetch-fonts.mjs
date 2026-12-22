@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import * as en from '../js/lessons.en.js';
 import * as es from '../js/lessons.es.js';
 import * as ja from '../js/lessons.ja.js';
+import * as zh from '../js/lessons.zh.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 
 const root = new URL('../', import.meta.url);
-const text = faceBlocks([en, es, ja]);
+const text = faceBlocks([en, es, ja, zh]);
 // Google serves the compact woff2 format only to browsers it recognises.
 const headers = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' };
 
