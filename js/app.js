@@ -10,6 +10,7 @@ import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
 import { creditsPage, speakers } from './credits.js';
 import { brandLink } from './brand.js';
+import { startAnalytics, countPage, count, analyticsNote } from './analytics.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -97,6 +98,7 @@ function lesson(l) {
   begin(`#lesson-${l.id}`, `Lesson ${l.id}`, steps, (result) => {
     recordAnswers(result);
     store.finishLesson(l.id, result.percent);
+    count('lesson_complete', { lesson: l.id, percent: result.percent });
     const next = LESSONS[l.id];
     show(
       h('h1', {}, `${result.percent}% right first time`),
@@ -152,7 +154,8 @@ function lessonsPage() {
     h('footer', {},
       h('p', {}, 'This course teaches reading and writing the alphabet, not Korean grammar. Your progress is saved in this browser only.'),
       h('p', {}, `Voices: volunteers ${speakers().map((s) => s.by).join(', ')}, on Wikimedia Commons. `,
-        h('a', { href: '#credits' }, 'Sources and licences'))),
+        h('a', { href: '#credits' }, 'Sources and licences')),
+      analyticsNote()),
   );
 }
 
@@ -248,6 +251,7 @@ document.getElementById('menu').before(brand);
 function route() {
   const hash = location.hash || '#lessons';
   const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
+  const known = l || PAGES[hash] || hash === '#credits' || session?.hash === hash;
   const here = PAGES[hash] ? hash : l ? '#lessons' : '';
   document.getElementById('menu').replaceChildren(...Object.entries(PAGES).map(([href, [label]]) =>
     h('a', { href, ...(href === here && { 'aria-current': PAGES[hash] ? 'page' : 'true' }) }, label)));
@@ -260,9 +264,11 @@ function route() {
     location.replace('#practice');
   }
   else location.replace('#lessons');
+  if (known) countPage(hash);
 }
 window.addEventListener('hashchange', route);
 const turnBrand = () => brand.classList.toggle('over');
 window.addEventListener('hashchange', turnBrand);
 setTimeout(turnBrand, 900); // seen as rsef first, then as ㄱㄴㄷㄹ
+startAnalytics();
 route();

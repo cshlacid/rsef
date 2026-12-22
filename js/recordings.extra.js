@@ -1703,27 +1703,31 @@ export const RECORDINGS = {
  ],
  "좁다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A2%81%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/c881-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/99/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A2%81%EB%8B%A4.wav"
   }
  ],
  "굵다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B5%B5%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/ad75-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B5%B5%EB%8B%A4.wav"
   }
  ],
  "긁다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%81%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/ae01-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%81%EB%8B%A4.wav"
   }
  ],
  "걸": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/Ko-%EA%B1%B8.ogg/Ko-%EA%B1%B8.ogg.mp3",
+   "url": "audio/ac78.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/Ko-%EA%B1%B8.ogg/Ko-%EA%B1%B8.ogg.mp3"
   }
  ],
  "공항": [

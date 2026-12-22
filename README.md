@@ -15,6 +15,7 @@
 - `fonts/` 간판용 글꼴 6종(SIL OFL, 라이선스 문서 포함). 사이트에 나오는 글자만 들어 있어, 단어나 간판을 추가하면 `npm run fetch-fonts`를 다시 실행한다. `css/fonts.css`도 이 도구가 만든다.
 - `js/how.js` 한글의 원리, `js/letters.js` 글자표
 - `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ)
+- `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보내므로 GA의 '브라우저 방문 기록 이벤트에 따른 페이지 변경'은 꺼야 한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
 - `js/hangul.js` 글자 조합·분해, 오답 만들기
 - `js/words.en.js` 레슨 밖의 추가 단어와 듣기 전용 단어

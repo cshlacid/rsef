@@ -200,3 +200,9 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 /* On phones the name has its own row, which scrolls away; only the menu row stays. */
 @media (max-width: 40rem) { header { flex-direction: column; top: calc(-28px - .65rem); } #menu { width: 100%; padding-top: 0; } #brand { padding: .55rem .5rem .1rem; } }
 @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
+
+/* Visit statistics */
+#consent { max-width: 40rem; margin: 1rem auto 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+#consent p { margin-bottom: .75rem; }
+button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text-decoration: underline; }
+@media (max-width: 42rem) { #consent { margin-inline: 1rem; } }

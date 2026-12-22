@@ -723,8 +723,9 @@ export const RECORDINGS = {
  ],
  "뿌리": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%BF%8C%EB%A6%AC.wav",
-   "by": "호로조"
+   "url": "audio/bfcc-b9ac.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/7d/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%BF%8C%EB%A6%AC.wav"
   }
  ],
  "짜다": [
@@ -736,50 +737,58 @@ export const RECORDINGS = {
  ],
  "코끼리": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%BD%94%EB%81%BC%EB%A6%AC.wav",
-   "by": "호로조"
+   "url": "audio/cf54-b07c-b9ac.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/51/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%BD%94%EB%81%BC%EB%A6%AC.wav"
   }
  ],
  "귀": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B7%80.wav",
-   "by": "호로조"
+   "url": "audio/adc0.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/48/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B7%80.wav"
   }
  ],
  "쥐": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A5%90.wav",
-   "by": "호로조"
+   "url": "audio/c950.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/bb/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A5%90.wav"
   }
  ],
  "뇌": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/LL-Q9176_%28kor%29-CHK2605-%EB%87%8C.wav",
-   "by": "CHK2605"
+   "url": "audio/b1cc.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/06/LL-Q9176_%28kor%29-CHK2605-%EB%87%8C.wav"
   }
  ],
  "월": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/LL-Q9176_%28kor%29-CHK2605-%EC%9B%94.wav",
-   "by": "CHK2605"
+   "url": "audio/c6d4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/LL-Q9176_%28kor%29-CHK2605-%EC%9B%94.wav"
   }
  ],
  "예": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/LL-Q9176_%28kor%29-CHK2605-%EC%98%88.wav",
-   "by": "CHK2605"
+   "url": "audio/c608.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d7/LL-Q9176_%28kor%29-CHK2605-%EC%98%88.wav"
   }
  ],
  "사과": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/LL-Q9176_%28kor%29-Diahasy-%EC%82%AC%EA%B3%BC.wav",
-   "by": "Diahasy"
+   "url": "audio/c0ac-acfc.wav",
+   "by": "Diahasy",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/30/LL-Q9176_%28kor%29-Diahasy-%EC%82%AC%EA%B3%BC.wav"
   }
  ],
  "과일": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B3%BC%EC%9D%BC.wav",
-   "by": "호로조"
+   "url": "audio/acfc-c77c.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B3%BC%EC%9D%BC.wav"
   }
  ],
  "의사": [
