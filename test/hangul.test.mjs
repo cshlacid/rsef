@@ -81,6 +81,40 @@ for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short less
     for (const { src } of JSON.parse(fs.readFileSync(manifest, 'utf8')).icons) assert.ok(fs.existsSync(new URL(src, manifest)), src);
   });
 
+test('rsef.net/ opens the language used last, or the one the browser prefers', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const script = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
+  assert.deepEqual(eval(script.match(/editions = (\[.*?\])/)[1]), Object.keys(COURSES));
+  const storage = (items) => ({ getItem: (k) => items[k] ?? null, setItem: (k, v) => (items[k] = v) });
+  const arrive = ({ prefers = ['en-US'], stored = {}, hash = '', search = '', referrer = '', blocked = false }) => {
+    let to = null;
+    const window = {}, session = {};
+    const location = { hash, search, origin: 'https://rsef.net', replace: (url) => (to = url) };
+    const local = blocked ? { getItem() { throw new Error('blocked'); } } : storage(stored);
+    new Function('window', 'location', 'document', 'navigator', 'localStorage', 'sessionStorage', script)(window, location, { referrer }, { languages: prefers }, local, storage(session));
+    assert.equal(!!window.leaving, to != null);
+    return [to, session['rsef.from']];
+  };
+  const goes = (visit) => arrive(visit)[0];
+  // first visit
+  assert.equal(goes({ prefers: ['ja', 'en-US'] }), 'ja/');
+  assert.equal(goes({ prefers: ['es-MX', 'en'] }), 'es/');
+  assert.equal(goes({ prefers: ['ca', 'ES-es', 'en'] }), 'es/', 'the first one we have');
+  assert.equal(goes({ prefers: ['en-GB', 'ja'] }), null);
+  assert.equal(goes({ prefers: ['ko-KR'] }), null, 'no edition: English');
+  assert.equal(goes({ prefers: ['ja'], blocked: true }), 'ja/');
+  // later visits
+  assert.equal(goes({ stored: { 'rsef.language': 'es' }, prefers: ['ja'] }), 'es/');
+  assert.equal(goes({ stored: { 'rsef.language': 'en' }, prefers: ['ja'] }), null);
+  assert.equal(goes({ stored: { 'hangul-first.en.v1': '{}' }, prefers: ['ja'] }), null, 'already learning in English');
+  assert.equal(goes({ stored: { 'rsef.language': 'xx' }, prefers: ['ja'] }), 'ja/');
+  // left alone: links to a page, and the language menu
+  assert.equal(goes({ prefers: ['ja'], hash: '#letters' }), null);
+  assert.equal(goes({ prefers: ['ja'], hash: '#lessons' }), 'ja/');
+  assert.equal(goes({ stored: { 'rsef.language': 'ja' }, referrer: 'https://rsef.net/ja/' }), null);
+  assert.deepEqual(arrive({ prefers: ['ja'], referrer: 'https://www.google.com/', search: '?utm_source=x' }), ['ja/?utm_source=x', 'https://www.google.com/']);
+});
+
 // ---------- each language edition ----------
 for (const [lang, course] of Object.entries(COURSES)) {
   const { LESSONS, LETTERS, WORDS, knownAt, bottomsAt, CHART, FAMILIES, VOWEL_ROWS, GUESSES, LAB, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, LOAN_HINTS, CONTRASTS, CUES, SCENES, LOOKS, DOUBLE_BOTTOMS, wordsWith, EXTRA_WORDS, LISTEN_WORDS, T } = course;

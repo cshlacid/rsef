@@ -1,6 +1,8 @@
 // Picks the course and the interface text for the language of the page (<html lang="…">).
 // Each language has its own lessons.xx.js, words.xx.js and text.xx.js. The lessons are composed
 // separately for each language, not translated.
+if (globalThis.leaving) await new Promise(() => {}); // index.html is opening another language: start nothing here
+
 export const LANG = globalThis.document?.documentElement.lang || 'en';
 
 export const {

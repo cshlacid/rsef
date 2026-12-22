@@ -7,11 +7,17 @@ const EDITIONS = { en: ['../', 'English'], es: ['../es/', 'Español'], ja: ['../
 
 const globe = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>';
 
+/** The language used last. index.html opens the site in it next time. */
+const remember = (lang) => {
+  try { localStorage.setItem('rsef.language', lang); } catch {} // private window
+};
+
 export function languageMenu() {
+  remember(LANG);
   const icon = h('span', { className: 'globe' });
   icon.innerHTML = globe;
   const links = Object.entries(EDITIONS).map(([lang, [path, name]]) =>
-    h('a', { href: new URL(path, import.meta.url).href, lang, hreflang: lang, ...(lang === LANG && { 'aria-current': 'true' }) }, name));
+    h('a', { href: new URL(path, import.meta.url).href, lang, hreflang: lang, onclick: () => remember(lang), ...(lang === LANG && { 'aria-current': 'true' }) }, name));
   const summary = h('summary', { 'aria-label': `${T.languages}: ${EDITIONS[LANG][1]}` }, icon, EDITIONS[LANG][1]);
   const menu = h('details', { id: 'languages' }, summary, h('div', {}, links));
   const close = () => { menu.open = false; };

@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Someone arriving at rsef.net/ gets the language they used last or, on a first visit, the one their browser prefers.
+// Links to a certain page, and moves within the site (the language menu), are left alone.
+(() => {
+  const editions = ['en', 'es', 'ja'];
+  if (!['', '#lessons'].includes(location.hash) || document.referrer.startsWith(location.origin + '/')) return;
+  let lang;
+  try { lang = localStorage.getItem('rsef.language') || (localStorage.getItem('hangul-first.en.v1') && 'en'); } catch {}
+  if (!editions.includes(lang)) lang = navigator.languages.map((l) => l.toLowerCase().split('-')[0]).find((l) => editions.includes(l));
+  if (!lang || lang === 'en') return;
+  try { if (document.referrer) sessionStorage.setItem('rsef.from', document.referrer); } catch {} // for the visit statistics
+  window.leaving = true; // js/course.js then stops this page from starting
+  location.replace(`${lang}/${location.search}`);
+})();
+</script>
 <title>rsef – Learn to read Hangul</title>
 <meta name="description" content="Learn the Korean alphabet, Hangul: 14 short lessons that teach English speakers to read, hear and write it, with recordings of real Korean speakers.">
 <link rel="canonical" href="https://rsef.net/">

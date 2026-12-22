@@ -7,6 +7,15 @@ const ID = 'G-P3LTZ48T4M'; // measurement ID
 const SITE = 'rsef.net';
 const KEY = 'rsef.analytics'; // 'yes' or 'no', once the visitor has chosen
 
+/** Where the visitor came from, when index.html sent them on to another language. */
+const from = (() => {
+  try {
+    const url = sessionStorage.getItem('rsef.from');
+    sessionStorage.removeItem('rsef.from');
+    return url;
+  } catch { return null; }
+})();
+
 let id = '';
 let running = false; // the visitor may be counted
 let ready = false; // Google's script has started
@@ -89,7 +98,7 @@ export function startAnalytics(useId = ID, host = location.hostname, zone = Intl
 }
 
 export function countPage(hash) {
-  page = { page_title: document.title, page_location: location.origin + pathOf(hash) + location.search };
+  page = { page_title: document.title, page_location: location.origin + pathOf(hash) + location.search, ...(from && { page_referrer: from }) };
   if (running && ready) sendPage();
 }
 

@@ -17,6 +17,7 @@
 - `js/signs.js` 간판·메뉴판 읽기와 글꼴 비교, `js/faces.js` 글꼴
 - `fonts/` 간판용 글꼴 6종(SIL OFL, 라이선스 문서 포함). 사이트에 나오는 글자만 들어 있어, 단어나 간판을 추가하면 `npm run fetch-fonts`를 다시 실행한다. `css/fonts.css`도 이 도구가 만든다.
 - `js/how.js` 한글의 원리, `js/letters.js` 글자표
+- `rsef.net/`으로 들어오면 마지막에 쓴 언어로, 첫 방문이면 브라우저의 선호 언어로 연다(`index.html`의 스크립트). 특정 페이지 링크(`#letters` 등)와 사이트 안에서의 이동은 그대로 둔다. 언어를 추가하면 이 스크립트의 `editions`에도 넣는다.
 - `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ), `js/languages.js` 상단 언어 메뉴
 - `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보낸다(`#letters` → `/letters`). 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
