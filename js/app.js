@@ -9,6 +9,7 @@ import { letterRows, lettersPage } from './letters.js';
 import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
 import { creditsPage, speakers } from './credits.js';
+import { brandLink } from './brand.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -126,7 +127,7 @@ const resumeBox = () => session && h('section', { className: 'notice' },
   h('a', { className: 'button primary', href: session.hash }, 'Continue'));
 
 function lessonsPage() {
-  document.title = 'Learn to read Hangul, for English speakers';
+  document.title = 'rsef – Learn to read Hangul';
   const fresh = !store.started();
   const next = LESSONS.find((l) => store.scoreOf(l.id) == null);
   const due = store.dueWords().filter((w) => WORDS[w]);
@@ -240,6 +241,10 @@ const PAGES = {
   '#signs': ['Signs', signsPage],
 };
 
+history.scrollRestoration = 'manual'; // every page starts at the top
+const brand = brandLink();
+document.getElementById('menu').before(brand);
+
 function route() {
   const hash = location.hash || '#lessons';
   const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
@@ -257,4 +262,7 @@ function route() {
   else location.replace('#lessons');
 }
 window.addEventListener('hashchange', route);
+const turnBrand = () => brand.classList.toggle('over');
+window.addEventListener('hashchange', turnBrand);
+setTimeout(turnBrand, 900); // seen as rsef first, then as ㄱㄴㄷㄹ
 route();

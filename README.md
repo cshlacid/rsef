@@ -14,6 +14,7 @@
 - `js/signs.js` 간판·메뉴판 읽기와 글꼴 비교, `js/faces.js` 글꼴
 - `fonts/` 간판용 글꼴 6종(SIL OFL, 라이선스 문서 포함). 사이트에 나오는 글자만 들어 있어, 단어나 간판을 추가하면 `npm run fetch-fonts`를 다시 실행한다. `css/fonts.css`도 이 도구가 만든다.
 - `js/how.js` 한글의 원리, `js/letters.js` 글자표
+- `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ)
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
 - `js/hangul.js` 글자 조합·분해, 오답 만들기
 - `js/words.en.js` 레슨 밖의 추가 단어와 듣기 전용 단어

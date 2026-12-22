@@ -35,7 +35,8 @@ a.button:hover { border-color: var(--teal); }
 a.button.primary { background: var(--teal); color: var(--on-teal); border-color: var(--teal); }
 
 /* Menu */
-#menu { display: flex; justify-content: center; gap: .25rem; padding: .4rem .5rem 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+header { display: flex; align-items: center; justify-content: center; gap: 0 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+#menu { display: flex; justify-content: center; gap: .25rem; padding: .4rem .5rem 0; }
 #menu a { padding: .7rem .7rem; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; font-size: .98rem; }
 #menu a:hover { color: var(--ink); }
 #menu a[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--teal); }
@@ -185,3 +186,15 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 .order[hidden] { display: none; }
 .order .strokes { width: 84px; height: 84px; }
 .groups + p { margin-top: .75rem; }
+
+/* The name: r s e f turning into ㄱ ㄴ ㄷ ㄹ */
+.flip { position: relative; display: inline-block; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.flip > * { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; }
+.back { transform: rotateX(180deg); }
+.over .flip { transform: rotateX(-180deg); }
+#brand { display: flex; gap: 3px; padding: .5rem; perspective: 300px; text-decoration: none; font-weight: 700; }
+#brand .flip { width: 26px; height: 28px; transition-delay: calc(var(--i) * 90ms); }
+#brand .flip > * { border-radius: 6px; background: var(--teal-soft); color: var(--teal); }
+#brand .back { background: var(--teal); color: var(--on-teal); }
+@media (max-width: 40rem) { header { flex-direction: column; } #menu { width: 100%; padding-top: 0; } #brand { padding: .55rem .5rem .1rem; } }
+@media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
