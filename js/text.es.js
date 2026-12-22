@@ -158,6 +158,11 @@ export const T = {
     lettering: 'Tipos de letra', letteringText: 'Los tipos de letra de la página Letreros son libres, con la licencia SIL Open Font License: ',
   },
 
+  feedback: {
+    label: 'Opiniones', ask: '¿Te está ayudando el curso?', about: 'Son cuatro preguntas cortas, sin iniciar sesión. Se abren en Google Forms.',
+    write: 'Danos tu opinión', no: 'No, gracias', footer: '¿Algo no se entiende o hay un error? ',
+  },
+
   analytics: {
     label: 'Estadísticas de visitas', ask: '¿Podemos contar tu visita y los resultados de las lecciones con Google Analytics? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.',
     allow: 'Permitir', deny: 'No, gracias',

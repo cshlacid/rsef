@@ -19,6 +19,7 @@
 - `js/how.js` 한글의 원리, `js/letters.js` 글자표
 - `rsef.net/`으로 들어오면 마지막에 쓴 언어로, 첫 방문이면 브라우저의 선호 언어로 연다(`index.html`의 스크립트). 특정 페이지 링크(`#letters` 등)와 사이트 안에서의 이동은 그대로 둔다. 언어를 추가하면 이 스크립트의 `editions`에도 넣는다.
 - `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ), `js/languages.js` 상단 언어 메뉴
+- `js/feedback.js` 레슨을 3개 마친 사람에게 의견 카드를 한 번 보여주고, 언어별 Google 설문지로 연결한다. 마친 레슨 번호가 미리 채워진다. 응답은 설문지를 만든 Google 계정에서 본다(문서 이름 `rsef feedback - 언어`).
 - `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보낸다(`#letters` → `/letters`). 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
 - `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy 필요)가 `audio/`의 wav 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션

@@ -20,6 +20,7 @@ const save = () => {
 };
 
 export const scoreOf = (id) => state.done[id];
+export const finished = () => Object.keys(state.done).map(Number).sort((a, b) => a - b);
 export const started = () => Object.keys(state.done).length > 0;
 
 export function finishLesson(id, percent) {

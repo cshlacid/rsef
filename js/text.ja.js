@@ -157,6 +157,11 @@ export const T = {
     lettering: '書体', letteringText: '看板のページの書体は、SIL Open Font Licenseで公開されている無料のものです：',
   },
 
+  feedback: {
+    label: 'ご意見', ask: 'レッスンは役に立っていますか？', about: '短い質問が4つです。ログインは不要で、Googleフォームが開きます。',
+    write: '意見を送る', no: '今はしない', footer: 'わかりにくいところや間違いを見つけたら：',
+  },
+
   analytics: {
     label: '訪問の統計', ask: '訪問とレッスンの結果を、Googleアナリティクスで集計してもよいですか？ Cookieを使い、改善が必要なレッスンを知るために役立てます。どちらを選んでも、内容は同じです。',
     allow: '許可する', deny: '許可しない',

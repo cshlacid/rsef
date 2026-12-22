@@ -157,6 +157,11 @@ export const T = {
     lettering: '字体', letteringText: '招牌页面使用的字体都是免费字体，采用 SIL Open Font License：',
   },
 
+  feedback: {
+    label: '意见反馈', ask: '课程对你有帮助吗？', about: '只有四个简短的问题，无需登录，会打开 Google 表单。',
+    write: '写下你的意见', no: '不用了', footer: '有不明白的地方，或者发现了错误？',
+  },
+
   analytics: {
     label: '访问统计', ask: '可以用 Google Analytics 统计你的访问和答题结果吗？它会使用 Cookie，帮助我们了解哪些课需要改进。无论怎么选，课程内容都一样。',
     allow: '允许', deny: '不允许',

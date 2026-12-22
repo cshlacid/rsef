@@ -159,6 +159,11 @@ export const T = {
     lettering: 'Lettering', letteringText: 'The typefaces on the Signs page are free under the SIL Open Font License: ',
   },
 
+  feedback: {
+    label: 'Feedback', ask: 'Is the course helping?', about: 'Four short questions, no sign-in. They open in Google Forms.',
+    write: 'Tell us what you think', no: 'No thanks', footer: 'Something hard to follow, or a mistake? ',
+  },
+
   analytics: {
     label: 'Visit statistics', ask: 'May we count your visit and lesson scores with Google Analytics? It uses cookies and shows us which lessons need work. The course is the same either way.',
     allow: 'Allow', deny: 'No thanks',

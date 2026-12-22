@@ -226,5 +226,8 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 /* Visit statistics */
 #consent { max-width: 40rem; margin: 1rem auto 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 #consent p { margin-bottom: .75rem; }
+.feedback-card { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.feedback-card p { margin: 0 0 .5rem; }
+.feedback-card .row { align-items: center; }
 button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text-decoration: underline; }
 @media (max-width: 42rem) { #consent { margin-inline: 1rem; } }

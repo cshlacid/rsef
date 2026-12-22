@@ -351,122 +351,142 @@ export const RECORDINGS = {
  ],
  "호박": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/LL-Q9176_%28kor%29-CHK2605-%ED%98%B8%EB%B0%95.wav",
-   "by": "CHK2605"
+   "url": "audio/d638-bc15.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/LL-Q9176_%28kor%29-CHK2605-%ED%98%B8%EB%B0%95.wav"
   }
  ],
  "콩": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LL-Q9176_%28kor%29-CHK2605-%EC%BD%A9.wav",
-   "by": "CHK2605"
+   "url": "audio/cf69.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LL-Q9176_%28kor%29-CHK2605-%EC%BD%A9.wav"
   }
  ],
  "딸기": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%94%B8%EA%B8%B0.wav",
-   "by": "호로조"
+   "url": "audio/b538-ae30.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%94%B8%EA%B8%B0.wav"
   }
  ],
  "수박": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%88%98%EB%B0%95.wav",
-   "by": "호로조"
+   "url": "audio/c218-bc15.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%88%98%EB%B0%95.wav"
   }
  ],
  "계란": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B3%84%EB%9E%80.wav",
-   "by": "호로조"
+   "url": "audio/acc4-b780.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B3%84%EB%9E%80.wav"
   }
  ],
  "과자": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LL-Q9176_%28kor%29-CHK2605-%EA%B3%BC%EC%9E%90.wav",
-   "by": "CHK2605"
+   "url": "audio/acfc-c790.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/ca/LL-Q9176_%28kor%29-CHK2605-%EA%B3%BC%EC%9E%90.wav"
   }
  ],
  "꿀": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/LL-Q9176_%28kor%29-CHK2605-%EA%BF%80.wav",
-   "by": "CHK2605"
+   "url": "audio/afc0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/84/LL-Q9176_%28kor%29-CHK2605-%EA%BF%80.wav"
   }
  ],
  "설탕": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%84%A4%ED%83%95.wav",
-   "by": "호로조"
+   "url": "audio/c124-d0d5.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%84%A4%ED%83%95.wav"
   }
  ],
  "소금": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%86%8C%EA%B8%88.wav",
-   "by": "호로조"
+   "url": "audio/c18c-ae08.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%86%8C%EA%B8%88.wav"
   }
  ],
  "기름": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/LL-Q9176_%28kor%29-CHK2605-%EA%B8%B0%EB%A6%84.wav",
-   "by": "CHK2605"
+   "url": "audio/ae30-b984.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/4b/LL-Q9176_%28kor%29-CHK2605-%EA%B8%B0%EB%A6%84.wav"
   }
  ],
  "귀리": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B7%80%EB%A6%AC.wav",
-   "by": "호로조"
+   "url": "audio/adc0-b9ac.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/32/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B7%80%EB%A6%AC.wav"
   }
  ],
  "보리": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/LL-Q9176_%28kor%29-CHK2605-%EB%B3%B4%EB%A6%AC.wav",
-   "by": "CHK2605"
+   "url": "audio/bcf4-b9ac.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/LL-Q9176_%28kor%29-CHK2605-%EB%B3%B4%EB%A6%AC.wav"
   }
  ],
  "음식": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/LL-Q9176_%28kor%29-CHK2605-%EC%9D%8C%EC%8B%9D.wav",
-   "by": "CHK2605"
+   "url": "audio/c74c-c2dd.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/94/LL-Q9176_%28kor%29-CHK2605-%EC%9D%8C%EC%8B%9D.wav"
   }
  ],
  "버터": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B2%84%ED%84%B0.wav",
-   "by": "호로조"
+   "url": "audio/bc84-d130.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B2%84%ED%84%B0.wav"
   }
  ],
  "코코넛": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/LL-Q9176_%28kor%29-CHK2605-%EC%BD%94%EC%BD%94%EB%84%9B.wav",
-   "by": "CHK2605"
+   "url": "audio/cf54-cf54-b11b.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b8/LL-Q9176_%28kor%29-CHK2605-%EC%BD%94%EC%BD%94%EB%84%9B.wav"
   }
  ],
  "아보카도": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EB%B3%B4%EC%B9%B4%EB%8F%84.wav",
-   "by": "CHK2605"
+   "url": "audio/c544-bcf4-ce74-b3c4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/09/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EB%B3%B4%EC%B9%B4%EB%8F%84.wav"
   }
  ],
  "요구르트": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-CHK2605-%EC%9A%94%EA%B5%AC%EB%A5%B4%ED%8A%B8.wav",
-   "by": "CHK2605"
+   "url": "audio/c694-ad6c-b974-d2b8.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-CHK2605-%EC%9A%94%EA%B5%AC%EB%A5%B4%ED%8A%B8.wav"
   }
  ],
  "봄": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B4%84.wav",
-   "by": "호로조"
+   "url": "audio/bd04.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/0e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B4%84.wav"
   }
  ],
  "여름": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%AC%EB%A6%84.wav",
-   "by": "호로조"
+   "url": "audio/c5ec-b984.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/96/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%AC%EB%A6%84.wav"
   }
  ],
  "가을": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B0%80%EC%9D%84.wav",
-   "by": "호로조"
+   "url": "audio/ac00-c744.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/05/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B0%80%EC%9D%84.wav"
   }
  ],
  "겨울": [

@@ -12,6 +12,7 @@ import { creditsPage, speakers } from './credits.js';
 import { brandLink } from './brand.js';
 import { languageMenu } from './languages.js';
 import { startAnalytics, countPage, count, analyticsNote } from './analytics.js';
+import { feedbackCard, feedbackNote } from './feedback.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -116,7 +117,8 @@ function lesson(l) {
       h('div', { className: 'row' },
         next && h('a', { className: 'button primary', href: `#lesson-${next.id}` }, T.lesson.nextUp(next.title)),
         h('button', { onclick: () => lesson(l) }, T.lesson.again),
-        h('a', { className: 'button', href: '#lessons' }, T.lesson.all)));
+        h('a', { className: 'button', href: '#lessons' }, T.lesson.all)),
+      feedbackCard());
   });
 }
 
@@ -163,6 +165,7 @@ function lessonsPage() {
       h('p', {}, T.lessons.scope),
       h('p', {}, T.lessons.voices([...new Set(speakers().map((s) => s.by))].join(', ')),
         h('a', { href: '#credits' }, T.lessons.sources)),
+      feedbackNote(),
       analyticsNote()),
   );
 }

@@ -6,6 +6,7 @@ import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
+import { FORMS, formLink } from '../js/feedback.js';
 import { speakers, sourcePage } from '../js/credits.js';
 
 const COURSES = {};
@@ -70,6 +71,15 @@ test('where a pitch line is drawn, the plain word really starts lower than its r
       }
     }
   assert.ok(drawn >= 6);
+});
+
+test('every edition has its own feedback form, with the finished lessons filled in', () => {
+  assert.deepEqual(Object.keys(FORMS).sort(), Object.keys(COURSES).sort());
+  assert.equal(new Set(Object.values(FORMS)).size, Object.keys(COURSES).length);
+  const url = new URL(formLink('ja', [1, 2, 5], 16));
+  assert.equal(url.pathname, `/forms/d/e/${FORMS.ja}/viewform`);
+  assert.ok([...url.searchParams.values()].includes('1, 2, 5 / 16'));
+  assert.ok(formLink('en', [], 14).includes('0+%2F+14'));
 });
 
 test('stroke counts match the standard order', () => {
