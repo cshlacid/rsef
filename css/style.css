@@ -170,8 +170,10 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 
 .takes { display: grid; gap: .6rem; margin-bottom: .75rem; }
 .take { display: grid; grid-template-columns: auto 1fr; gap: .6rem; }
-.side { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
-.side > div { flex: 1 1 8rem; text-align: center; }
+/* Word, pitch line and description share rows, so that lines side by side can be compared by height. */
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); column-gap: .75rem; }
+.side > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: center; align-items: start; margin-bottom: .75rem; text-align: center; }
+.side .pitch { width: 100%; }
 .side p { margin: .3rem 0 0; font-size: .95rem; }
 
 /* Signs */

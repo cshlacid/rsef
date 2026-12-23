@@ -1,12 +1,12 @@
 """Measures how the voice rises and falls in the recordings behind the plain/puffed/tight comparisons and
-writes js/pitch.js, which the comparison steps draw. Needs numpy and scipy, and the .wav files in audio/.
+writes js/pitch.js, which the comparison steps draw. Needs numpy, scipy and soundfile, and the files in audio/.
 Usage: python tools/pitch.py"""
 import json
 import pathlib
 import re
 
 import numpy as np
-from scipy.io import wavfile
+import soundfile
 from scipy.signal import butter, medfilt, resample_poly, sosfiltfilt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,8 +54,7 @@ def pitch(frame):
 
 def contour(path):
     """[[ms from the first voiced moment, Hz], ...] over the voiced stretches of the word."""
-    rate, x = wavfile.read(path)
-    x = x.astype(float)
+    x, rate = soundfile.read(path)
     if x.ndim > 1:
         x = x.mean(1)
     x = resample_poly(x, RATE, rate)
@@ -64,18 +63,23 @@ def contour(path):
     frames = [x[t:t + WINDOW] for t in range(0, len(x) - WINDOW, STEP)]
     loud = np.array([np.sqrt((f ** 2).mean()) for f in frames])
     hz, clear = np.array([pitch(f) for f in frames]).T
-    voiced = (clear > .75) & (loud > .08 * loud.max())
-    runs, start = [], None
-    for i, v in enumerate(list(voiced) + [False]):
-        if v and start is None:
-            start = i
-        if not v and start is not None:
-            if i - start >= 6:
-                runs.append((start, i))
-            start = None
-    # A short vowel after a puff of air (튀다) can escape the measuring. Then the first stretch found is
+    def stretches(limit, shortest):
+        found, start = [], None
+        for i, v in enumerate(list((clear > limit) & (loud > .08 * loud.max())) + [False]):
+            if v and start is None:
+                start = i
+            if not v and start is not None:
+                if i - start >= shortest:
+                    found.append((start, i))
+                start = None
+        return found
+
+    # Very short vowels (다르다) have few clear frames, so for those alone take in their less clear edges.
+    runs = stretches(.75, 6)
+    runs = sorted(runs + [(a, b) for a, b in stretches(.65, 5) if all(b <= c or a >= d for c, d in runs)])
+    # First syllables start within 90 ms of the word getting loud. A short vowel (가지, 튀다) can escape the measuring. Then the first stretch found is
     # the second syllable, which says nothing about how the word starts, so leave the word out.
-    if not runs or runs[0][0] - int(np.argmax(loud > .3 * loud.max())) > 12:
+    if not runs or runs[0][0] - int(np.argmax(loud > .3 * loud.max())) > 10:
         return []
     first = runs[0][0]
     return [[[(i - first) * 10, float(h)] for i, h in zip(range(a, b), medfilt(hz[a:b], 5))][1:-1] for a, b in runs]
@@ -86,7 +90,7 @@ def main():
     for word in compared():
         for take in lists.get(word, []):
             path = ROOT / take['url']
-            if take['url'].endswith('.wav') and path.exists():
+            if path.is_file():
                 runs = contour(path)
                 if not runs:
                     print(word, take['by'], 'left out: the first syllable could not be measured')

@@ -62,7 +62,7 @@ test('where a pitch line is drawn, the plain word really starts lower than its r
   for (const { CONTRASTS, LESSONS } of Object.values(COURSES))
     for (const set of [...CONTRASTS.strength, ...LESSONS.flatMap((l) => l.sets ?? [])]) {
       const plain = set.find((w) => 'ㄱㄷㅂㅈ'.includes(split(w[0])[0]));
-      if (!plain) continue;
+      if (!plain || new Set(set.map((w) => split(w[0])[0])).size < set.length) continue; // 가지, 가치 differ later on
       for (const by of sharedVoices(set)) {
         if (!set.every((w) => PITCH[w]?.[by])) continue;
         drawn++;

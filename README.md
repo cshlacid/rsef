@@ -21,7 +21,7 @@
 - `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ), `js/languages.js` 상단 언어 메뉴
 - `js/feedback.js` 레슨을 3개 마친 사람에게 의견 카드를 한 번 보여주고, 언어별 Google 설문지로 연결한다. 마친 레슨 번호가 미리 채워진다. 응답은 설문지를 만든 Google 계정에서 본다(문서 이름 `rsef feedback - 언어`).
 - `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보낸다(`#letters` → `/letters`). 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
-- `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy 필요)가 `audio/`의 wav 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
+- `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy, soundfile 필요)가 `audio/`의 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
 - `js/hangul.js` 글자 조합·분해, 오답 만들기
 - `js/recordings.js`, `js/recordings.extra.js`, `js/recordings.{es,ja,zh}.js`(다른 목록에 없는 각 언어판 단어) 원어민 녹음 목록 (Wikimedia Commons). 대부분 CC0이고, `license`가 적힌 것은 CC BY-SA 4.0이라 출처 표시가 필요하다. `js/credits.js`가 출처 페이지(`#credits`)를 만든다.

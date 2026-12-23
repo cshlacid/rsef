@@ -163,7 +163,8 @@ export const typeface = (word, lessonId) => (ctx) => {
  * tells the words apart: a plain consonant at the start (it begins low) against a puffed or tight one.
  */
 export function pitchLines(set, by) {
-  if (!set.some((w) => 'ㄱㄷㅂㅈ'.includes(split(w[0])[0])) || !set.every((w) => PITCH[w]?.[by])) return null;
+  const starts = set.map((w) => split(w[0])[0]);
+  if (new Set(starts).size < set.length || !starts.some((j) => 'ㄱㄷㅂㅈ'.includes(j)) || !set.every((w) => PITCH[w]?.[by])) return null;
   const at = ([ms, semitones]) => `${8 + ms * 0.36},${(8 + (7 - semitones) * 4.6).toFixed(1)}`;
   return (word) => {
     const runs = PITCH[word][by], box = h('div', { className: 'pitch' });
