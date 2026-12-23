@@ -73,6 +73,10 @@ def contour(path):
             if i - start >= 6:
                 runs.append((start, i))
             start = None
+    # A short vowel after a puff of air (튀다) can escape the measuring. Then the first stretch found is
+    # the second syllable, which says nothing about how the word starts, so leave the word out.
+    if not runs or runs[0][0] - int(np.argmax(loud > .3 * loud.max())) > 12:
+        return []
     first = runs[0][0]
     return [[[(i - first) * 10, float(h)] for i, h in zip(range(a, b), medfilt(hz[a:b], 5))][1:-1] for a, b in runs]
 
@@ -84,6 +88,9 @@ def main():
             path = ROOT / take['url']
             if take['url'].endswith('.wav') and path.exists():
                 runs = contour(path)
+                if not runs:
+                    print(word, take['by'], 'left out: the first syllable could not be measured')
+                    continue
                 out.setdefault(word, {})[take['by']] = runs
                 all_hz.setdefault(take['by'], []).extend(h for r in runs for _, h in r)
     # Semitones around the speaker's middle pitch, one point every 20 ms: that is how pitch is heard.

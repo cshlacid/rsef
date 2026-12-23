@@ -491,68 +491,79 @@ export const RECORDINGS = {
  ],
  "겨울": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B2%A8%EC%9A%B8.wav",
-   "by": "호로조"
+   "url": "audio/aca8-c6b8.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B2%A8%EC%9A%B8.wav"
   }
  ],
  "계절": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B3%84%EC%A0%88.wav",
-   "by": "호로조"
+   "url": "audio/acc4-c808.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B3%84%EC%A0%88.wav"
   }
  ],
  "날씨": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/LL-Q9176_%28kor%29-CHK2605-%EB%82%A0%EC%94%A8.wav",
-   "by": "CHK2605"
+   "url": "audio/b0a0-c528.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f6/LL-Q9176_%28kor%29-CHK2605-%EB%82%A0%EC%94%A8.wav"
   }
  ],
  "바람": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EB%9E%8C.wav",
-   "by": "CHK2605"
+   "url": "audio/bc14-b78c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/69/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EB%9E%8C.wav"
   }
  ],
  "구름": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/LL-Q9176_%28kor%29-CHK2605-%EA%B5%AC%EB%A6%84.wav",
-   "by": "CHK2605"
+   "url": "audio/ad6c-b984.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/c5/LL-Q9176_%28kor%29-CHK2605-%EA%B5%AC%EB%A6%84.wav"
   }
  ],
  "무지개": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%AC%B4%EC%A7%80%EA%B0%9C.wav",
-   "by": "호로조"
+   "url": "audio/bb34-c9c0-ac1c.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%AC%B4%EC%A7%80%EA%B0%9C.wav"
   }
  ],
  "태양": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/LL-Q9176_%28kor%29-CHK2605-%ED%83%9C%EC%96%91.wav",
-   "by": "CHK2605"
+   "url": "audio/d0dc-c591.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9e/LL-Q9176_%28kor%29-CHK2605-%ED%83%9C%EC%96%91.wav"
   }
  ],
  "빛": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q9176_%28kor%29-CHK2605-%EB%B9%9B.wav",
-   "by": "CHK2605"
+   "url": "audio/be5b.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q9176_%28kor%29-CHK2605-%EB%B9%9B.wav"
   }
  ],
  "섬": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%84%AC.wav",
-   "by": "호로조"
+   "url": "audio/c12c.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/02/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%84%AC.wav"
   }
  ],
  "호수": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/LL-Q9176_%28kor%29-CHK2605-%ED%98%B8%EC%88%98.wav",
-   "by": "CHK2605"
+   "url": "audio/d638-c218.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/c3/LL-Q9176_%28kor%29-CHK2605-%ED%98%B8%EC%88%98.wav"
   }
  ],
  "모래": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/LL-Q9176_%28kor%29-CHK2605-%EB%AA%A8%EB%9E%98.wav",
-   "by": "CHK2605"
+   "url": "audio/baa8-b798.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8a/LL-Q9176_%28kor%29-CHK2605-%EB%AA%A8%EB%9E%98.wav"
   }
  ],
  "풀": [
@@ -564,312 +575,365 @@ export const RECORDINGS = {
  ],
  "장미": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/LL-Q9176_%28kor%29-CHK2605-%EC%9E%A5%EB%AF%B8.wav",
-   "by": "CHK2605"
+   "url": "audio/c7a5-bbf8.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/0e/LL-Q9176_%28kor%29-CHK2605-%EC%9E%A5%EB%AF%B8.wav"
   }
  ],
  "화산": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/LL-Q9176_%28kor%29-CHK2605-%ED%99%94%EC%82%B0.wav",
-   "by": "CHK2605"
+   "url": "audio/d654-c0b0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/36/LL-Q9176_%28kor%29-CHK2605-%ED%99%94%EC%82%B0.wav"
   }
  ],
  "행성": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/LL-Q9176_%28kor%29-CHK2605-%ED%96%89%EC%84%B1.wav",
-   "by": "CHK2605"
+   "url": "audio/d589-c131.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/a8/LL-Q9176_%28kor%29-CHK2605-%ED%96%89%EC%84%B1.wav"
   }
  ],
  "금": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%88.wav",
-   "by": "호로조"
+   "url": "audio/ae08.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f1/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%88.wav"
   }
  ],
  "은": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%80.wav",
-   "by": "호로조"
+   "url": "audio/c740.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/69/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%80.wav"
   }
  ],
  "철": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q9176_%28kor%29-CHK2605-%EC%B2%A0.wav",
-   "by": "CHK2605"
+   "url": "audio/cca0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q9176_%28kor%29-CHK2605-%EC%B2%A0.wav"
   }
  ],
  "내일": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/LL-Q9176_%28kor%29-CHK2605-%EB%82%B4%EC%9D%BC.wav",
-   "by": "CHK2605"
+   "url": "audio/b0b4-c77c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b6/LL-Q9176_%28kor%29-CHK2605-%EB%82%B4%EC%9D%BC.wav"
   }
  ],
  "매일": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EB%A7%A4%EC%9D%BC.wav",
-   "by": "CHK2605"
+   "url": "audio/b9e4-c77c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EB%A7%A4%EC%9D%BC.wav"
   }
  ],
  "저녁": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/LL-Q9176_%28kor%29-CHK2605-%EC%A0%80%EB%85%81.wav",
-   "by": "CHK2605"
+   "url": "audio/c800-b141.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/33/LL-Q9176_%28kor%29-CHK2605-%EC%A0%80%EB%85%81.wav"
   }
  ],
  "생일": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q9176_%28kor%29-CHK2605-%EC%83%9D%EC%9D%BC.wav",
-   "by": "CHK2605"
+   "url": "audio/c0dd-c77c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q9176_%28kor%29-CHK2605-%EC%83%9D%EC%9D%BC.wav"
   }
  ],
  "언제": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%96%B8%EC%A0%9C.wav",
-   "by": "호로조"
+   "url": "audio/c5b8-c81c.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/db/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%96%B8%EC%A0%9C.wav"
   }
  ],
  "그때": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B7%B8%EB%95%8C.wav",
-   "by": "호로조"
+   "url": "audio/adf8-b54c.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/5e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B7%B8%EB%95%8C.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Ko-%EA%B7%B8%EB%95%8C.ogg/Ko-%EA%B7%B8%EB%95%8C.ogg.mp3",
+   "url": "audio/adf8-b54c_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Ko-%EA%B7%B8%EB%95%8C.ogg/Ko-%EA%B7%B8%EB%95%8C.ogg.mp3"
   }
  ],
  "항상": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/LL-Q9176_%28kor%29-CHK2605-%ED%95%AD%EC%83%81.wav",
-   "by": "CHK2605"
+   "url": "audio/d56d-c0c1.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/25/LL-Q9176_%28kor%29-CHK2605-%ED%95%AD%EC%83%81.wav"
   }
  ],
  "사월": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LL-Q9176_%28kor%29-Diahasy-%EC%82%AC%EC%9B%94.wav",
-   "by": "Diahasy"
+   "url": "audio/c0ac-c6d4.wav",
+   "by": "Diahasy",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LL-Q9176_%28kor%29-Diahasy-%EC%82%AC%EC%9B%94.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/Ko-%EC%82%AC%EC%9B%94.ogg/Ko-%EC%82%AC%EC%9B%94.ogg.mp3",
+   "url": "audio/c0ac-c6d4_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/Ko-%EC%82%AC%EC%9B%94.ogg/Ko-%EC%82%AC%EC%9B%94.ogg.mp3"
   }
  ],
  "구월": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B5%AC%EC%9B%94.wav",
-   "by": "호로조"
+   "url": "audio/ad6c-c6d4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B5%AC%EC%9B%94.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B5%AC%EC%9B%94.wav",
-   "by": "호로조"
+   "url": "audio/ad6c-c6d4_2.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ec/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B5%AC%EC%9B%94.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/09/Ko-%EA%B5%AC%EC%9B%94.ogg/Ko-%EA%B5%AC%EC%9B%94.ogg.mp3",
+   "url": "audio/ad6c-c6d4_3.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/09/Ko-%EA%B5%AC%EC%9B%94.ogg/Ko-%EA%B5%AC%EC%9B%94.ogg.mp3"
   }
  ],
  "토요일": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%86%A0%EC%9A%94%EC%9D%BC.wav",
-   "by": "호로조"
+   "url": "audio/d1a0-c694-c77c.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/61/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%86%A0%EC%9A%94%EC%9D%BC.wav"
   }
  ],
  "가방": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LL-Q9176_%28kor%29-CHK2605-%EA%B0%80%EB%B0%A9.wav",
-   "by": "CHK2605"
+   "url": "audio/ac00-bc29.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LL-Q9176_%28kor%29-CHK2605-%EA%B0%80%EB%B0%A9.wav"
   }
  ],
  "가위": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/LL-Q9176_%28kor%29-CHK2605-%EA%B0%80%EC%9C%84.wav",
-   "by": "CHK2605"
+   "url": "audio/ac00-c704.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e8/LL-Q9176_%28kor%29-CHK2605-%EA%B0%80%EC%9C%84.wav"
   }
  ],
  "거울": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/LL-Q9176_%28kor%29-CHK2605-%EA%B1%B0%EC%9A%B8.wav",
-   "by": "CHK2605"
+   "url": "audio/ac70-c6b8.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/97/LL-Q9176_%28kor%29-CHK2605-%EA%B1%B0%EC%9A%B8.wav"
   }
  ],
  "공책": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-CHK2605-%EA%B3%B5%EC%B1%85.wav",
-   "by": "CHK2605"
+   "url": "audio/acf5-cc45.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-CHK2605-%EA%B3%B5%EC%B1%85.wav"
   }
  ],
  "연필": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q9176_%28kor%29-CHK2605-%EC%97%B0%ED%95%84.wav",
-   "by": "CHK2605"
+   "url": "audio/c5f0-d544.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q9176_%28kor%29-CHK2605-%EC%97%B0%ED%95%84.wav"
   }
  ],
  "종이": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/LL-Q9176_%28kor%29-CHK2605-%EC%A2%85%EC%9D%B4.wav",
-   "by": "CHK2605"
+   "url": "audio/c885-c774.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/81/LL-Q9176_%28kor%29-CHK2605-%EC%A2%85%EC%9D%B4.wav"
   }
  ],
  "편지": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/LL-Q9176_%28kor%29-CHK2605-%ED%8E%B8%EC%A7%80.wav",
-   "by": "CHK2605"
+   "url": "audio/d3b8-c9c0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f1/LL-Q9176_%28kor%29-CHK2605-%ED%8E%B8%EC%A7%80.wav"
   }
  ],
  "우산": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/LL-Q9176_%28kor%29-CHK2605-%EC%9A%B0%EC%82%B0.wav",
-   "by": "CHK2605"
+   "url": "audio/c6b0-c0b0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/ce/LL-Q9176_%28kor%29-CHK2605-%EC%9A%B0%EC%82%B0.wav"
   }
  ],
  "양말": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LL-Q9176_%28kor%29-CHK2605-%EC%96%91%EB%A7%90.wav",
-   "by": "CHK2605"
+   "url": "audio/c591-b9d0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LL-Q9176_%28kor%29-CHK2605-%EC%96%91%EB%A7%90.wav"
   }
  ],
  "바퀴": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%ED%80%B4.wav",
-   "by": "CHK2605"
+   "url": "audio/bc14-d034.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ed/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%ED%80%B4.wav"
   }
  ],
  "비누": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/LL-Q9176_%28kor%29-CHK2605-%EB%B9%84%EB%88%84.wav",
-   "by": "CHK2605"
+   "url": "audio/be44-b204.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f3/LL-Q9176_%28kor%29-CHK2605-%EB%B9%84%EB%88%84.wav"
   }
  ],
  "침대": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EC%B9%A8%EB%8C%80.wav",
-   "by": "CHK2605"
+   "url": "audio/ce68-b300.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EC%B9%A8%EB%8C%80.wav"
   }
  ],
  "창문": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/LL-Q9176_%28kor%29-CHK2605-%EC%B0%BD%EB%AC%B8.wav",
-   "by": "CHK2605"
+   "url": "audio/cc3d-bb38.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d8/LL-Q9176_%28kor%29-CHK2605-%EC%B0%BD%EB%AC%B8.wav"
   }
  ],
  "칼": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/LL-Q9176_%28kor%29-CHK2605-%EC%B9%BC.wav",
-   "by": "CHK2605"
+   "url": "audio/ce7c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/92/LL-Q9176_%28kor%29-CHK2605-%EC%B9%BC.wav"
   }
  ],
  "초": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/LL-Q9176_%28kor%29-CHK2605-%EC%B4%88.wav",
-   "by": "CHK2605"
+   "url": "audio/cd08.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/bb/LL-Q9176_%28kor%29-CHK2605-%EC%B4%88.wav"
   }
  ],
  "자동차": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/LL-Q9176_%28kor%29-CHK2605-%EC%9E%90%EB%8F%99%EC%B0%A8.wav",
-   "by": "CHK2605"
+   "url": "audio/c790-b3d9-cc28.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/53/LL-Q9176_%28kor%29-CHK2605-%EC%9E%90%EB%8F%99%EC%B0%A8.wav"
   }
  ],
  "비행기": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B9%84%ED%96%89%EA%B8%B0.wav",
-   "by": "호로조"
+   "url": "audio/be44-d589-ae30.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e6/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%B9%84%ED%96%89%EA%B8%B0.wav"
   }
  ],
  "도서관": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/LL-Q9176_%28kor%29-CHK2605-%EB%8F%84%EC%84%9C%EA%B4%80.wav",
-   "by": "CHK2605"
+   "url": "audio/b3c4-c11c-ad00.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9d/LL-Q9176_%28kor%29-CHK2605-%EB%8F%84%EC%84%9C%EA%B4%80.wav"
   }
  ],
  "마을": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/LL-Q9176_%28kor%29-CHK2605-%EB%A7%88%EC%9D%84.wav",
-   "by": "CHK2605"
+   "url": "audio/b9c8-c744.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/da/LL-Q9176_%28kor%29-CHK2605-%EB%A7%88%EC%9D%84.wav"
   }
  ],
  "남쪽": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/LL-Q9176_%28kor%29-CHK2605-%EB%82%A8%EC%AA%BD.wav",
-   "by": "CHK2605"
+   "url": "audio/b0a8-cabd.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b6/LL-Q9176_%28kor%29-CHK2605-%EB%82%A8%EC%AA%BD.wav"
   }
  ],
  "저기": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A0%80%EA%B8%B0.wav",
-   "by": "호로조"
+   "url": "audio/c800-ae30.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ea/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A0%80%EA%B8%B0.wav"
   }
  ],
  "기타": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-CHK2605-%EA%B8%B0%ED%83%80.wav",
-   "by": "CHK2605"
+   "url": "audio/ae30-d0c0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-CHK2605-%EA%B8%B0%ED%83%80.wav"
   }
  ],
  "피아노": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/LL-Q9176_%28kor%29-CHK2605-%ED%94%BC%EC%95%84%EB%85%B8.wav",
-   "by": "CHK2605"
+   "url": "audio/d53c-c544-b178.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e9/LL-Q9176_%28kor%29-CHK2605-%ED%94%BC%EC%95%84%EB%85%B8.wav"
   }
  ],
  "바이올린": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EC%9D%B4%EC%98%AC%EB%A6%B0.wav",
-   "by": "CHK2605"
+   "url": "audio/bc14-c774-c62c-b9b0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EC%9D%B4%EC%98%AC%EB%A6%B0.wav"
   }
  ],
  "텔레비전": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/LL-Q9176_%28kor%29-CHK2605-%ED%85%94%EB%A0%88%EB%B9%84%EC%A0%84.wav",
-   "by": "CHK2605"
+   "url": "audio/d154-b808-be44-c804.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/43/LL-Q9176_%28kor%29-CHK2605-%ED%85%94%EB%A0%88%EB%B9%84%EC%A0%84.wav"
   }
  ],
  "레스토랑": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/LL-Q9176_%28kor%29-CHK2605-%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91.wav",
-   "by": "CHK2605"
+   "url": "audio/b808-c2a4-d1a0-b791.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9f/LL-Q9176_%28kor%29-CHK2605-%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91.wav"
   }
  ],
  "꿈": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/LL-Q9176_%28kor%29-CHK2605-%EA%BF%88.wav",
-   "by": "CHK2605"
+   "url": "audio/afc8.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/LL-Q9176_%28kor%29-CHK2605-%EA%BF%88.wav"
   }
  ],
  "춤": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-CHK2605-%EC%B6%A4.wav",
-   "by": "CHK2605"
+   "url": "audio/cda4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q9176_%28kor%29-CHK2605-%EC%B6%A4.wav"
   }
  ],
  "글씨": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B8%80%EC%94%A8.wav",
-   "by": "호로조"
+   "url": "audio/ae00-c528.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/21/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B8%80%EC%94%A8.wav"
   }
  ],
  "냄새": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%83%84%EC%83%88.wav",
-   "by": "호로조"
+   "url": "audio/b0c4-c0c8.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%83%84%EC%83%88.wav"
   }
  ],
  "과학": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-Daniel_Mietchen-%EA%B3%BC%ED%95%99.wav",
-   "by": "Daniel Mietchen"
+   "url": "audio/acfc-d559.wav",
+   "by": "Daniel Mietchen",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-Daniel_Mietchen-%EA%B3%BC%ED%95%99.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B3%BC%ED%95%99.wav",
-   "by": "호로조"
+   "url": "audio/acfc-d559_2.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B3%BC%ED%95%99.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Ko-%EA%B3%BC%ED%95%99.ogg/Ko-%EA%B3%BC%ED%95%99.ogg.mp3",
+   "url": "audio/acfc-d559_3.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Ko-%EA%B3%BC%ED%95%99.ogg/Ko-%EA%B3%BC%ED%95%99.ogg.mp3"
   }
  ],
  "화학": [
@@ -1050,13 +1114,15 @@ export const RECORDINGS = {
  ],
  "서다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%84%9C%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/c11c-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/c7/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%84%9C%EB%8B%A4.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/Ko-%EC%84%9C%EB%8B%A4.ogg/Ko-%EC%84%9C%EB%8B%A4.ogg.mp3",
+   "url": "audio/c11c-b2e4_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/Ko-%EC%84%9C%EB%8B%A4.ogg/Ko-%EC%84%9C%EB%8B%A4.ogg.mp3"
   }
  ],
  "살다": [
@@ -1154,13 +1220,15 @@ export const RECORDINGS = {
  ],
  "따르다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%94%B0%EB%A5%B4%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/b530-b974-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/22/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%94%B0%EB%A5%B4%EB%8B%A4.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/20/Ko-%EB%94%B0%EB%A5%B4%EB%8B%A4.ogg/Ko-%EB%94%B0%EB%A5%B4%EB%8B%A4.ogg.mp3",
+   "url": "audio/b530-b974-b2e4_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/20/Ko-%EB%94%B0%EB%A5%B4%EB%8B%A4.ogg/Ko-%EB%94%B0%EB%A5%B4%EB%8B%A4.ogg.mp3"
   }
  ],
  "외우다": [
