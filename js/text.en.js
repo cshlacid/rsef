@@ -15,6 +15,7 @@ export const T = {
     keyboard: 'Korean keyboard – Hangul',
     speak: 'Say it aloud – Hangul',
     speed: 'Read faster – Hangul',
+    carry: 'Your progress – Hangul',
   },
 
   audio: {
@@ -28,6 +29,23 @@ export const T = {
     save: (mb) => `Save all recordings (${mb} MB)`, saving: (n, all) => `Saving ${n} of ${all}. You can go on learning meanwhile.`, stop: 'Stop',
     saved: 'All recordings are on this device. The whole course works without internet.', remove: 'Remove recordings',
     failed: 'Not everything could be saved. Check your connection and the free space on your device, then carry on from here.',
+  },
+
+  carry: {
+    title: 'Take your progress with you', teaser: 'Your progress is kept in this browser only. A link takes it to another device, or keeps a copy.',
+    link: 'Get the link', linkNew: 'Already started on another device? Bring your progress here',
+    why: 'Your progress is kept in this browser only. Safari even deletes it if you browse for seven days without coming back here.',
+    nothing: 'There is nothing to take from this browser yet. Once you have finished a lesson, your link appears here.',
+    how: 'Send this link to yourself and open it on the other device, in the browser you want to learn in. Or keep it in your notes as a backup. It holds your progress up to now, so take a new one after you have learned more.',
+    label: 'Your link', copy: 'Copy the link', copied: 'Copied.', copyFailed: 'Copying didn’t work. The link is selected, so you can copy it yourself.',
+    share: 'Share the link', shareTitle: 'My Hangul progress',
+    inside: 'The link contains finished lessons, words to review, sounds you mix up and reading speeds. Your name or address isn’t in it, and it isn’t sent to us.',
+    paste: 'Bring progress here', pasteHow: 'Opening the link is usually enough. If it opens in the wrong browser or app, paste it here instead.', pasteLabel: 'Link from your other device', read: 'Read the link',
+    found: (lessons, words) => `This link brings ${lessons} finished ${lessons === 1 ? 'lesson' : 'lessons'} and ${words} ${words === 1 ? 'word' : 'words'} to review.`,
+    both: 'You have progress in this browser too, and none of it gets lost. The better score counts for each lesson, and the latest review for each word.',
+    add: 'Add it to this browser', leave: 'Don’t add it', added: 'Your progress is here',
+    notKept: 'This browser doesn’t store anything, perhaps because the window is private. Your progress will be gone when you close it.',
+    bad: 'This link is incomplete or damaged. Copy the whole link again on the other device.',
   },
 
   lessons: {

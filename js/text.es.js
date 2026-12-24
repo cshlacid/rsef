@@ -14,6 +14,7 @@ export const T = {
     keyboard: 'Teclado coreano – Hangul',
     speak: 'Dilo en voz alta – Hangul',
     speed: 'Leer más rápido – Hangul',
+    carry: 'Tu progreso – Hangul',
   },
 
   audio: {
@@ -27,6 +28,23 @@ export const T = {
     save: (mb) => `Guardar todas las grabaciones (${mb} MB)`, saving: (n, all) => `Guardando ${n} de ${all}. Mientras tanto, puedes seguir aprendiendo.`, stop: 'Parar',
     saved: 'Todas las grabaciones están en este dispositivo. El curso entero funciona sin internet.', remove: 'Borrar las grabaciones',
     failed: 'No se ha podido guardar todo. Revisa la conexión y el espacio libre del dispositivo, y sigue desde aquí.',
+  },
+
+  carry: {
+    title: 'Llévate tu progreso', teaser: 'Tu progreso se guarda solo en este navegador. Con un enlace puedes llevarlo a otro dispositivo o guardar una copia.',
+    link: 'Obtener el enlace', linkNew: '¿Ya empezaste en otro dispositivo? Trae aquí tu progreso',
+    why: 'Tu progreso se guarda solo en este navegador. Safari incluso lo borra si navegas siete días sin volver por aquí.',
+    nothing: 'En este navegador todavía no hay nada que llevar. Cuando termines una lección, aquí aparecerá tu enlace.',
+    how: 'Envíate este enlace y ábrelo en el otro dispositivo, en el navegador con el que quieras aprender. O guárdalo en tus notas como copia. Contiene tu progreso hasta ahora, así que saca uno nuevo cuando hayas avanzado más.',
+    label: 'Tu enlace', copy: 'Copiar el enlace', copied: 'Copiado.', copyFailed: 'No se ha podido copiar. El enlace está seleccionado para que lo copies tú.',
+    share: 'Compartir el enlace', shareTitle: 'Mi progreso con el hangul',
+    inside: 'El enlace contiene las lecciones terminadas, las palabras por repasar, los sonidos que confundes y tus velocidades de lectura. No incluye tu nombre ni tu correo, y no se nos envía.',
+    paste: 'Traer progreso aquí', pasteHow: 'Normalmente basta con abrir el enlace. Si se abre en otro navegador o en otra aplicación, pégalo aquí.', pasteLabel: 'Enlace de tu otro dispositivo', read: 'Leer el enlace',
+    found: (lessons, words) => `Este enlace trae ${lessons} ${lessons === 1 ? 'lección terminada' : 'lecciones terminadas'} y ${words} ${words === 1 ? 'palabra' : 'palabras'} por repasar.`,
+    both: 'En este navegador también tienes progreso, y no se pierde nada. En cada lección cuenta la mejor nota y en cada palabra, el último repaso.',
+    add: 'Añadirlo a este navegador', leave: 'No añadirlo', added: 'Tu progreso ya está aquí',
+    notKept: 'Este navegador no guarda nada, quizá porque la ventana es privada. Tu progreso desaparecerá al cerrarla.',
+    bad: 'Este enlace está incompleto o dañado. Vuelve a copiarlo entero en el otro dispositivo.',
   },
 
   lessons: {

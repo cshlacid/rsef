@@ -37,7 +37,8 @@ const state = load();
 const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
-  } catch {} // private mode: the lesson still works, it just isn't remembered
+    return true;
+  } catch { return false; } // private mode: the lesson still works, it just isn't remembered
 };
 
 export const scoreOf = (id) => state.done[id];
@@ -76,6 +77,25 @@ export const speeds = () => state.speeds ?? [];
 export function noteSpeed(value) {
   state.speeds = [...speeds(), value].slice(-10);
   save();
+}
+
+/** Everything a link to another device carries (js/pack.js). */
+export const progress = () => state;
+
+/** Two devices' progress as one: the better score, and for each word what was learned last. */
+export function combine(mine, theirs) {
+  const asked = ({ box, due }) => due - GAPS[box] * DAY; // when the word last came up
+  const done = { ...mine.done }, cards = { ...mine.cards }, mixed = { ...mine.mixed };
+  for (const [id, score] of Object.entries(theirs.done)) done[id] = Math.max(score, done[id] ?? 0);
+  for (const [word, card] of Object.entries(theirs.cards)) if (!cards[word] || asked(card) > asked(cards[word])) cards[word] = card;
+  for (const [pair, n] of Object.entries(theirs.mixed)) mixed[pair] = Math.max(n, mixed[pair] ?? 0);
+  const speeds = theirs.speeds.length > (mine.speeds ?? []).length ? theirs.speeds : mine.speeds ?? [];
+  return { ...mine, done, cards, mixed, speeds };
+}
+/** False when this browser can't store anything. */
+export function addProgress(theirs) {
+  Object.assign(state, combine(state, theirs));
+  return save();
 }
 
 /** Right moves a due word one box up (longer gap); wrong sends it back to tomorrow. */

@@ -19,6 +19,7 @@ import { speakPage } from './speak.js';
 import { speedPage } from './speed.js';
 import { keepLesson, offlineBox, startOffline } from './offline.js';
 import * as store from './store.js';
+import { carryBox, carryPage, takeFromAddress } from './carry.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
 /** How to show each kind of step. A session keeps its steps as plain data, so it can be saved half-way. */
@@ -199,6 +200,7 @@ function lessonsPage() {
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
     h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets)),
+    carryBox(),
     offlineBox(),
     h('footer', {},
       h('p', {}, T.lessons.scope),
@@ -313,7 +315,7 @@ function practicePage(problem) {
 
 // ---------- menu and routing ----------
 /** Pages that aren't in the menu, with the menu entry they belong to. */
-const MORE = { '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#credits': ['', creditsPage] };
+const MORE = { '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#progress': ['#lessons', carryPage], '#credits': ['', creditsPage] };
 const PAGES = {
   '#lessons': [T.menu.lessons, lessonsPage],
   '#how': [T.menu.how, () => howPage(letterRows)],
@@ -329,6 +331,7 @@ const languages = languageMenu();
 document.getElementById('menu').after(languages.menu);
 
 function route() {
+  takeFromAddress();
   const hash = location.hash || '#lessons';
   const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
   const open = session && hashOf(session) === hash;
@@ -353,6 +356,7 @@ window.addEventListener('hashchange', route);
 const turnBrand = () => brand.classList.toggle('over');
 window.addEventListener('hashchange', turnBrand);
 setTimeout(turnBrand, 900); // seen as rsef first, then as ㄱㄴㄷㄹ
+takeFromAddress(); // before anything that counts visits can see the address
 startAnalytics();
 route();
 startOffline();

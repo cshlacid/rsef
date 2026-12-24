@@ -5,7 +5,8 @@ import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, fi
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
-import { renumber } from '../js/store.js';
+import { combine, renumber } from '../js/store.js';
+import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
 import { EDITIONS, exampleOf, pages, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
@@ -117,6 +118,46 @@ test('progress saved before the combined vowels became two lessons is moved alon
   assert.deepEqual(s.open.steps, [{ show: ['tip', 15] }, { show: ['pick', '나', 1], retry: true }, { show: ['read', '나', true] }]);
   assert.deepEqual(s.open.wrong, [['pick', '귀', 13]]);
   assert.deepEqual(renumber({ done: { 3: 100 }, cards: {} }, 12).done, { 3: 100 });
+});
+
+for (const [lang, { WORDS, LESSONS }] of Object.entries(COURSES))
+  test(`${lang}: progress survives the trip through a link`, () => {
+    const words = Object.keys(WORDS), HOUR = 3600000, now = 497000 * HOUR;
+    assert.equal(new Set(words.map((w) => mark(w))).size, words.length); // no two words share a mark
+    const state = {
+      done: Object.fromEntries(LESSONS.filter((l) => l.id !== 2).map((l) => [l.id, 40 + 4 * l.id > 100 ? 100 : 40 + 4 * l.id])),
+      cards: Object.fromEntries(words.map((w, i) => [w, { box: 1 + (i % 5), due: now + (i % 30) * 24 * HOUR }])),
+      mixed: { 'ㅓ/ㅗ': 8, '_ㄱ/_ㅂ': 3 }, speeds: [31, 120, 1295],
+    };
+    const packed = pack(state, lang), course = { words, lessons: LESSONS.length, now };
+    assert.match(packed, /^[a-z0-9.-]+$/);
+    assert.ok(packed.length < 2500, String(packed.length));
+    assert.deepEqual(unpack(packed, course), state);
+    assert.equal(langOf(packed), lang);
+    for (const text of [`https://rsef.net/#progress-${packed}`, ` ${packed.toUpperCase()}. `, `see <https://rsef.net/ja/#progress-${packed}>\n`]) assert.equal(findPacked(text), packed);
+    for (let i = 5; i < packed.length; i += 7) { // cut short, or a character changed
+      const cut = findPacked(packed.slice(0, i));
+      assert.ok(!cut || !unpack(cut, course));
+      const other = packed.slice(0, i) + (packed[i] === '7' ? '8' : '7') + packed.slice(i + 1), found = findPacked(other);
+      assert.ok(!found || !unpack(found, course));
+    }
+    const empty = { done: {}, cards: {}, mixed: {}, speeds: [] };
+    assert.deepEqual(unpack(findPacked(pack({ done: {}, cards: {} }, lang)), course), empty);
+    // A link from a newer or older course: what is unknown here is left out.
+    assert.deepEqual(unpack(pack({ done: { 1: 90, 40: 90 }, cards: { 없는말: { box: 1, due: now } }, mixed: { '<b/': 5 } }, lang), course), { ...empty, done: { 1: 90 } });
+    assert.equal(unpack(pack({ done: {}, cards: { [words[0]]: { box: 5, due: now * 2 } } }, lang), course).cards[words[0]].due, now + 35 * 24 * HOUR);
+  });
+
+test('progress from two devices is combined without losing any', () => {
+  const DAY = 86400000;
+  const mine = { done: { 1: 90, 2: 50 }, cards: { 나: { box: 3, due: 20 * DAY }, 오이: { box: 1, due: 30 * DAY } }, open: { id: 3 }, split: true };
+  const theirs = { done: { 2: 80, 3: 70 }, cards: { 나: { box: 1, due: 19 * DAY }, 오이: { box: 2, due: 25 * DAY }, 소: { box: 1, due: DAY } }, mixed: { 'ㅓ/ㅗ': 4 }, speeds: [30] };
+  const both = combine(mine, theirs);
+  assert.deepEqual(both, {
+    done: { 1: 90, 2: 80, 3: 70 }, open: { id: 3 }, split: true, mixed: { 'ㅓ/ㅗ': 4 }, speeds: [30],
+    cards: { 나: { box: 1, due: 19 * DAY }, 오이: { box: 1, due: 30 * DAY }, 소: { box: 1, due: DAY } }, // 나 came up on day 18 there, day 13 here
+  });
+  assert.deepEqual(combine(both, theirs), both);
 });
 
 test('no recording is left uncompressed (if one is: python tools/shrink.py)', () => {

@@ -319,6 +319,11 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .offline progress { display: block; width: 100%; margin: 0 0 1rem; }
 .offline progress[hidden] { display: none; }
 
+/* Progress in a link */
+.link-row { display: grid; gap: .6rem; justify-items: start; margin: 1rem 0; }
+.link-row label { font-weight: 600; }
+.link-row input { width: 100%; min-height: 48px; padding: .5rem .8rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--muted); border-radius: 10px; text-overflow: ellipsis; }
+
 /* Saying words aloud. Two words side by side share their rows, so the pitch lines can be compared by height. */
 .mic.on { background: var(--red); border-color: var(--red); }
 /* Keeps the message clear of the screen's edge when it is scrolled to. */
