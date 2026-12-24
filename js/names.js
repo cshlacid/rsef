@@ -170,7 +170,7 @@ export function chinese(name, readings) {
   const s = name.normalize('NFKC').trim();
   let parts;
   if (/^[\p{Script=Han}\s·]+$/u.test(s)) {
-    const han = s.replace(/[\s·]/g, ''), known = Object.keys(SURNAMES).filter((x) => han.length > x.length && han.startsWith(x)).sort((a, b) => b.length - a.length)[0] ?? '';
+    const han = s.replace(/[\s·]/g, ''), known = Object.keys(SURNAMES).filter((x) => han.startsWith(x)).sort((a, b) => b.length - a.length)[0] ?? '';
     parts = [...(known ? SURNAMES[known].split(' ') : []), ...[...han.slice(known.length)].map((c) => readings.get(c))];
   } else {
     const low = plain(s.toLowerCase().replace(/v|u:/g, 'ü'), 'üǖǘǚǜ').replace(/[ǖǘǚǜ]/g, 'ü').replace(/[1-5]/g, '');
@@ -187,7 +187,11 @@ export const readingsFrom = (text) => new Map(text.split(' ').flatMap((g) => {
 }));
 
 // ---------- English ----------
-export const english = (name, list) => list.get(plain(name.toLowerCase()).replace(/[^a-z]/g, '')) ?? null;
+export function english(name, { NAMES, SPANISH }) {
+  const key = plain(name.toLowerCase()).replace(/['’.]/g, '');
+  english.list ??= listFrom(NAMES);
+  return english.list.get(key) ?? (SPANISH.includes(key) ? [spanish(key.replace(/^(mu|nu|pe)n/, '$1ñ'))] : null);
+}
 /** 'michael 마이클' or, with another common spelling, 'matthew 매슈/매튜' */
 export const listFrom = (text) => new Map(text.trim().split(/\s*[,\n]\s*/).filter(Boolean).map((x) => {
   const [names, hangul] = x.split(' ');

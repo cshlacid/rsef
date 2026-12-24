@@ -1,5 +1,5 @@
-// The letter chart and the writing sheets (chart/ and write/, made by tools/pages.mjs) work without any code.
-// This adds the sound and the print buttons.
+// The letter chart, the writing sheets and the lists of names (chart/, write/ and name/, made by tools/pages.mjs) work
+// without any code. This adds the sound, the print buttons and the box for the visitor's own name.
 import { countPage, startAnalytics } from './analytics.js';
 import { play } from './audio.js';
 import { LANG, T } from './course.js';
@@ -23,6 +23,7 @@ for (const b of document.querySelectorAll('[data-print]')) {
     window.print();
   });
 }
+if (document.getElementById('my-name')) import('./name.js').then((m) => m.startNames());
 remember(LANG);
 startAnalytics();
 countPage(`#${main.dataset.page}/`);

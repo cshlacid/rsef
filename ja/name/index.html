@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Written by npm run pages. Change tools/pages.mjs or the lessons instead. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の名前をハングルで書くと？ 日本人の名前のハングル変換</title>
+<meta name="description" content="ひらがなで名前を入力すると、ハングルでの書き方をブロックごとに表示します。佐藤、鈴木など、よくある名字と名前120以上のハングル一覧つき。">
+<link rel="canonical" href="https://rsef.net/ja/name/">
+<link rel="alternate" hreflang="en" href="https://rsef.net/name/">
+<link rel="alternate" hreflang="es" href="https://rsef.net/es/name/">
+<link rel="alternate" hreflang="ja" href="https://rsef.net/ja/name/">
+<link rel="alternate" hreflang="zh" href="https://rsef.net/zh/name/">
+<link rel="alternate" hreflang="x-default" href="https://rsef.net/name/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rsef">
+<meta property="og:url" content="https://rsef.net/ja/name/">
+<meta property="og:title" content="自分の名前をハングルで書くと？ 日本人の名前のハングル変換">
+<meta property="og:description" content="ひらがなで名前を入力すると、ハングルでの書き方をブロックごとに表示します。佐藤、鈴木など、よくある名字と名前120以上のハングル一覧つき。">
+<meta property="og:image" content="https://rsef.net/images/share-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2724" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b5d52'/><path d='M8 9.5h15v15' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<link rel="apple-touch-icon" href="../../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header><a id="brand" href="../" aria-label="rsef、ホーム"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="メインメニュー"><a href="../#lessons">レッスン</a><a href="../#how">しくみ</a><a href="../#letters">文字</a><a href="../#practice" aria-current="true">練習</a><a href="../#signs">看板</a></nav>
+<details id="languages"><summary aria-label="言語: 日本語">日本語</summary><div><a href="../../name/" lang="en" hreflang="en">English</a><a href="../../es/name/" lang="es" hreflang="es">Español</a><a href="../../ja/name/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../../zh/name/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
+<main id="app" class="name" data-page="name">
+<h1>自分の名前をハングルで</h1>
+<p>韓国語では、日本人の名前を音のとおりに書きます。名前を入力すると、ブロックと、その中の文字がわかります。</p>
+<div id="ask" hidden>
+<div class="link-row"><label for="name">名前</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="さとう ゆうた"><p class="muted">ひらがなかカタカナで入力してください。名字と名前の間は空けます。</p></div>
+<div id="my-name" class="my-name" aria-live="polite"></div>
+<p class="muted">韓国の公式の決まり（外来語表記法）に従っています。「か」や「た」は、最初では<span lang="ko">ㄱ</span>と<span lang="ko">ㄷ</span>、途中では<span lang="ko">ㅋ</span>と<span lang="ko">ㅌ</span>で書き、のばす音は書きません。自分の名前には別の書き方を選ぶ人もいます。</p>
+<p class="muted">入力した名前は、このブラウザーの外に出ません。保存も送信もしません。</p>
+</div>
+<section>
+<h2>よくある名前のハングル</h2>
+<p>韓国の公式の決まり（外来語表記法）に従った書き方です。</p>
+<h3>名字</h3>
+<ul class="name-list">
+<li><span><ruby>佐藤<rp>（</rp><rt>さとう</rt><rp>）</rp></ruby></span> <span lang="ko">사토</span></li>
+<li><span><ruby>鈴木<rp>（</rp><rt>すずき</rt><rp>）</rp></ruby></span> <span lang="ko">스즈키</span></li>
+<li><span><ruby>高橋<rp>（</rp><rt>たかはし</rt><rp>）</rp></ruby></span> <span lang="ko">다카하시</span></li>
+<li><span><ruby>田中<rp>（</rp><rt>たなか</rt><rp>）</rp></ruby></span> <span lang="ko">다나카</span></li>
+<li><span><ruby>伊藤<rp>（</rp><rt>いとう</rt><rp>）</rp></ruby></span> <span lang="ko">이토</span></li>
+<li><span><ruby>渡辺<rp>（</rp><rt>わたなべ</rt><rp>）</rp></ruby></span> <span lang="ko">와타나베</span></li>
+<li><span><ruby>山本<rp>（</rp><rt>やまもと</rt><rp>）</rp></ruby></span> <span lang="ko">야마모토</span></li>
+<li><span><ruby>中村<rp>（</rp><rt>なかむら</rt><rp>）</rp></ruby></span> <span lang="ko">나카무라</span></li>
+<li><span><ruby>小林<rp>（</rp><rt>こばやし</rt><rp>）</rp></ruby></span> <span lang="ko">고바야시</span></li>
+<li><span><ruby>加藤<rp>（</rp><rt>かとう</rt><rp>）</rp></ruby></span> <span lang="ko">가토</span></li>
+<li><span><ruby>吉田<rp>（</rp><rt>よしだ</rt><rp>）</rp></ruby></span> <span lang="ko">요시다</span></li>
+<li><span><ruby>山田<rp>（</rp><rt>やまだ</rt><rp>）</rp></ruby></span> <span lang="ko">야마다</span></li>
+<li><span><ruby>佐々木<rp>（</rp><rt>ささき</rt><rp>）</rp></ruby></span> <span lang="ko">사사키</span></li>
+<li><span><ruby>山口<rp>（</rp><rt>やまぐち</rt><rp>）</rp></ruby></span> <span lang="ko">야마구치</span></li>
+<li><span><ruby>松本<rp>（</rp><rt>まつもと</rt><rp>）</rp></ruby></span> <span lang="ko">마쓰모토</span></li>
+<li><span><ruby>井上<rp>（</rp><rt>いのうえ</rt><rp>）</rp></ruby></span> <span lang="ko">이노우에</span></li>
+<li><span><ruby>木村<rp>（</rp><rt>きむら</rt><rp>）</rp></ruby></span> <span lang="ko">기무라</span></li>
+<li><span><ruby>林<rp>（</rp><rt>はやし</rt><rp>）</rp></ruby></span> <span lang="ko">하야시</span></li>
+<li><span><ruby>斎藤<rp>（</rp><rt>さいとう</rt><rp>）</rp></ruby></span> <span lang="ko">사이토</span></li>
+<li><span><ruby>清水<rp>（</rp><rt>しみず</rt><rp>）</rp></ruby></span> <span lang="ko">시미즈</span></li>
+<li><span><ruby>山崎<rp>（</rp><rt>やまざき</rt><rp>）</rp></ruby></span> <span lang="ko">야마자키</span></li>
+<li><span><ruby>森<rp>（</rp><rt>もり</rt><rp>）</rp></ruby></span> <span lang="ko">모리</span></li>
+<li><span><ruby>池田<rp>（</rp><rt>いけだ</rt><rp>）</rp></ruby></span> <span lang="ko">이케다</span></li>
+<li><span><ruby>橋本<rp>（</rp><rt>はしもと</rt><rp>）</rp></ruby></span> <span lang="ko">하시모토</span></li>
+<li><span><ruby>阿部<rp>（</rp><rt>あべ</rt><rp>）</rp></ruby></span> <span lang="ko">아베</span></li>
+<li><span><ruby>石川<rp>（</rp><rt>いしかわ</rt><rp>）</rp></ruby></span> <span lang="ko">이시카와</span></li>
+<li><span><ruby>山下<rp>（</rp><rt>やました</rt><rp>）</rp></ruby></span> <span lang="ko">야마시타</span></li>
+<li><span><ruby>中島<rp>（</rp><rt>なかじま</rt><rp>）</rp></ruby></span> <span lang="ko">나카지마</span></li>
+<li><span><ruby>石井<rp>（</rp><rt>いしい</rt><rp>）</rp></ruby></span> <span lang="ko">이시이</span></li>
+<li><span><ruby>小川<rp>（</rp><rt>おがわ</rt><rp>）</rp></ruby></span> <span lang="ko">오가와</span></li>
+<li><span><ruby>前田<rp>（</rp><rt>まえだ</rt><rp>）</rp></ruby></span> <span lang="ko">마에다</span></li>
+<li><span><ruby>岡田<rp>（</rp><rt>おかだ</rt><rp>）</rp></ruby></span> <span lang="ko">오카다</span></li>
+<li><span><ruby>長谷川<rp>（</rp><rt>はせがわ</rt><rp>）</rp></ruby></span> <span lang="ko">하세가와</span></li>
+<li><span><ruby>藤田<rp>（</rp><rt>ふじた</rt><rp>）</rp></ruby></span> <span lang="ko">후지타</span></li>
+<li><span><ruby>後藤<rp>（</rp><rt>ごとう</rt><rp>）</rp></ruby></span> <span lang="ko">고토</span></li>
+<li><span><ruby>近藤<rp>（</rp><rt>こんどう</rt><rp>）</rp></ruby></span> <span lang="ko">곤도</span></li>
+<li><span><ruby>村上<rp>（</rp><rt>むらかみ</rt><rp>）</rp></ruby></span> <span lang="ko">무라카미</span></li>
+<li><span><ruby>遠藤<rp>（</rp><rt>えんどう</rt><rp>）</rp></ruby></span> <span lang="ko">엔도</span></li>
+<li><span><ruby>青木<rp>（</rp><rt>あおき</rt><rp>）</rp></ruby></span> <span lang="ko">아오키</span></li>
+<li><span><ruby>坂本<rp>（</rp><rt>さかもと</rt><rp>）</rp></ruby></span> <span lang="ko">사카모토</span></li>
+<li><span><ruby>福田<rp>（</rp><rt>ふくだ</rt><rp>）</rp></ruby></span> <span lang="ko">후쿠다</span></li>
+<li><span><ruby>太田<rp>（</rp><rt>おおた</rt><rp>）</rp></ruby></span> <span lang="ko">오타</span></li>
+<li><span><ruby>西村<rp>（</rp><rt>にしむら</rt><rp>）</rp></ruby></span> <span lang="ko">니시무라</span></li>
+<li><span><ruby>藤井<rp>（</rp><rt>ふじい</rt><rp>）</rp></ruby></span> <span lang="ko">후지이</span></li>
+<li><span><ruby>金子<rp>（</rp><rt>かねこ</rt><rp>）</rp></ruby></span> <span lang="ko">가네코</span></li>
+<li><span><ruby>岡本<rp>（</rp><rt>おかもと</rt><rp>）</rp></ruby></span> <span lang="ko">오카모토</span></li>
+<li><span><ruby>藤原<rp>（</rp><rt>ふじわら</rt><rp>）</rp></ruby></span> <span lang="ko">후지와라</span></li>
+<li><span><ruby>三浦<rp>（</rp><rt>みうら</rt><rp>）</rp></ruby></span> <span lang="ko">미우라</span></li>
+<li><span><ruby>中野<rp>（</rp><rt>なかの</rt><rp>）</rp></ruby></span> <span lang="ko">나카노</span></li>
+<li><span><ruby>松田<rp>（</rp><rt>まつだ</rt><rp>）</rp></ruby></span> <span lang="ko">마쓰다</span></li>
+<li><span><ruby>竹内<rp>（</rp><rt>たけうち</rt><rp>）</rp></ruby></span> <span lang="ko">다케우치</span></li>
+<li><span><ruby>小野<rp>（</rp><rt>おの</rt><rp>）</rp></ruby></span> <span lang="ko">오노</span></li>
+<li><span><ruby>田村<rp>（</rp><rt>たむら</rt><rp>）</rp></ruby></span> <span lang="ko">다무라</span></li>
+<li><span><ruby>中山<rp>（</rp><rt>なかやま</rt><rp>）</rp></ruby></span> <span lang="ko">나카야마</span></li>
+<li><span><ruby>和田<rp>（</rp><rt>わだ</rt><rp>）</rp></ruby></span> <span lang="ko">와다</span></li>
+<li><span><ruby>石田<rp>（</rp><rt>いしだ</rt><rp>）</rp></ruby></span> <span lang="ko">이시다</span></li>
+<li><span><ruby>上田<rp>（</rp><rt>うえだ</rt><rp>）</rp></ruby></span> <span lang="ko">우에다</span></li>
+<li><span><ruby>原田<rp>（</rp><rt>はらだ</rt><rp>）</rp></ruby></span> <span lang="ko">하라다</span></li>
+<li><span><ruby>柴田<rp>（</rp><rt>しばた</rt><rp>）</rp></ruby></span> <span lang="ko">시바타</span></li>
+<li><span><ruby>酒井<rp>（</rp><rt>さかい</rt><rp>）</rp></ruby></span> <span lang="ko">사카이</span></li>
+<li><span><ruby>宮崎<rp>（</rp><rt>みやざき</rt><rp>）</rp></ruby></span> <span lang="ko">미야자키</span></li>
+<li><span><ruby>工藤<rp>（</rp><rt>くどう</rt><rp>）</rp></ruby></span> <span lang="ko">구도</span></li>
+<li><span><ruby>大塚<rp>（</rp><rt>おおつか</rt><rp>）</rp></ruby></span> <span lang="ko">오쓰카</span></li>
+</ul>
+<h3>名前</h3>
+<ul class="name-list">
+<li><span>あいり</span> <span lang="ko">아이리</span></li>
+<li><span>あおい</span> <span lang="ko">아오이</span></li>
+<li><span>あかり</span> <span lang="ko">아카리</span></li>
+<li><span>あやか</span> <span lang="ko">아야카</span></li>
+<li><span>えり</span> <span lang="ko">에리</span></li>
+<li><span>かおり</span> <span lang="ko">가오리</span></li>
+<li><span>かずや</span> <span lang="ko">가즈야</span></li>
+<li><span>くみこ</span> <span lang="ko">구미코</span></li>
+<li><span>けいこ</span> <span lang="ko">게이코</span></li>
+<li><span>けんじ</span> <span lang="ko">겐지</span></li>
+<li><span>けんた</span> <span lang="ko">겐타</span></li>
+<li><span>さき</span> <span lang="ko">사키</span></li>
+<li><span>さくら</span> <span lang="ko">사쿠라</span></li>
+<li><span>さとし</span> <span lang="ko">사토시</span></li>
+<li><span>しょうた</span> <span lang="ko">쇼타</span></li>
+<li><span>すみれ</span> <span lang="ko">스미레</span></li>
+<li><span>そうた</span> <span lang="ko">소타</span></li>
+<li><span>たかし</span> <span lang="ko">다카시</span></li>
+<li><span>たくや</span> <span lang="ko">다쿠야</span></li>
+<li><span>たけし</span> <span lang="ko">다케시</span></li>
+<li><span>たろう</span> <span lang="ko">다로</span></li>
+<li><span>だいすけ</span> <span lang="ko">다이스케</span></li>
+<li><span>ちえ</span> <span lang="ko">지에</span></li>
+<li><span>つむぎ</span> <span lang="ko">쓰무기</span></li>
+<li><span>つよし</span> <span lang="ko">쓰요시</span></li>
+<li><span>てつや</span> <span lang="ko">데쓰야</span></li>
+<li><span>ともこ</span> <span lang="ko">도모코</span></li>
+<li><span>なおき</span> <span lang="ko">나오키</span></li>
+<li><span>なおみ</span> <span lang="ko">나오미</span></li>
+<li><span>ななみ</span> <span lang="ko">나나미</span></li>
+<li><span>はな</span> <span lang="ko">하나</span></li>
+<li><span>はると</span> <span lang="ko">하루토</span></li>
+<li><span>はるか</span> <span lang="ko">하루카</span></li>
+<li><span>ひでき</span> <span lang="ko">히데키</span></li>
+<li><span>ひなた</span> <span lang="ko">히나타</span></li>
+<li><span>ひまり</span> <span lang="ko">히마리</span></li>
+<li><span>ひろし</span> <span lang="ko">히로시</span></li>
+<li><span>ひろみ</span> <span lang="ko">히로미</span></li>
+<li><span>まい</span> <span lang="ko">마이</span></li>
+<li><span>まこと</span> <span lang="ko">마코토</span></li>
+<li><span>まさと</span> <span lang="ko">마사토</span></li>
+<li><span>まなみ</span> <span lang="ko">마나미</span></li>
+<li><span>まゆみ</span> <span lang="ko">마유미</span></li>
+<li><span>みお</span> <span lang="ko">미오</span></li>
+<li><span>みさき</span> <span lang="ko">미사키</span></li>
+<li><span>みなと</span> <span lang="ko">미나토</span></li>
+<li><span>みほ</span> <span lang="ko">미호</span></li>
+<li><span>めい</span> <span lang="ko">메이</span></li>
+<li><span>もえ</span> <span lang="ko">모에</span></li>
+<li><span>ゆい</span> <span lang="ko">유이</span></li>
+<li><span>ゆうき</span> <span lang="ko">유키</span></li>
+<li><span>ゆうこ</span> <span lang="ko">유코</span></li>
+<li><span>ゆうと</span> <span lang="ko">유토</span></li>
+<li><span>ゆか</span> <span lang="ko">유카</span></li>
+<li><span>ゆき</span> <span lang="ko">유키</span></li>
+<li><span>ようこ</span> <span lang="ko">요코</span></li>
+<li><span>よしこ</span> <span lang="ko">요시코</span></li>
+<li><span>りく</span> <span lang="ko">리쿠</span></li>
+<li><span>りょう</span> <span lang="ko">료</span></li>
+<li><span>りん</span> <span lang="ko">린</span></li>
+<li><span>れん</span> <span lang="ko">렌</span></li>
+<li><span>わかな</span> <span lang="ko">와카나</span></li>
+</ul>
+</section>
+<section>
+<h2>日本語の音をハングルで書くと</h2>
+<p>カ行とタ行は、名前の最初では<span lang="ko">ㄱ</span>・<span lang="ko">ㄷ</span>、途中では<span lang="ko">ㅋ</span>・<span lang="ko">ㅌ</span>で書きます。加藤は<span lang="ko">가토</span>、中村は<span lang="ko">나카무라</span>です。のばす音は書かないので、佐藤は<span lang="ko">사토</span>、大野と小野はどちらも<span lang="ko">오노</span>になります。「つ」は<span lang="ko">쓰</span>、「ん」はブロックの下に入る<span lang="ko">ㄴ</span>です。</p>
+</section>
+<section>
+<h2>見分けるだけでなく、読めるように</h2>
+<p>名前に使う文字は、40文字のうちのほんの一部です。レッスンでは、韓国語話者の音声つきの単語の中で、数文字ずつ覚えます。</p>
+<div class="row"><a class="button primary" href="../#lesson-1">レッスン1を始める</a><a class="button" href="../chart/">ハングル一覧表</a></div>
+</section>
+<footer><p>rsef.net · <a href="../#credits">出典とライセンス</a></p></footer>
+</main>
+<script type="module" src="../../js/paper.js"></script>
+</body>
+</html>

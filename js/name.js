@@ -1,9 +1,10 @@
-// "Your name in Hangul" (#name): the visitor's own name, block by block. Nothing typed here is stored or sent.
+// The box on the name/ pages (tools/pages.mjs) that shows the visitor's own name, block by block.
+// Nothing typed here is stored or sent.
 import { LANG, LESSONS, T } from './course.js';
 import { split } from './hangul.js';
-import { chinese, english, japanese, listFrom, readingsFrom, spanish } from './names.js';
+import { chinese, english, japanese, readingsFrom, spanish } from './names.js';
 import { finished } from './store.js';
-import { h, ko, show } from './ui.js';
+import { h, ko } from './ui.js';
 
 /** Turns what was typed into { hangul: [[spelling, another], …], missing: [part, …], reading }. Lists are fetched when needed. */
 const byWord = (one) => (text) => {
@@ -12,9 +13,9 @@ const byWord = (one) => (text) => {
 };
 const ready = {
   en: async () => {
-    const list = listFrom((await import('./names.en.js')).NAMES);
+    const lists = await import('./names.en.js');
     return byWord((w) => {
-      const parts = w.split(/[-‐–]/).filter(Boolean).map((p) => english(p, list)); // Mary-Jane
+      const parts = w.split(/[-‐–]/).filter(Boolean).map((p) => english(p, lists)); // Mary-Jane
       return parts.length && parts.every(Boolean) ? (parts.length > 1 ? parts.map((p) => p[0]).join('') : parts[0]) : null;
     });
   },
@@ -40,15 +41,9 @@ export const lessonFor = (hangul, lessons = LESSONS) => Math.max(...[...hangul].
 
 const card = (block) => h('li', {}, ko(block, 'big'), ko(split(block).filter(Boolean).join('\u2009+\u2009'), 'parts'));
 
-export async function namePage() {
-  document.title = T.title.name;
-  const input = h('input', { id: 'name', type: 'text', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: '40', placeholder: T.name.example });
-  const result = h('div', { className: 'my-name', 'aria-live': 'polite' });
-  show(
-    h('h1', {}, T.name.title), h('p', {}, T.name.intro),
-    h('div', { className: 'link-row' }, h('label', { for: 'name' }, T.name.label), input, h('p', { className: 'muted' }, T.name.how)),
-    result,
-    h('p', { className: 'muted' }, T.name.rules), h('p', { className: 'muted' }, T.name.private));
+export async function startNames() {
+  const input = document.getElementById('name'), result = document.getElementById('my-name');
+  document.getElementById('ask').hidden = false; // the box is of no use without this code
   const convert = await ready();
   const draw = () => {
     if (!input.value.trim()) return result.replaceChildren();
@@ -61,7 +56,7 @@ export async function namePage() {
         hangul.map(([best]) => h('ul', { className: 'blocks-of' }, [...best].map(card))),
         others.length > 0 && h('p', {}, T.name.also, ko(others.join(', '))),
         h('p', {}, known ? T.name.known : T.name.after(lesson)),
-        !known && h('a', { className: 'button', href: `#lesson-${next.id}` }, next.id > 1 ? T.lesson.nextUp(next.title) : T.name.go)),
+        !known && h('a', { className: 'button', href: `../#lesson-${next.id}` }, next.id > 1 ? T.lesson.nextUp(next.title) : T.name.go)),
       missing.length > 0 && h('p', {}, T.name.missing(missing.join(', '))),
     ].filter(Boolean));
   };

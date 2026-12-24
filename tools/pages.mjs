@@ -1,19 +1,29 @@
 // Writes the parts of the site that must be readable without running any code, for search engines and printing:
-// the letter chart (chart/index.html) and writing sheets (write/index.html) of each edition, and the first look of the start page (inside each index.html).
+// the letter chart (chart/index.html), writing sheets (write/index.html) and names (name/index.html) of each edition, and the first look of the start page (inside each index.html).
 // Everything comes from the lessons and texts the site itself uses. Run after changing those: npm run pages
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { RECORDINGS, UNCLEAR_START } from '../js/audio.js';
 import { join, letters } from '../js/hangul.js';
 import { numberAt, STROKES } from '../js/strokes.js';
+import { chinese, english, japanese, readingsFrom, spanish } from '../js/names.js';
+import * as ENGLISH from '../js/names.en.js';
+import { READINGS } from '../js/pinyin.js';
 import { nameOf } from '../js/typing.js';
+import { COMMON } from './common-names.mjs';
 
 const root = new URL('../', import.meta.url), SITE = 'https://rsef.net/';
 export const EDITIONS = { en: ['', 'English', 'en'], es: ['es/', 'Español', 'es'], ja: ['ja/', '日本語', 'ja'], zh: ['zh/', '简体中文', 'zh-Hans'] };
 
-/** Texts found only on the chart and the writing sheets. */
+/** Texts found only on the chart, the writing sheets and the page about names. */
 const TEXT = {
   en: {
+    name: {
+      title: 'Your name in Hangul: write your name in Korean', description: 'Type your name and see it in Hangul, the Korean alphabet, block by block. With the Korean spelling of 160 common first names and surnames.',
+      list: 'Common names in Hangul', listText: 'The first spelling follows the official Korean rules. Where people often write it another way, that comes second.', first: 'First names', last: 'Surnames',
+      sound: 'Written by sound', soundText: 'Korean has no f, v, z or th, so Sophia begins like “so-pee-a” and Smith ends in 스. A consonant without a vowel gets the light vowel ㅡ: in Chris the k and the final s both get one, 크리스. That is why your name may have more syllables in Korean.',
+      learn: 'Read it instead of recognising it', learnText: 'Your name uses only a few of the 40 letters. The lessons teach them a few at a time, in real words with Korean voices.',
+    },
     write: {
       title: 'Hangul writing practice sheets to print, with stroke order', h1: 'Writing practice sheets',
       description: 'Free printable sheets for writing Hangul by hand: every letter with numbered strokes, tracing boxes and real Korean words. One page for each lesson.',
@@ -30,6 +40,12 @@ const TEXT = {
     next: 'A chart is for looking things up. To read without one, start with the lessons: a few letters at a time, always in real words.',
   },
   es: {
+    name: {
+      title: 'Tu nombre en hangul: escribe tu nombre en coreano', description: 'Escribe tu nombre y míralo en hangul, el alfabeto coreano, bloque a bloque. Con más de 140 nombres y apellidos frecuentes en coreano.',
+      list: 'Nombres frecuentes en hangul', listText: 'Están escritos según las reglas oficiales coreanas para el español.', first: 'Nombres', last: 'Apellidos',
+      sound: 'Se escribe como suena', soundText: 'La h muda desaparece y la j se escribe con ㅎ: Hugo es 우고 y José es 호세. El coreano no tiene f ni distingue r y l como el español: Sofía empieza por 소피. Una consonante sin vocal recibe la vocal ligera ㅡ, así que Carlos pasa a tener cuatro sílabas: 카를로스.',
+      learn: 'Léelo, no solo lo reconozcas', learnText: 'Tu nombre usa solo unas pocas de las 40 letras. Las lecciones las enseñan poco a poco, en palabras reales con voces coreanas.',
+    },
     write: {
       title: 'Hojas para practicar la escritura del hangul, con el orden de los trazos', h1: 'Hojas de escritura',
       description: 'Hojas gratis para imprimir y escribir hangul a mano: todas las letras con los trazos numerados, casillas para repasar y palabras coreanas reales. Una página por lección.',
@@ -46,6 +62,12 @@ const TEXT = {
     next: 'Una tabla sirve para consultar. Para leer sin ella, empieza por las lecciones: unas pocas letras cada vez, siempre en palabras reales.',
   },
   ja: {
+    name: {
+      title: '自分の名前をハングルで書くと？ 日本人の名前のハングル変換', description: 'ひらがなで名前を入力すると、ハングルでの書き方をブロックごとに表示します。佐藤、鈴木など、よくある名字と名前120以上のハングル一覧つき。',
+      list: 'よくある名前のハングル', listText: '韓国の公式の決まり（外来語表記法）に従った書き方です。', first: '名前', last: '名字',
+      sound: '日本語の音をハングルで書くと', soundText: 'カ行とタ行は、名前の最初ではㄱ・ㄷ、途中ではㅋ・ㅌで書きます。加藤は가토、中村は나카무라です。のばす音は書かないので、佐藤は사토、大野と小野はどちらも오노になります。「つ」は쓰、「ん」はブロックの下に入るㄴです。',
+      learn: '見分けるだけでなく、読めるように', learnText: '名前に使う文字は、40文字のうちのほんの一部です。レッスンでは、韓国語話者の音声つきの単語の中で、数文字ずつ覚えます。',
+    },
     write: {
       title: 'ハングルの書き取り練習シート（書き順つき・無料印刷）', h1: '書き取り練習シート',
       description: 'ハングルを手で書いて覚えるための無料の印刷用シート。全文字の書き順、なぞり書き、実際の韓国語の単語。レッスンごとに1ページです。',
@@ -62,6 +84,12 @@ const TEXT = {
     next: '一覧表は、確かめるためのものです。表を見ずに読めるようになるには、レッスンから始めましょう。数文字ずつ、いつも実際の単語の中で覚えます。',
   },
   zh: {
+    name: {
+      title: '你的名字用韩文怎么写？中文名转韩文', description: '输入汉字或拼音，马上看到你的名字用韩文怎么写，并逐个方块拆开字母。附常见姓氏和名字的韩文对照表。',
+      list: '常见姓名的韩文写法', listText: '按照韩国官方的外来语标记法，根据普通话读音书写。', first: '名字', last: '姓氏',
+      sound: '按读音来写', soundText: '韩文不标声调，所以读音只有声调不同的姓，写法也一样：王和汪都是왕。zh 和 j 都写成ㅈ，ch、c 和 q 都写成ㅊ，因此张是장，江也是장。一个汉字有时要写成两三个方块：小是샤오，刘却只有一个：류。',
+      learn: '不只是认出来，而是读出来', learnText: '你的名字只用到40个字母中的几个。课程每次只教几个字母，都放在有韩国人录音的真实单词里。',
+    },
     write: {
       title: '韩文字母书写练习纸（带笔顺，可免费打印）', h1: '书写练习纸',
       description: '免费打印的韩文字母手写练习纸：全部字母的笔顺编号、描红格和真实的韩语单词。每课一页。',
@@ -91,7 +119,7 @@ const CONSONANTS = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', VOWELS = 'ㅏ�
 export const exampleOf = (j, wordsWith) => wordsWith(j).find((w) => !w.said && RECORDINGS[w.ko]?.length && !UNCLEAR_START.has(w.ko));
 
 /** A whole page around the content of <main>. `page` is its folder. */
-function frame(lang, T, page, { title, description }, main) {
+function frame(lang, T, page, { title, description }, main, here = 'letters') {
   const [dir, , tag] = EDITIONS[lang], up = dir ? '../../' : '../', url = (l) => `${SITE}${EDITIONS[l][0]}${page}/`;
   return `<!DOCTYPE html>
 <!-- Written by npm run pages. Change tools/pages.mjs or the lessons instead. -->
@@ -122,7 +150,7 @@ ${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="
 </head>
 <body>
 <header><a id="brand" href="../" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
-<nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([page, label]) => `<a href="../#${page}"${page === 'letters' ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
+<nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([entry, label]) => `<a href="../#${entry}"${entry === here ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
 <details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}">${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${up}${path}${page}/" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>
 <main id="app" class="${page}" data-page="${page}">
 ${main}
@@ -219,6 +247,53 @@ ${course.LESSONS.map(sheet).join('\n')}
 </section>`);
 }
 
+// ---------- names ----------
+const readings = readingsFrom(READINGS);
+/** A name as it is shown and its spellings in Hangul. */
+export const spellingsOf = {
+  en: (x) => [esc(x), english(x, ENGLISH)],
+  es: (x) => [esc(x), [spanish(x)]],
+  ja: (x) => {
+    const [kanji, kana] = x.split(':');
+    return [kana ? `<ruby>${kanji}<rp>（</rp><rt>${kana}</rt><rp>）</rp></ruby>` : x, [japanese(kana ?? x)]];
+  },
+  zh: (x) => {
+    const r = chinese(x, readings);
+    return [`${x} <span class="muted" lang="zh-Latn">${r.reading}</span>`, [r.text]];
+  },
+};
+const nameList = (lang, names) => `<ul class="name-list">
+${names.map((x) => { const [shown, hangul] = spellingsOf[lang](x); return `<li><span>${shown}</span> <span lang="ko">${hangul.join(', ')}</span></li>`; }).join('\n')}
+</ul>`;
+
+function names(lang, course, T) {
+  const my = TEXT[lang].name, [first, last] = COMMON[lang];
+  const lists = [[my.first, first], [my.last, last]];
+  if (lang === 'ja' || lang === 'zh') lists.reverse(); // the surname comes first there
+  return frame(lang, T, 'name', my, `<h1>${text(T.name.title)}</h1>
+<p>${text(T.name.intro)}</p>
+<div id="ask" hidden>
+<div class="link-row"><label for="name">${esc(T.name.label)}</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="${esc(T.name.example)}"><p class="muted">${esc(T.name.how)}</p></div>
+<div id="my-name" class="my-name" aria-live="polite"></div>
+<p class="muted">${text(T.name.rules)}</p>
+<p class="muted">${esc(T.name.private)}</p>
+</div>
+<section>
+<h2>${esc(my.list)}</h2>
+<p>${esc(my.listText)}</p>
+${lists.map(([title, list]) => `<h3>${esc(title)}</h3>\n${nameList(lang, list)}`).join('\n')}
+</section>
+<section>
+<h2>${esc(my.sound)}</h2>
+<p>${text(my.soundText)}</p>
+</section>
+<section>
+<h2>${esc(my.learn)}</h2>
+<p>${esc(my.learnText)}</p>
+<div class="row"><a class="button primary" href="../#lesson-1">${esc(T.lessons.jumpIn)}</a><a class="button" href="../chart/">${esc(TEXT[lang].h1)}</a></div>
+</section>`, 'practice');
+}
+
 /** What stands in <main> until the site's code takes over: the same as a newcomer then sees. */
 function start(lang, course, T) {
   return `<!-- from here: written by npm run pages -->
@@ -235,7 +310,7 @@ try {
 <ol class="lessons">
 ${course.LESSONS.map((l) => `<li><a href="#lesson-${l.id}"${l.id === 1 ? ' class="next"' : ''}><b>${l.id}. ${text(l.title)}</b><span class="state"></span><span lang="ko" class="ko">${l.sample ?? [...(l.fresh || l.bottom)].join(' ')}</span></a></li>`).join('\n')}
 </ol>
-<p><a href="chart/">${esc(T.letters.chart)}</a><br><a href="write/">${esc(T.letters.sheets)}</a></p>
+<p><a href="chart/">${esc(T.letters.chart)}</a><br><a href="write/">${esc(T.letters.sheets)}</a><br><a href="name/">${esc(T.name.title)}</a></p>
 </div>
 <!-- to here -->`;
 }
@@ -247,6 +322,7 @@ export async function pages() {
     const course = await import(`../js/lessons.${lang}.js`), { T } = await import(`../js/text.${lang}.js`);
     out[`${dir}chart/index.html`] = chart(lang, course, T);
     out[`${dir}write/index.html`] = write(lang, course, T);
+    out[`${dir}name/index.html`] = names(lang, course, T);
     const html = fs.readFileSync(new URL(`${dir}index.html`, root), 'utf8').replaceAll('\r\n', '\n');
     out[`${dir}index.html`] = html.replace(/(<main id="app"[^>]*>)(?:<!-- from here[\s\S]*?<!-- to here -->)?/, (_, main) => main + start(lang, course, T));
   }

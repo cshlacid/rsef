@@ -19,7 +19,6 @@ import { speakPage } from './speak.js';
 import { speedPage } from './speed.js';
 import { keepLesson, offlineBox, startOffline } from './offline.js';
 import * as store from './store.js';
-import { namePage } from './name.js';
 import { carryBox, carryPage, takeFromAddress } from './carry.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -200,7 +199,7 @@ function lessonsPage() {
         h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
-    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets), h('br'), h('a', { href: '#name' }, T.name.title)),
+    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets), h('br'), h('a', { href: 'name/' }, T.name.title)),
     carryBox(),
     offlineBox(),
     h('footer', {},
@@ -299,7 +298,7 @@ function practicePage(problem) {
     h('section', { className: 'rule' },
       h('h2', {}, T.name.title),
       h('p', {}, T.name.teaser),
-      h('a', { className: 'button', href: '#name' }, T.name.link)),
+      h('a', { className: 'button', href: 'name/' }, T.name.link)),
     h('section', { className: 'rule' },
       h('h2', {}, T.speak.title),
       h('p', {}, T.speak.teaser),
@@ -320,7 +319,7 @@ function practicePage(problem) {
 
 // ---------- menu and routing ----------
 /** Pages that aren't in the menu, with the menu entry they belong to. */
-const MORE = { '#name': ['#practice', namePage], '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#progress': ['#lessons', carryPage], '#credits': ['', creditsPage] };
+const MORE = { '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#progress': ['#lessons', carryPage], '#credits': ['', creditsPage] };
 const PAGES = {
   '#lessons': [T.menu.lessons, lessonsPage],
   '#how': [T.menu.how, () => howPage(letterRows)],
@@ -338,6 +337,7 @@ document.getElementById('menu').after(languages.menu);
 function route() {
   takeFromAddress();
   const hash = location.hash || '#lessons';
+  if (hash === '#name') return location.replace('name/'); // its address on the first day
   const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
   const open = session && hashOf(session) === hash;
   const known = l || PAGES[hash] || MORE[hash] || open;

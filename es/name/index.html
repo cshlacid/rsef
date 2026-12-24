@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- Written by npm run pages. Change tools/pages.mjs or the lessons instead. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu nombre en hangul: escribe tu nombre en coreano</title>
+<meta name="description" content="Escribe tu nombre y míralo en hangul, el alfabeto coreano, bloque a bloque. Con más de 140 nombres y apellidos frecuentes en coreano.">
+<link rel="canonical" href="https://rsef.net/es/name/">
+<link rel="alternate" hreflang="en" href="https://rsef.net/name/">
+<link rel="alternate" hreflang="es" href="https://rsef.net/es/name/">
+<link rel="alternate" hreflang="ja" href="https://rsef.net/ja/name/">
+<link rel="alternate" hreflang="zh" href="https://rsef.net/zh/name/">
+<link rel="alternate" hreflang="x-default" href="https://rsef.net/name/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rsef">
+<meta property="og:url" content="https://rsef.net/es/name/">
+<meta property="og:title" content="Tu nombre en hangul: escribe tu nombre en coreano">
+<meta property="og:description" content="Escribe tu nombre y míralo en hangul, el alfabeto coreano, bloque a bloque. Con más de 140 nombres y apellidos frecuentes en coreano.">
+<meta property="og:image" content="https://rsef.net/images/share-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2724" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b5d52'/><path d='M8 9.5h15v15' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<link rel="apple-touch-icon" href="../../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header><a id="brand" href="../" aria-label="rsef, inicio"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="Principal"><a href="../#lessons">Lecciones</a><a href="../#how">Reglas</a><a href="../#letters">Letras</a><a href="../#practice" aria-current="true">Práctica</a><a href="../#signs">Letreros</a></nav>
+<details id="languages"><summary aria-label="Idiomas: Español">Español</summary><div><a href="../../name/" lang="en" hreflang="en">English</a><a href="../../es/name/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../ja/name/" lang="ja" hreflang="ja">日本語</a><a href="../../zh/name/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
+<main id="app" class="name" data-page="name">
+<h1>Tu nombre en hangul</h1>
+<p>El coreano escribe los nombres extranjeros según suenan. Escribe el tuyo y verás sus bloques y las letras que hay dentro.</p>
+<div id="ask" hidden>
+<div class="link-row"><label for="name">Tu nombre</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Sofía García"><p class="muted">Nombre, apellido o los dos, con tildes o sin ellas.</p></div>
+<div id="my-name" class="my-name" aria-live="polite"></div>
+<p class="muted">Seguimos las reglas oficiales coreanas para el español. Los nombres de otros idiomas suenan distinto y se escriben de otra manera. Además, cada persona elige cómo escribir el suyo, así que puedes encontrar otras versiones.</p>
+<p class="muted">Lo que escribes se queda en este navegador. No se guarda ni se envía.</p>
+</div>
+<section>
+<h2>Nombres frecuentes en hangul</h2>
+<p>Están escritos según las reglas oficiales coreanas para el español.</p>
+<h3>Nombres</h3>
+<ul class="name-list">
+<li><span>Adrián</span> <span lang="ko">아드리안</span></li>
+<li><span>Alba</span> <span lang="ko">알바</span></li>
+<li><span>Alberto</span> <span lang="ko">알베르토</span></li>
+<li><span>Alejandro</span> <span lang="ko">알레한드로</span></li>
+<li><span>Alicia</span> <span lang="ko">알리시아</span></li>
+<li><span>Álvaro</span> <span lang="ko">알바로</span></li>
+<li><span>Ana</span> <span lang="ko">아나</span></li>
+<li><span>Andrea</span> <span lang="ko">안드레아</span></li>
+<li><span>Andrés</span> <span lang="ko">안드레스</span></li>
+<li><span>Ángel</span> <span lang="ko">앙헬</span></li>
+<li><span>Antonio</span> <span lang="ko">안토니오</span></li>
+<li><span>Beatriz</span> <span lang="ko">베아트리스</span></li>
+<li><span>Camila</span> <span lang="ko">카밀라</span></li>
+<li><span>Carlos</span> <span lang="ko">카를로스</span></li>
+<li><span>Carmen</span> <span lang="ko">카르멘</span></li>
+<li><span>Claudia</span> <span lang="ko">클라우디아</span></li>
+<li><span>Cristina</span> <span lang="ko">크리스티나</span></li>
+<li><span>Daniel</span> <span lang="ko">다니엘</span></li>
+<li><span>Daniela</span> <span lang="ko">다니엘라</span></li>
+<li><span>David</span> <span lang="ko">다비드</span></li>
+<li><span>Diego</span> <span lang="ko">디에고</span></li>
+<li><span>Eduardo</span> <span lang="ko">에두아르도</span></li>
+<li><span>Elena</span> <span lang="ko">엘레나</span></li>
+<li><span>Emiliano</span> <span lang="ko">에밀리아노</span></li>
+<li><span>Enrique</span> <span lang="ko">엔리케</span></li>
+<li><span>Fernanda</span> <span lang="ko">페르난다</span></li>
+<li><span>Fernando</span> <span lang="ko">페르난도</span></li>
+<li><span>Francisco</span> <span lang="ko">프란시스코</span></li>
+<li><span>Gabriel</span> <span lang="ko">가브리엘</span></li>
+<li><span>Gabriela</span> <span lang="ko">가브리엘라</span></li>
+<li><span>Guadalupe</span> <span lang="ko">과달루페</span></li>
+<li><span>Hugo</span> <span lang="ko">우고</span></li>
+<li><span>Ignacio</span> <span lang="ko">이그나시오</span></li>
+<li><span>Inés</span> <span lang="ko">이네스</span></li>
+<li><span>Irene</span> <span lang="ko">이레네</span></li>
+<li><span>Isabel</span> <span lang="ko">이사벨</span></li>
+<li><span>Iván</span> <span lang="ko">이반</span></li>
+<li><span>Jaime</span> <span lang="ko">하이메</span></li>
+<li><span>Javier</span> <span lang="ko">하비에르</span></li>
+<li><span>Jesús</span> <span lang="ko">헤수스</span></li>
+<li><span>Joaquín</span> <span lang="ko">호아킨</span></li>
+<li><span>Jorge</span> <span lang="ko">호르헤</span></li>
+<li><span>José</span> <span lang="ko">호세</span></li>
+<li><span>Juan</span> <span lang="ko">후안</span></li>
+<li><span>Julia</span> <span lang="ko">훌리아</span></li>
+<li><span>Laura</span> <span lang="ko">라우라</span></li>
+<li><span>Leonardo</span> <span lang="ko">레오나르도</span></li>
+<li><span>Lucas</span> <span lang="ko">루카스</span></li>
+<li><span>Lucía</span> <span lang="ko">루시아</span></li>
+<li><span>Luis</span> <span lang="ko">루이스</span></li>
+<li><span>Manuel</span> <span lang="ko">마누엘</span></li>
+<li><span>Marcos</span> <span lang="ko">마르코스</span></li>
+<li><span>María</span> <span lang="ko">마리아</span></li>
+<li><span>Mario</span> <span lang="ko">마리오</span></li>
+<li><span>Marta</span> <span lang="ko">마르타</span></li>
+<li><span>Martín</span> <span lang="ko">마르틴</span></li>
+<li><span>Martina</span> <span lang="ko">마르티나</span></li>
+<li><span>Mateo</span> <span lang="ko">마테오</span></li>
+<li><span>Miguel</span> <span lang="ko">미겔</span></li>
+<li><span>Mónica</span> <span lang="ko">모니카</span></li>
+<li><span>Natalia</span> <span lang="ko">나탈리아</span></li>
+<li><span>Nicolás</span> <span lang="ko">니콜라스</span></li>
+<li><span>Nuria</span> <span lang="ko">누리아</span></li>
+<li><span>Óscar</span> <span lang="ko">오스카르</span></li>
+<li><span>Pablo</span> <span lang="ko">파블로</span></li>
+<li><span>Patricia</span> <span lang="ko">파트리시아</span></li>
+<li><span>Paula</span> <span lang="ko">파울라</span></li>
+<li><span>Pedro</span> <span lang="ko">페드로</span></li>
+<li><span>Pilar</span> <span lang="ko">필라르</span></li>
+<li><span>Rafael</span> <span lang="ko">라파엘</span></li>
+<li><span>Ramón</span> <span lang="ko">라몬</span></li>
+<li><span>Raquel</span> <span lang="ko">라켈</span></li>
+<li><span>Raúl</span> <span lang="ko">라울</span></li>
+<li><span>Roberto</span> <span lang="ko">로베르토</span></li>
+<li><span>Rocío</span> <span lang="ko">로시오</span></li>
+<li><span>Rosa</span> <span lang="ko">로사</span></li>
+<li><span>Rubén</span> <span lang="ko">루벤</span></li>
+<li><span>Santiago</span> <span lang="ko">산티아고</span></li>
+<li><span>Sara</span> <span lang="ko">사라</span></li>
+<li><span>Sebastián</span> <span lang="ko">세바스티안</span></li>
+<li><span>Sergio</span> <span lang="ko">세르히오</span></li>
+<li><span>Silvia</span> <span lang="ko">실비아</span></li>
+<li><span>Sofía</span> <span lang="ko">소피아</span></li>
+<li><span>Susana</span> <span lang="ko">수사나</span></li>
+<li><span>Teresa</span> <span lang="ko">테레사</span></li>
+<li><span>Tomás</span> <span lang="ko">토마스</span></li>
+<li><span>Valentina</span> <span lang="ko">발렌티나</span></li>
+<li><span>Valeria</span> <span lang="ko">발레리아</span></li>
+<li><span>Vicente</span> <span lang="ko">비센테</span></li>
+<li><span>Víctor</span> <span lang="ko">빅토르</span></li>
+<li><span>Ximena</span> <span lang="ko">히메나</span></li>
+<li><span>Yolanda</span> <span lang="ko">욜란다</span></li>
+</ul>
+<h3>Apellidos</h3>
+<ul class="name-list">
+<li><span>Aguilar</span> <span lang="ko">아길라르</span></li>
+<li><span>Alonso</span> <span lang="ko">알론소</span></li>
+<li><span>Álvarez</span> <span lang="ko">알바레스</span></li>
+<li><span>Cabrera</span> <span lang="ko">카브레라</span></li>
+<li><span>Campos</span> <span lang="ko">캄포스</span></li>
+<li><span>Castillo</span> <span lang="ko">카스티요</span></li>
+<li><span>Castro</span> <span lang="ko">카스트로</span></li>
+<li><span>Contreras</span> <span lang="ko">콘트레라스</span></li>
+<li><span>Cruz</span> <span lang="ko">크루스</span></li>
+<li><span>Delgado</span> <span lang="ko">델가도</span></li>
+<li><span>Díaz</span> <span lang="ko">디아스</span></li>
+<li><span>Domínguez</span> <span lang="ko">도밍게스</span></li>
+<li><span>Fernández</span> <span lang="ko">페르난데스</span></li>
+<li><span>Flores</span> <span lang="ko">플로레스</span></li>
+<li><span>García</span> <span lang="ko">가르시아</span></li>
+<li><span>Gil</span> <span lang="ko">힐</span></li>
+<li><span>Gómez</span> <span lang="ko">고메스</span></li>
+<li><span>González</span> <span lang="ko">곤살레스</span></li>
+<li><span>Guerrero</span> <span lang="ko">게레로</span></li>
+<li><span>Gutiérrez</span> <span lang="ko">구티에레스</span></li>
+<li><span>Hernández</span> <span lang="ko">에르난데스</span></li>
+<li><span>Herrera</span> <span lang="ko">에레라</span></li>
+<li><span>Jiménez</span> <span lang="ko">히메네스</span></li>
+<li><span>López</span> <span lang="ko">로페스</span></li>
+<li><span>Marín</span> <span lang="ko">마린</span></li>
+<li><span>Martínez</span> <span lang="ko">마르티네스</span></li>
+<li><span>Medina</span> <span lang="ko">메디나</span></li>
+<li><span>Méndez</span> <span lang="ko">멘데스</span></li>
+<li><span>Mendoza</span> <span lang="ko">멘도사</span></li>
+<li><span>Molina</span> <span lang="ko">몰리나</span></li>
+<li><span>Morales</span> <span lang="ko">모랄레스</span></li>
+<li><span>Moreno</span> <span lang="ko">모레노</span></li>
+<li><span>Muñoz</span> <span lang="ko">무뇨스</span></li>
+<li><span>Navarro</span> <span lang="ko">나바로</span></li>
+<li><span>Núñez</span> <span lang="ko">누녜스</span></li>
+<li><span>Ortega</span> <span lang="ko">오르테가</span></li>
+<li><span>Ortiz</span> <span lang="ko">오르티스</span></li>
+<li><span>Peña</span> <span lang="ko">페냐</span></li>
+<li><span>Pérez</span> <span lang="ko">페레스</span></li>
+<li><span>Ramírez</span> <span lang="ko">라미레스</span></li>
+<li><span>Ramos</span> <span lang="ko">라모스</span></li>
+<li><span>Reyes</span> <span lang="ko">레예스</span></li>
+<li><span>Rivera</span> <span lang="ko">리베라</span></li>
+<li><span>Rodríguez</span> <span lang="ko">로드리게스</span></li>
+<li><span>Rojas</span> <span lang="ko">로하스</span></li>
+<li><span>Romero</span> <span lang="ko">로메로</span></li>
+<li><span>Ruiz</span> <span lang="ko">루이스</span></li>
+<li><span>Sánchez</span> <span lang="ko">산체스</span></li>
+<li><span>Santos</span> <span lang="ko">산토스</span></li>
+<li><span>Serrano</span> <span lang="ko">세라노</span></li>
+<li><span>Silva</span> <span lang="ko">실바</span></li>
+<li><span>Soto</span> <span lang="ko">소토</span></li>
+<li><span>Suárez</span> <span lang="ko">수아레스</span></li>
+<li><span>Torres</span> <span lang="ko">토레스</span></li>
+<li><span>Vargas</span> <span lang="ko">바르가스</span></li>
+<li><span>Vázquez</span> <span lang="ko">바스케스</span></li>
+<li><span>Vega</span> <span lang="ko">베가</span></li>
+</ul>
+</section>
+<section>
+<h2>Se escribe como suena</h2>
+<p>La h muda desaparece y la j se escribe con <span lang="ko">ㅎ</span>: Hugo es <span lang="ko">우고</span> y José es <span lang="ko">호세</span>. El coreano no tiene f ni distingue r y l como el español: Sofía empieza por <span lang="ko">소피</span>. Una consonante sin vocal recibe la vocal ligera <span lang="ko">ㅡ</span>, así que Carlos pasa a tener cuatro sílabas: <span lang="ko">카를로스</span>.</p>
+</section>
+<section>
+<h2>Léelo, no solo lo reconozcas</h2>
+<p>Tu nombre usa solo unas pocas de las 40 letras. Las lecciones las enseñan poco a poco, en palabras reales con voces coreanas.</p>
+<div class="row"><a class="button primary" href="../#lesson-1">Ir a la lección 1</a><a class="button" href="../chart/">Tabla del hangul</a></div>
+</section>
+<footer><p>rsef.net · <a href="../#credits">Fuentes y licencias</a></p></footer>
+</main>
+<script type="module" src="../../js/paper.js"></script>
+</body>
+</html>

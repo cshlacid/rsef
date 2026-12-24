@@ -14,7 +14,6 @@ export const T = {
     speak: '开口说 – 韩文字母',
     speed: '读得更快 – 韩文字母',
     carry: '学习进度 – 韩文字母',
-    name: '我的韩文名字 – 韩文字母',
   },
 
   audio: {

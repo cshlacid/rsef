@@ -8,10 +8,11 @@ import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '.
 import { combine, renumber } from '../js/store.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
-import { EDITIONS, exampleOf, pages, wordsToWrite } from '../tools/pages.mjs';
+import { COMMON } from '../tools/common-names.mjs';
+import { EDITIONS, exampleOf, pages, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { chinese, english, japanese, listFrom, readingsFrom, spanish } from '../js/names.js';
-import { NAMES } from '../js/names.en.js';
+import * as ENGLISH from '../js/names.en.js';
 import { READINGS } from '../js/pinyin.js';
 import { lessonFor } from '../js/name.js';
 import { STROKES } from '../js/strokes.js';
@@ -185,22 +186,35 @@ test('what cannot be read as a name is refused, not guessed', () => {
 });
 
 test('English names: spellings are Hangul, and a second one differs from the first', () => {
-  const list = listFrom(NAMES);
+  const list = listFrom(ENGLISH.NAMES), entries = ENGLISH.NAMES.trim().split(/\s*[,\n]\s*/).filter(Boolean);
+  for (const [names, hangul] of entries.map((e) => e.split(' '))) // a name listed twice has the same spellings both times
+    for (const n of names.split('=')) assert.equal(list.get(n).join('/'), hangul, n);
   for (const [name, spellings] of list) {
     assert.match(name, /^[a-z]+$/);
     assert.ok(spellings.length <= 2 && new Set(spellings).size === spellings.length, name);
     for (const s of spellings) assert.match(s, /^[가-힣]+$/, name);
   }
-  assert.deepEqual(['Michael', 'ZOË', "O'Brien"].map((n) => english(n, list)?.[0] ?? null), ['마이클', '조이', null]);
+  assert.deepEqual(['Michael', 'ZOË', "O'Brien"].map((n) => english(n, ENGLISH)?.[0] ?? null), ['마이클', '조이', '오브라이언']);
 });
 
 for (const [lang, { LESSONS }] of Object.entries(COURSES))
   test(`${lang}: every name can be read after some lesson`, () => {
     const all = {
-      en: () => [...listFrom(NAMES).values()].flat(), es: () => ['José', 'Ñuño', 'Guadalupe', 'Yolanda', 'Wenceslao', 'Xochitl', 'Llanos'].map(spanish),
+      en: () => [...listFrom(ENGLISH.NAMES).values(), ...ENGLISH.SPANISH.map((n) => english(n, ENGLISH))].flat(), es: () => ['José', 'Ñuño', 'Guadalupe', 'Yolanda', 'Wenceslao', 'Xochitl', 'Llanos'].map(spanish),
       ja: () => ['さとう', 'しょうた', 'きょうへい', 'ゆい', 'りゅう', 'わかな', 'はっとり', 'つばさ'].map(japanese), zh: () => READINGS.match(/[a-zêü]+/g).map((p) => chinese(p, readings)?.text).filter(Boolean),
     }[lang]();
     for (const x of all) assert.ok(lessonFor(x, LESSONS) <= LESSONS.length, x);
+  });
+
+for (const [lang, [dir]] of Object.entries(EDITIONS))
+  test(`${lang}: the page about names lists every common name once, in Hangul`, () => {
+    const html = fs.readFileSync(new URL(`../${dir}name/index.html`, import.meta.url), 'utf8');
+    for (const names of COMMON[lang]) {
+      assert.equal(new Set(names).size, names.length);
+      for (const x of names) for (const s of spellingsOf[lang](x)[1]) assert.match(s, /^[가-힣]+$/, x);
+    }
+    assert.equal(html.match(/<li>/g).length, COMMON[lang].flat().length);
+    assert.ok(html.includes('id="my-name"'));
   });
 
 test('no recording is left uncompressed (if one is: python tools/shrink.py)', () => {

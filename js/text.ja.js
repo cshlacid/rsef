@@ -14,7 +14,6 @@ export const T = {
     speak: '声に出す – ハングル',
     speed: '速く読む – ハングル',
     carry: '学習の記録 – ハングル',
-    name: '名前をハングルで – ハングル',
   },
 
   audio: {

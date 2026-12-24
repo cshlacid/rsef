@@ -15,7 +15,6 @@ export const T = {
     speak: 'Dilo en voz alta – Hangul',
     speed: 'Leer más rápido – Hangul',
     carry: 'Tu progreso – Hangul',
-    name: 'Tu nombre en hangul',
   },
 
   audio: {
