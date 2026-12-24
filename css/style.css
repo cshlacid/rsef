@@ -115,7 +115,8 @@ progress::-moz-progress-bar { background: var(--teal); }
 
 /* How it works, letters, practice */
 .rule { margin: 2.75rem 0; }
-h3 { font-size: 1rem; margin: 0 0 .4rem; }
+h3, .family h2 { font-size: 1rem; line-height: 1.55; margin: 0 0 .4rem; }
+.top h1 { font: inherit; letter-spacing: 0; margin: 0; }
 .family { margin: 1.25rem 0; }
 .family > p { margin-bottom: .5rem; }
 .keys { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -140,7 +141,7 @@ h3 { font-size: 1rem; margin: 0 0 .4rem; }
 .groups li + li { border-top: 1px solid var(--line); }
 .groups p { margin-bottom: .6rem; }
 .groups .examples { margin-bottom: 0; }
-.by-letter { display: grid; grid-template-columns: 2.2rem 1fr; gap: .5rem; margin-top: .6rem; }
+.by-letter { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .5rem; margin-top: .6rem; }
 .by-letter .note:empty { display: none; }
 .sources { line-height: 2; }
 .group-letters:lang(ja) { font-size: 1.1rem; line-height: 1.9; }
@@ -338,7 +339,7 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .type .target { font-size: clamp(2.2rem, 11vw, 3.4rem); font-weight: 700; line-height: 1.2; }
 .type .slot { font-size: clamp(2rem, 10vw, 3rem); margin: 0; border-bottom: 2px solid var(--line); }
 .type-note { min-height: 1.55em; margin: .4rem auto; }
-.kbd { display: grid; gap: 6px; touch-action: manipulation; user-select: none; }
+.kbd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; touch-action: manipulation; user-select: none; }
 .kbd-row { display: flex; justify-content: center; gap: 4px; }
 .kbd button { flex: 1 1 0; min-width: 0; max-width: 56px; min-height: 52px; padding: 0; font-size: 1.35rem; font-weight: 600; line-height: 1.15; border-radius: 8px; }
 .kbd small { display: block; font-size: .7rem; font-weight: 400; color: var(--muted); }
@@ -350,3 +351,19 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .names { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .3rem .75rem; }
 .names li { display: flex; gap: .7rem; align-items: baseline; font-size: 1.1rem; }
 .names b { font-size: 1.5rem; min-width: 1.6rem; color: var(--teal); }
+
+/* Browser text set much larger: everything in one column, and the menu scrolls away with the page. */
+@media screen and (max-width: 17rem) {
+  header { position: static; }
+  #brand { align-self: flex-start; font-size: 16px; }
+  #menu { flex-wrap: wrap; justify-content: center; }
+  h1, h2 { overflow-wrap: anywhere; }
+  .letters thead { display: none; }
+  .letters :is(tbody, tr, th, td) { display: block; }
+  .letters :is(th, td):is(:first-child, :last-child) { width: auto; }
+  .examples button { flex-wrap: wrap; gap: 0 .5rem; max-width: 100%; overflow-wrap: anywhere; }
+  .sheet .head { flex-wrap: wrap; }
+  .by-letter { grid-template-columns: minmax(0, 1fr); }
+  .kbd button { font-size: 20px; }
+  .kbd small { font-size: 12px; }
+}

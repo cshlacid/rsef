@@ -94,7 +94,7 @@ function draw() {
   bar.max = session.steps.length;
   bar.value = session.step;
   const body = SHOW[kind](...args)({ next, answer });
-  show(h('div', { className: 'top' }, h('span', { className: 'muted' }, name), bar), body.el ?? body);
+  show(h('div', { className: 'top' }, h('h1', { className: 'muted' }, name), bar), body.el ?? body);
   body.start?.();
   if (session.step) keep(); // opening a lesson and leaving again is not worth remembering
 }

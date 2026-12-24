@@ -38,11 +38,11 @@ export function letterCard(j) {
 }
 
 /** Rows of letter buttons. Tapping one opens its card right under that row. */
-export function letterRows(rows) {
+export function letterRows(rows, heading = 'h3') {
   let openCard, pressed;
   return rows.map(({ name, letters: row, note }) => {
     const box = h('div', { className: 'family' },
-      h('h3', {}, name),
+      h(heading, {}, name),
       note && h('p', { className: 'muted' }, note),
       h('div', { className: 'keys' }, [...row].map((j) => h('button', { lang: 'ko', 'aria-expanded': 'false', onclick: (e) => {
         const same = pressed === e.currentTarget;
@@ -72,7 +72,7 @@ export function lettersPage() {
     h('h1', {}, T.letters.title),
     h('p', {}, T.letters.intro),
     h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets)),
-    letterRows(CHART).reduce((box, row) => (box.append(row), box), h('div')),
+    letterRows(CHART, 'h2').reduce((box, row) => (box.append(row), box), h('div')),
     h('section', { className: 'rule' },
       h('h2', {}, T.letters.names),
       T.letters.namesText.map((t) => h('p', {}, t)),
