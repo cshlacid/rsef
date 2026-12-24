@@ -1,5 +1,6 @@
-// Pages, menu and the running of lessons. Pages live in the address (#how, #lesson-3),
+// Pages, menu and the running of lessons. Every page has an address (how/, lesson-3/),
 // so the browser's back button works and learners can move around freely.
+import { nameAt, to } from './address.js';
 import { LANG, LESSONS, WORDS, CONTRASTS, RANGES, knownAt, bottomsAt, T } from './course.js';
 import { join, mixUps } from './hangul.js';
 import { preload } from './audio.js';
@@ -31,7 +32,7 @@ const SHOW = {
 /** What follows when a session of each type is finished. */
 const FINISH = { lesson: lessonDone, again: againDone, review: reviewDone, practice: practiceDone };
 const nameOf = ({ type, id }) => (id ? T.lesson.name(id) : T[type].name);
-const hashOf = ({ type, id }) => (type === 'lesson' ? `#lesson-${id}` : '#session');
+const pageOf = ({ type, id }) => (type === 'lesson' ? `lesson-${id}` : 'session');
 const KEEP = 7 * 86400000;
 
 let session = restore(); // survives moving to another page and closing the browser
@@ -50,8 +51,8 @@ const keep = () => store.keepSession(Object.assign(session, { at: Date.now() }))
 
 function begin(type, plan, more = {}) {
   session = { type, ...more, steps: plan.map((x) => ({ show: x })), step: 0, asked: 0, right: 0, answered: false, missed: [], wrong: [], seen: [] };
-  if (location.hash === hashOf(session)) draw();
-  else location.hash = hashOf(session); // the router resumes it
+  if (nameAt(location.href) === pageOf(session)) draw();
+  else go(pageOf(session)); // the router resumes it
 }
 
 function next() {
@@ -90,7 +91,7 @@ function answer(word, ok, got, options = []) {
 
 function draw() {
   const name = nameOf(session), [kind, ...args] = session.steps[session.step].show;
-  document.title = T.title.step(name);
+  document.title = session.type === 'lesson' ? T.title.lesson(name, LESSONS[session.id - 1].title) : T.title.step(name);
   const bar = h('progress', { 'aria-label': T.progress });
   bar.max = session.steps.length;
   bar.value = session.step;
@@ -116,8 +117,8 @@ const ENOUGH = 70; // below this, the missed questions are suggested before the 
 /** Where to go after a lesson: the next one or, after the last, real signs. */
 const onward = (id, main) => {
   const l = LESSONS[id];
-  return l ? h('a', { className: `button${main}`, href: `#lesson-${l.id}` }, T.lesson.nextUp(l.title))
-    : h('a', { className: `button${main}`, href: '#signs' }, T.signs.title);
+  return l ? h('a', { className: `button${main}`, href: to(`lesson-${l.id}`) }, T.lesson.nextUp(l.title))
+    : h('a', { className: `button${main}`, href: to('signs') }, T.signs.title);
 };
 
 function lessonDone(result) {
@@ -136,10 +137,10 @@ function lessonDone(result) {
     !LESSONS[id] && h('p', {}, T.lesson.last),
     h('div', { className: 'row' },
       shaky ? [again, on] : [on, again],
-      h('a', { className: 'button', href: '#speak' }, T.speak.after),
-      !LESSONS[id] && h('a', { className: 'button', href: '#speed' }, T.speed.link),
+      h('a', { className: 'button', href: to('speak') }, T.speak.after),
+      !LESSONS[id] && h('a', { className: 'button', href: to('speed') }, T.speed.link),
       h('button', { onclick: () => lesson(l) }, T.lesson.again),
-      h('a', { className: 'button', href: '#lessons' }, T.lesson.all)),
+      h('a', { className: 'button', href: to('lessons') }, T.lesson.all)),
     feedbackCard());
 }
 
@@ -152,7 +153,7 @@ function againDone(result) {
     h('div', { className: 'row' },
       onward(id, ' primary'),
       h('button', { onclick: () => lesson(LESSONS[id - 1]) }, T.lesson.again),
-      h('a', { className: 'button', href: '#lessons' }, T.lesson.all)));
+      h('a', { className: 'button', href: to('lessons') }, T.lesson.all)));
 }
 
 function review(words) {
@@ -165,14 +166,14 @@ function reviewDone(result) {
   show(
     h('h1', {}, T.review.result(result.percent)),
     h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
-    h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#lessons' }, T.lesson.all)));
+    h('div', { className: 'row' }, h('a', { className: 'button primary', href: to('lessons') }, T.lesson.all)));
 }
 
 // ---------- pages ----------
 const resumeBox = () => session && h('section', { className: 'notice' },
   h('p', {}, T.lessons.stillOpen(nameOf(session))),
   h('div', { className: 'row' },
-    h('a', { className: 'button primary', href: hashOf(session) }, T.continue),
+    h('a', { className: 'button primary', href: to(pageOf(session)) }, T.continue),
     session.type === 'lesson' && h('button', { onclick: () => lesson(LESSONS[session.id - 1]) }, T.lessons.startOver)));
 
 function lessonsPage() {
@@ -185,8 +186,8 @@ function lessonsPage() {
     fresh && !session && h('div', {},
       h('p', {}, T.lessons.intro),
       h('div', { className: 'row' },
-        h('a', { className: 'button primary', href: '#how' }, T.lessons.seeHow),
-        h('a', { className: 'button', href: '#lesson-1' }, T.lessons.jumpIn))),
+        h('a', { className: 'button primary', href: to('how') }, T.lessons.seeHow),
+        h('a', { className: 'button', href: to('lesson-1') }, T.lessons.jumpIn))),
     resumeBox(),
     due.length > 0 && h('section', { className: 'notice' },
       h('p', {}, T.lessons.due(due.length)),
@@ -194,18 +195,18 @@ function lessonsPage() {
     !due.length && mixUpBox(),
     h('ol', { className: 'lessons' }, LESSONS.map((l) => {
       const score = store.scoreOf(l.id);
-      return h('li', {}, h('a', { className: l === next ? 'next' : '', href: `#lesson-${l.id}` },
+      return h('li', {}, h('a', { className: l === next ? 'next' : '', href: to(`lesson-${l.id}`) },
         h('b', {}, `${l.id}. ${l.title}`),
         h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
-    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets), h('br'), h('a', { href: 'name/' }, T.name.title)),
+    h('p', {}, h('a', { href: to('chart') }, T.letters.chart), h('br'), h('a', { href: to('write') }, T.letters.sheets), h('br'), h('a', { href: to('name') }, T.name.title)),
     carryBox(),
     offlineBox(),
     h('footer', {},
       h('p', {}, T.lessons.scope),
       h('p', {}, T.lessons.voices([...new Set(speakers().map((s) => s.by))].join(', ')),
-        h('a', { href: '#credits' }, T.lessons.sources)),
+        h('a', { href: to('credits') }, T.lessons.sources)),
       feedbackNote(),
       analyticsNote()),
   );
@@ -271,8 +272,8 @@ function practiceDone(result) {
     result.missed.length > 0 && h('p', {}, T.lesson.another, ko(result.missed.join(', ')), T.stop),
     h('div', { className: 'row' },
       h('button', { className: 'primary', onclick: practice }, T.practice.another),
-      h('a', { className: 'button', href: '#practice' }, T.practice.change),
-      h('a', { className: 'button', href: '#letters' }, T.practice.lookUp)));
+      h('a', { className: 'button', href: to('practice') }, T.practice.change),
+      h('a', { className: 'button', href: to('letters') }, T.practice.lookUp)));
 }
 
 function practicePage(problem) {
@@ -298,19 +299,19 @@ function practicePage(problem) {
     h('section', { className: 'rule' },
       h('h2', {}, T.name.title),
       h('p', {}, T.name.teaser),
-      h('a', { className: 'button', href: 'name/' }, T.name.link)),
+      h('a', { className: 'button', href: to('name') }, T.name.link)),
     h('section', { className: 'rule' },
       h('h2', {}, T.speak.title),
       h('p', {}, T.speak.teaser),
-      h('a', { className: 'button', href: '#speak' }, T.speak.link)),
+      h('a', { className: 'button', href: to('speak') }, T.speak.link)),
     h('section', { className: 'rule' },
       h('h2', {}, T.speed.title),
       h('p', {}, T.speed.teaser),
-      h('a', { className: 'button', href: '#speed' }, T.speed.link)),
+      h('a', { className: 'button', href: to('speed') }, T.speed.link)),
     h('section', { className: 'rule' },
       h('h2', {}, T.keyboard.title),
       h('p', {}, T.keyboard.teaser),
-      h('a', { className: 'button', href: '#keyboard' }, T.keyboard.link)),
+      h('a', { className: 'button', href: to('keyboard') }, T.keyboard.link)),
     h('section', { className: 'rule' },
       h('h2', {}, T.practice.lab),
       h('p', {}, T.practice.labText),
@@ -319,14 +320,15 @@ function practicePage(problem) {
 
 // ---------- menu and routing ----------
 /** Pages that aren't in the menu, with the menu entry they belong to. */
-const MORE = { '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#progress': ['#lessons', carryPage], '#credits': ['', creditsPage] };
+const MORE = { speak: ['practice', speakPage], speed: ['practice', speedPage], keyboard: ['practice', keyboardPage], progress: ['lessons', carryPage], credits: ['', creditsPage] };
 const PAGES = {
-  '#lessons': [T.menu.lessons, lessonsPage],
-  '#how': [T.menu.how, () => howPage(letterRows)],
-  '#letters': [T.menu.letters, lettersPage],
-  '#practice': [T.menu.practice, () => practicePage()],
-  '#signs': [T.menu.signs, signsPage],
+  lessons: [T.menu.lessons, lessonsPage],
+  how: [T.menu.how, () => howPage(letterRows)],
+  letters: [T.menu.letters, lettersPage],
+  practice: [T.menu.practice, () => practicePage()],
+  signs: [T.menu.signs, signsPage],
 };
+const lessonAt = (name) => LESSONS.find((l) => `lesson-${l.id}` === name);
 
 history.scrollRestoration = 'manual'; // every page starts at the top
 // The page comes with a header, so that nothing moves when the working one takes its place.
@@ -337,32 +339,62 @@ document.getElementById('menu').before(brand);
 const languages = languageMenu();
 document.getElementById('menu').after(languages.menu);
 
+let shown; // the address of the page on the screen
+
+/** Show the page that belongs to the address. */
 function route() {
   takeFromAddress();
-  const hash = location.hash || '#lessons';
-  if (hash === '#name') return location.replace('name/'); // its address on the first day
-  const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
-  const open = session && hashOf(session) === hash;
-  const known = l || PAGES[hash] || MORE[hash] || open;
-  const here = PAGES[hash] ? hash : l ? '#lessons' : MORE[hash]?.[0] ?? '';
-  document.getElementById('menu').replaceChildren(...Object.entries(PAGES).map(([href, [label]]) =>
-    h('a', { href, ...(href === here && { 'aria-current': PAGES[hash] ? 'page' : 'true' }) }, label)));
+  const name = nameAt(location.href), l = lessonAt(name);
+  if (name === 'name') return location.replace(to('name')); // its address on the first day
+  if (name === 'practice-faces') {
+    choice.kind = 'faces';
+    history.replaceState(null, '', to('practice'));
+    return route();
+  }
+  const open = session && pageOf(session) === name;
+  if (!l && !PAGES[name] && !MORE[name] && !open) {
+    history.replaceState(null, '', to('lessons'));
+    return route();
+  }
+  // An old address with a # becomes the present one.
+  const address = new URL(to(name));
+  address.search = location.search;
+  if (address.href !== location.href) history.replaceState(null, '', address);
+  shown = location.href;
+
+  const here = PAGES[name] ? name : l ? 'lessons' : MORE[name]?.[0] ?? '';
+  document.getElementById('menu').replaceChildren(...Object.entries(PAGES).map(([page, [label]]) =>
+    h('a', { href: to(page), ...(page === here && { 'aria-current': page === name ? 'page' : 'true' }) }, label)));
   // The pages exist in every language; the lessons differ, so from a lesson you land on the other list.
-  languages.keep((PAGES[hash] && hash !== '#lessons') || MORE[hash] ? hash : '');
+  languages.keep(PAGES[name] || MORE[name] ? name : 'lessons');
   if (open) resume();
   else if (l) lesson(l);
-  else if (PAGES[hash]) PAGES[hash][1]();
-  else if (MORE[hash]) MORE[hash][1]();
-  else if (hash === '#practice-faces') {
-    choice.kind = 'faces';
-    location.replace('#practice');
-  }
-  else location.replace('#lessons');
-  if (known) countPage(hash);
+  else (PAGES[name] ?? MORE[name])[1]();
+  countPage(name);
 }
-window.addEventListener('hashchange', route);
+
 const turnBrand = () => brand.classList.toggle('over');
-window.addEventListener('hashchange', turnBrand);
+function moved() {
+  if (location.href === shown) return; // both events below can tell of the same move
+  turnBrand();
+  route();
+}
+/** Open a page of this edition without loading the site again. */
+function go(name) {
+  if (to(name) === shown) return route();
+  history.pushState(null, '', to(name));
+  moved();
+}
+window.addEventListener('popstate', moved);
+window.addEventListener('hashchange', moved);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
+  const name = nameAt(a.href);
+  if (!PAGES[name] && !MORE[name] && !lessonAt(name) && !['session', 'practice-faces'].includes(name)) return;
+  e.preventDefault();
+  go(name);
+});
 setTimeout(turnBrand, 900); // seen as rsef first, then as ㄱㄴㄷㄹ
 takeFromAddress(); // before anything that counts visits can see the address
 startAnalytics();

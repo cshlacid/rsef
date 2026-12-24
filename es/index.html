@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <!-- written by npm run pages, like the header and the list below -->
 <link rel="modulepreload" fetchpriority="low" href="../js/app.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/address.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/course.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/lessons.es.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/make-course.js">
@@ -49,9 +50,9 @@
 <link rel="modulepreload" fetchpriority="low" href="../js/pitch.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/faces.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/strokes.js">
-<link rel="modulepreload" fetchpriority="low" href="../js/plan.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/letters.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/typing.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/plan.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/how.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/signs.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/credits.js">
@@ -71,8 +72,8 @@
 <link rel="modulepreload" fetchpriority="low" href="../js/pack.js">
 </head>
 <body>
-<header><a id="brand" href="#lessons" aria-label="rsef, inicio"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
-<nav id="menu" aria-label="Principal"><a href="#lessons" aria-current="true">Lecciones</a><a href="#how">Reglas</a><a href="#letters">Letras</a><a href="#practice">Práctica</a><a href="#signs">Letreros</a></nav>
+<header><a id="brand" href="./" aria-label="rsef, inicio"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="Principal"><a href="./" aria-current="true">Lecciones</a><a href="how/">Reglas</a><a href="letters/">Letras</a><a href="practice/">Práctica</a><a href="signs/">Letreros</a></nav>
 <details id="languages"><summary aria-label="Idiomas: Español"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>Español</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
 <main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
 <script>
@@ -84,25 +85,25 @@ try {
 <div id="start">
 <h1>Aprende a leer hangul</h1>
 <p>El alfabeto coreano, explicado desde el español y con voces coreanas reales. Ya tienes cinco de sus vocales. Empieza como prefieras: puedes cambiar en cualquier momento desde el menú.</p>
-<div class="row"><a class="button primary" href="#how">Ver primero cómo funciona</a><a class="button" href="#lesson-1">Ir a la lección 1</a></div>
+<div class="row"><a class="button primary" href="how/">Ver primero cómo funciona</a><a class="button" href="lesson-1/">Ir a la lección 1</a></div>
 <ol class="lessons">
-<li><a href="#lesson-1" class="next"><b>1. Tres vocales que ya tienes</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅁ ㅏ ㅣ ㅗ</span></a></li>
-<li><a href="#lesson-2"><b>2. Las otras dos, y ya son cinco</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㅔ ㅅ ㄹ</span></a></li>
-<li><a href="#lesson-3"><b>3. Suaves en medio de palabra</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㄷ ㅂ</span></a></li>
-<li><a href="#lesson-4"><b>4. <span lang="ko">ㅓ</span>, la sexta vocal</b><span class="state"></span><span lang="ko" class="ko">ㅓ</span></a></li>
-<li><a href="#lesson-5"><b>5. Una ch floja y un soplo</b><span class="state"></span><span lang="ko" class="ko">ㅈ ㅎ</span></a></li>
-<li><a href="#lesson-6"><b>6. <span lang="ko">ㅡ</span>, la vocal de relleno</b><span class="state"></span><span lang="ko" class="ko">ㅡ</span></a></li>
-<li><a href="#lesson-7"><b>7. Con aire, en medio de palabra</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
-<li><a href="#lesson-8"><b>8. Tus p, t y c de siempre</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
-<li><a href="#lesson-9"><b>9. Al principio de palabra, escucha el tono</b><span class="state"></span><span lang="ko" class="ko">바다 파다</span></a></li>
-<li><a href="#lesson-10"><b>10. Otra e, y una i rápida</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅑ ㅕ ㅛ ㅠ</span></a></li>
-<li><a href="#lesson-11"><b>11. Una letra debajo: n, m, l</b><span class="state"></span><span lang="ko" class="ko">ㄴ ㅁ ㄹ</span></a></li>
-<li><a href="#lesson-12"><b>12. <span lang="ko">ㅇ</span> debajo: la n de «banco»</b><span class="state"></span><span lang="ko" class="ko">ㅇ</span></a></li>
-<li><a href="#lesson-13"><b>13. Cortar sin soltar</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㅂ ㅅ ㅊ</span></a></li>
-<li><a href="#lesson-14"><b>14. Dos vocales de un golpe</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
-<li><a href="#lesson-15"><b>15. Tres letras, un solo sonido</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
-<li><a href="#lesson-16"><b>16. Letras que cambian de bloque</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
-<li><a href="#lesson-17"><b>17. Dos letras debajo</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
+<li><a href="lesson-1/" class="next"><b>1. Tres vocales que ya tienes</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅁ ㅏ ㅣ ㅗ</span></a></li>
+<li><a href="lesson-2/"><b>2. Las otras dos, y ya son cinco</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㅔ ㅅ ㄹ</span></a></li>
+<li><a href="lesson-3/"><b>3. Suaves en medio de palabra</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㄷ ㅂ</span></a></li>
+<li><a href="lesson-4/"><b>4. <span lang="ko">ㅓ</span>, la sexta vocal</b><span class="state"></span><span lang="ko" class="ko">ㅓ</span></a></li>
+<li><a href="lesson-5/"><b>5. Una ch floja y un soplo</b><span class="state"></span><span lang="ko" class="ko">ㅈ ㅎ</span></a></li>
+<li><a href="lesson-6/"><b>6. <span lang="ko">ㅡ</span>, la vocal de relleno</b><span class="state"></span><span lang="ko" class="ko">ㅡ</span></a></li>
+<li><a href="lesson-7/"><b>7. Con aire, en medio de palabra</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
+<li><a href="lesson-8/"><b>8. Tus p, t y c de siempre</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
+<li><a href="lesson-9/"><b>9. Al principio de palabra, escucha el tono</b><span class="state"></span><span lang="ko" class="ko">바다 파다</span></a></li>
+<li><a href="lesson-10/"><b>10. Otra e, y una i rápida</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅑ ㅕ ㅛ ㅠ</span></a></li>
+<li><a href="lesson-11/"><b>11. Una letra debajo: n, m, l</b><span class="state"></span><span lang="ko" class="ko">ㄴ ㅁ ㄹ</span></a></li>
+<li><a href="lesson-12/"><b>12. <span lang="ko">ㅇ</span> debajo: la n de «banco»</b><span class="state"></span><span lang="ko" class="ko">ㅇ</span></a></li>
+<li><a href="lesson-13/"><b>13. Cortar sin soltar</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㅂ ㅅ ㅊ</span></a></li>
+<li><a href="lesson-14/"><b>14. Dos vocales de un golpe</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
+<li><a href="lesson-15/"><b>15. Tres letras, un solo sonido</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
+<li><a href="lesson-16/"><b>16. Letras que cambian de bloque</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
+<li><a href="lesson-17/"><b>17. Dos letras debajo</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
 </ol>
 <p><a href="chart/">Las 40 letras en una página, para imprimir</a><br><a href="write/">Hojas de escritura para imprimir</a><br><a href="name/">Tu nombre en hangul</a></p>
 </div>

@@ -18,23 +18,24 @@
 - `js/signs.js` 간판·메뉴판 읽기와 글꼴 비교, `js/faces.js` 글꼴
 - `fonts/` 간판용 글꼴 6종(SIL OFL, 라이선스 문서 포함). 사이트에 나오는 글자만 들어 있어, 단어나 간판을 추가하면 `npm run fetch-fonts`를 다시 실행한다. `css/fonts.css`도 이 도구가 만든다.
 - `js/how.js` 한글의 원리, `js/letters.js` 글자표
-- `rsef.net/`으로 들어오면 마지막에 쓴 언어로, 첫 방문이면 브라우저의 선호 언어로 연다(`index.html`의 스크립트). 특정 페이지 링크(`#letters` 등)와 사이트 안에서의 이동은 그대로 둔다. 언어를 추가하면 이 스크립트의 `editions`에도 넣는다.
+- `rsef.net/`으로 들어오면 마지막에 쓴 언어로, 첫 방문이면 브라우저의 선호 언어로 연다(`index.html`의 스크립트). 특정 페이지 링크(`letters/`, 예전 주소 `#letters` 등)와 사이트 안에서의 이동은 그대로 둔다. 언어를 추가하면 이 스크립트의 `editions`에도 넣는다.
 - `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ), `js/languages.js` 상단 언어 메뉴
 - `js/feedback.js` 레슨을 3개 마친 사람에게 의견 카드를 한 번 보여주고, 언어별 Google 설문지로 연결한다. 마친 레슨 번호가 미리 채워진다. 응답은 설문지를 만든 Google 계정에서 본다(문서 이름 `rsef feedback - 언어`).
-- `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보낸다(`#letters` → `/letters`). 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
+- `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#progress`처럼 `#` 뒤에 있는 화면은 경로로 바꿔 보낸다. 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
 - `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy, soundfile 필요)가 `audio/`의 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
 - 겹모음 레슨은 2026-12-24에 둘로 나뉘었다(ㅘㅝㅟㅢ / ㅚㅙㅞㅖ). 그 전에 저장된 기록은 `js/store.js`의 `renumber`가 새 번호로 옮긴다. 레슨을 또 끼워 넣을 때도 같은 처리가 필요하다. 애널리틱스의 레슨 번호는 이날 전후가 다르다.
 - 녹음은 모두 MP3다. `npm run fetch-audio`로 새로 받은 WAV는 `python tools/shrink.py`로 바꾼다(용량 7분의 1, 음높이와 숨소리가 그대로인 품질). 원본은 각 녹음의 `source` 주소에 있다.
 - 오프라인: `sw.js`가 화면 파일을, `js/offline.js`가 녹음을 브라우저에 저장한다. **사이트 파일을 고친 뒤에는 `npm run offline`을 실행해야 한다**(파일 목록과 지문을 `sw.js`에 다시 적는다. 안 하면 테스트가 실패한다). 실제 사이트에서만 켜진다. 로컬에서 시험하려면 `localStorage['rsef.offline'] = 'test'`로 두고, 끝나면 서비스 워커를 해제한다. 이미 있는 녹음 파일의 내용을 바꿀 때는 파일 이름도 바꿔야 방문자에게 새 소리가 간다.
+- 주소: 메뉴와 레슨은 `how/`, `es/lesson-3/`처럼 `#` 없는 주소를 갖는다. 검색엔진이 `#` 뒤를 읽지 않기 때문이다. 이름과 주소의 관계는 `js/address.js`, 이동은 `js/app.js`(다시 불러오지 않고 주소만 바꾼다)에 있다. 주소마다 있는 `index.html`은 `tools/render.mjs`가 사이트 코드를 브라우저 없이 돌려 얻은 화면을 `tools/pages.mjs`가 저장한 것이라, 직접 고치지 않고 `npm run offline`으로 다시 만든다. `sitemap.xml`도 함께 만든다. 한 사람에게만 뜻이 있는 화면(`#session`, `#progress`)은 `#`로 남고, 예전 `#` 주소는 모두 새 주소로 바뀐다. 오프라인에서는 `sw.js`가 새 주소를 저장된 첫 화면의 `#` 주소로 돌려 연다. 새 화면을 더하면 `js/app.js`, `tools/render.mjs`, `sw.js`의 `INSIDE`에 넣는다.
 - `chart/`, `write/`, `name/`, `es/chart/` … 검색과 인쇄용 글자표, 쓰기 연습장, 이름 표(레슨마다 한 쪽). 코드 없이도 읽힌다. 첫 화면 본문과 함께 `tools/pages.mjs`가 레슨 자료에서 만든다(`npm run offline`에 포함). 직접 고치지 않는다.
 - `googlec71f1d16269f7dd0.html` 구글 서치 콘솔의 소유 확인용. 지우면 확인이 풀린다.
 - `js/carry.js` 학습 기록 옮기기(`#progress`): 기록을 링크 하나에 담아 다른 기기에서 열거나 보관한다. 서버는 없다. 기록은 주소의 `#` 뒤에 있어 전송되지 않고, 애널리틱스가 시작하기 전에 주소에서 지운다. Safari는 7일 동안 쓰면서 이 사이트에 오지 않으면 저장된 기록을 지운다([WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). `js/pack.js`가 링크의 형식이다. 이미 나간 링크가 계속 열려야 하므로 형식을 바꾸면 버전 숫자(`en1`의 1)를 올리고 옛 버전도 읽게 한다. 레슨 번호를 바꿀 때도 마찬가지다.
 - `name/`, `es/name/` … 내 이름을 한글로. 흔한 이름 표(`tools/common-names.mjs`)가 담긴 페이지를 `tools/pages.mjs`가 만들고, 입력 칸은 `js/name.js`가 움직인다. 예전 주소 `#name`은 여기로 넘긴다. 입력한 이름은 저장하지도 보내지도 않는다. 변환은 `js/names.js`: 스페인어·일본어·중국어는 [외래어 표기법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003)의 표와 조항을 따르고, 규정의 예시 단어가 테스트에 들어 있다. 규정으로 갈리지 않는 일본 이름(이시이와 이다, 이노우에의 우)은 이름의 짜임으로 구별한다. 영어는 철자로 소리를 알 수 없어 `js/names.en.js`의 목록에서 찾는다(공식 표기 먼저, 흔한 표기 다음). 1950년 이후 미국 출생아의 약 90%가 이 목록에 있고, 스페인어계 이름은 스페인어 규칙으로 바꾼다. 목록에 없는 이름은 추측하지 않는다. `js/pinyin.js`는 유니코드 Unihan 자료로 만든 한자 읽기다.
 - 첫 방문 속도: 각 `index.html`의 머리글과 파일 목록(`modulepreload`)도 `tools/pages.mjs`가 쓴다. 코드를 한꺼번에, 스타일보다 낮은 우선순위로 받게 하고, 메뉴가 나중에 나타나 화면을 미는 일을 막는다. 코드 파일을 더하거나 빼면 `npm run offline`이 목록을 고친다.
-- `js/speed.js` 빠르게 읽기(`#speed`): 아는 단어 10개를 시간을 재며 세 번 읽는다. 기록에는 새 목록을 처음 읽은 속도만 남긴다(이유는 `research/languages.md`).
-- `js/speak.js` 발음 녹음 화면(`#speak`): 녹음하면 한국인 목소리와 자기 목소리를 이어서 들려주고, 평음·격음·경음 짝은 첫 음의 높이를 재서 비교한다. `js/recorder.js` 마이크와 재생(녹음은 브라우저 메모리에만 있고 어디에도 보내거나 저장하지 않는다), `js/voice.js` 음높이 측정(`tools/pitch.py`와 같은 방식).
-- `js/typing.js` 두벌식 자판 배열, 눌린 글자를 블록으로 조합하기, 글자 이름(기역, 니은…). `js/keyboard.js` 자판 연습 화면(`#keyboard`). 연습 메뉴와 글자 표에서 들어간다. 실제 키보드는 키의 위치로 읽으므로 한글 입력기를 켜지 않아도 된다.
+- `js/speed.js` 빠르게 읽기(`speed/`): 아는 단어 10개를 시간을 재며 세 번 읽는다. 기록에는 새 목록을 처음 읽은 속도만 남긴다(이유는 `research/languages.md`).
+- `js/speak.js` 발음 녹음 화면(`speak/`): 녹음하면 한국인 목소리와 자기 목소리를 이어서 들려주고, 평음·격음·경음 짝은 첫 음의 높이를 재서 비교한다. `js/recorder.js` 마이크와 재생(녹음은 브라우저 메모리에만 있고 어디에도 보내거나 저장하지 않는다), `js/voice.js` 음높이 측정(`tools/pitch.py`와 같은 방식).
+- `js/typing.js` 두벌식 자판 배열, 눌린 글자를 블록으로 조합하기, 글자 이름(기역, 니은…). `js/keyboard.js` 자판 연습 화면(`keyboard/`). 연습 메뉴와 글자 표에서 들어간다. 실제 키보드는 키의 위치로 읽으므로 한글 입력기를 켜지 않아도 된다.
 - 헷갈린 소리 연습: 틀릴 때마다 어떤 소리를 어떤 소리로 들었는지(ㅓ/ㅗ, 받침 ㄱ/ㅂ 등) `js/store.js`가 세고, 두 번 넘게 헷갈린 소리가 있으면 첫 화면과 연습 메뉴에 그 소리만 모은 연습이 나온다(`js/plan.js`의 `mixUpPlan`).
 - `js/hangul.js` 글자 조합·분해, 오답 만들기. 보기 네 개는 고·코·거·커처럼 서로 엇갈리게 만들어, 듣지 않고 모양만 보고는 정답을 고를 수 없게 한다.
 - `js/recordings.js`, `js/recordings.extra.js`, `js/recordings.{es,ja,zh}.js`(다른 목록에 없는 각 언어판 단어) 원어민 녹음 목록 (Wikimedia Commons). 대부분 CC0이고, `license`가 적힌 것은 CC BY-SA 4.0이라 출처 표시가 필요하다. `js/credits.js`가 출처 페이지(`#credits`)를 만든다.

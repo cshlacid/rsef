@@ -8,11 +8,13 @@ export const T = {
   stop: '。',
 
   title: {
-    home: 'rsef – ハングルの読み方を学ぶ', step: (name) => `${name} – ハングル`, how: 'ハングルのしくみ', letters: '文字の表 – ハングル',
-    practice: '練習 – ハングル', signs: '看板を読む – ハングル', voices: '声 – ハングル',
-    keyboard: '韓国語キーボード – ハングル',
-    speak: '声に出す – ハングル',
-    speed: '速く読む – ハングル',
+    home: 'rsef – ハングルの読み方を学ぶ', step: (name) => `${name} – ハングル`,
+    lesson: (name, title) => `${name}：${title} – ハングル`,
+    how: 'ハングルのしくみ：ブロック、子音、母音', letters: 'ハングルの文字と発音の一覧',
+    practice: 'ハングルの練習：読む、聞く、書く', signs: '韓国の看板を読む – ハングル', voices: '声 – ハングル',
+    keyboard: '韓国語キーボードの入力練習 – ハングル',
+    speak: '韓国語の単語を声に出す – ハングル',
+    speed: 'ハングルを速く読む練習',
     carry: '学習の記録 – ハングル',
   },
 
@@ -77,6 +79,7 @@ export const T = {
     shaky: 'まだあやふやなところがあります。間違えた問題をもう一度練習しておくと、次が楽になります。',
     last: 'これが最後のレッスンでした。今度は、本物の看板やメニューを読んでみましょう。',
     nextUp: (title) => `次へ：${title}`, again: 'もう一度', all: 'レッスン一覧', start: '始める',
+    inside: 'このレッスンの文字と単語',
   },
 
   review: {

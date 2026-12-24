@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <!-- written by npm run pages, like the header and the list below -->
 <link rel="modulepreload" fetchpriority="low" href="../js/app.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/address.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/course.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/lessons.ja.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/make-course.js">
@@ -49,9 +50,9 @@
 <link rel="modulepreload" fetchpriority="low" href="../js/pitch.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/faces.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/strokes.js">
-<link rel="modulepreload" fetchpriority="low" href="../js/plan.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/letters.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/typing.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/plan.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/how.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/signs.js">
 <link rel="modulepreload" fetchpriority="low" href="../js/credits.js">
@@ -71,8 +72,8 @@
 <link rel="modulepreload" fetchpriority="low" href="../js/pack.js">
 </head>
 <body>
-<header><a id="brand" href="#lessons" aria-label="rsef、ホーム"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
-<nav id="menu" aria-label="メインメニュー"><a href="#lessons" aria-current="true">レッスン</a><a href="#how">しくみ</a><a href="#letters">文字</a><a href="#practice">練習</a><a href="#signs">看板</a></nav>
+<header><a id="brand" href="./" aria-label="rsef、ホーム"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="メインメニュー"><a href="./" aria-current="true">レッスン</a><a href="how/">しくみ</a><a href="letters/">文字</a><a href="practice/">練習</a><a href="signs/">看板</a></nav>
 <details id="languages"><summary aria-label="言語: 日本語"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>日本語</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../zh/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
 <main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
 <script>
@@ -84,25 +85,25 @@ try {
 <div id="start">
 <h1>ハングルを読もう</h1>
 <p>日本語の音と漢字の知識を手がかりに、ハングルの読み書きを学びます。音声はすべて韓国語話者の録音です。どこから始めてもかまいません。メニューからいつでも移れます。</p>
-<div class="row"><a class="button primary" href="#how">まず、しくみを見る</a><a class="button" href="#lesson-1">レッスン1を始める</a></div>
+<div class="row"><a class="button primary" href="how/">まず、しくみを見る</a><a class="button" href="lesson-1/">レッスン1を始める</a></div>
 <ol class="lessons">
-<li><a href="#lesson-1" class="next"><b>1. ア・イ・エ・オから始めよう</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅁ ㅏ ㅣ ㅔ ㅗ</span></a></li>
-<li><a href="#lesson-2"><b>2. そのまま使えるラ行・サ行・ハ行</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㄹ ㅅ ㅎ</span></a></li>
-<li><a href="#lesson-3"><b>3. 語の途中で濁る音</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㄷ ㅂ ㅈ</span></a></li>
-<li><a href="#lesson-4"><b>4. 二つめの「オ」、<span lang="ko">ㅓ</span></b><span class="state"></span><span lang="ko" class="ko">ㅓ</span></a></li>
-<li><a href="#lesson-5"><b>5. 二つめの「ウ」、<span lang="ko">ㅡ</span></b><span class="state"></span><span lang="ko" class="ko">ㅡ</span></a></li>
-<li><a href="#lesson-6"><b>6. ヤ行は線をもう一本</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅑ ㅕ ㅛ ㅠ</span></a></li>
-<li><a href="#lesson-7"><b>7. 濁らない音、激音</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
-<li><a href="#lesson-8"><b>8. 「っ」の音、濃音</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
-<li><a href="#lesson-9"><b>9. 語の最初は、声の高さで聞く</b><span class="state"></span><span lang="ko" class="ko">바다 파다</span></a></li>
-<li><a href="#lesson-10"><b>10. 二つの母音を一気に</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
-<li><a href="#lesson-11"><b>11. つづりは三つ、音は一つ</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
-<li><a href="#lesson-12"><b>12. 「ん」は三つある：<span lang="ko">ㅁ</span>と<span lang="ko">ㄴ</span></b><span class="state"></span><span lang="ko" class="ko">ㅁ ㄴ</span></a></li>
-<li><a href="#lesson-13"><b>13. 三つめの「ん」、<span lang="ko">ㅇ</span></b><span class="state"></span><span lang="ko" class="ko">ㅇ</span></a></li>
-<li><a href="#lesson-14"><b>14. 「ル」と言わない<span lang="ko">ㄹ</span></b><span class="state"></span><span lang="ko" class="ko">ㄹ</span></a></li>
-<li><a href="#lesson-15"><b>15. 「っ」で止める</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㅂ ㅅ ㅊ</span></a></li>
-<li><a href="#lesson-16"><b>16. 席を移る文字、連音化</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
-<li><a href="#lesson-17"><b>17. 二つ並ぶパッチム</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
+<li><a href="lesson-1/" class="next"><b>1. ア・イ・エ・オから始めよう</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅁ ㅏ ㅣ ㅔ ㅗ</span></a></li>
+<li><a href="lesson-2/"><b>2. そのまま使えるラ行・サ行・ハ行</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㄹ ㅅ ㅎ</span></a></li>
+<li><a href="lesson-3/"><b>3. 語の途中で濁る音</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㄷ ㅂ ㅈ</span></a></li>
+<li><a href="lesson-4/"><b>4. 二つめの「オ」、<span lang="ko">ㅓ</span></b><span class="state"></span><span lang="ko" class="ko">ㅓ</span></a></li>
+<li><a href="lesson-5/"><b>5. 二つめの「ウ」、<span lang="ko">ㅡ</span></b><span class="state"></span><span lang="ko" class="ko">ㅡ</span></a></li>
+<li><a href="lesson-6/"><b>6. ヤ行は線をもう一本</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅑ ㅕ ㅛ ㅠ</span></a></li>
+<li><a href="lesson-7/"><b>7. 濁らない音、激音</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
+<li><a href="lesson-8/"><b>8. 「っ」の音、濃音</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
+<li><a href="lesson-9/"><b>9. 語の最初は、声の高さで聞く</b><span class="state"></span><span lang="ko" class="ko">바다 파다</span></a></li>
+<li><a href="lesson-10/"><b>10. 二つの母音を一気に</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
+<li><a href="lesson-11/"><b>11. つづりは三つ、音は一つ</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
+<li><a href="lesson-12/"><b>12. 「ん」は三つある：<span lang="ko">ㅁ</span>と<span lang="ko">ㄴ</span></b><span class="state"></span><span lang="ko" class="ko">ㅁ ㄴ</span></a></li>
+<li><a href="lesson-13/"><b>13. 三つめの「ん」、<span lang="ko">ㅇ</span></b><span class="state"></span><span lang="ko" class="ko">ㅇ</span></a></li>
+<li><a href="lesson-14/"><b>14. 「ル」と言わない<span lang="ko">ㄹ</span></b><span class="state"></span><span lang="ko" class="ko">ㄹ</span></a></li>
+<li><a href="lesson-15/"><b>15. 「っ」で止める</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㅂ ㅅ ㅊ</span></a></li>
+<li><a href="lesson-16/"><b>16. 席を移る文字、連音化</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
+<li><a href="lesson-17/"><b>17. 二つ並ぶパッチム</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
 </ol>
 <p><a href="chart/">全40文字の一覧表（印刷できます）</a><br><a href="write/">書き取り練習シート（印刷できます）</a><br><a href="name/">自分の名前をハングルで</a></p>
 </div>

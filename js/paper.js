@@ -26,5 +26,5 @@ for (const b of document.querySelectorAll('[data-print]')) {
 if (document.getElementById('my-name')) import('./name.js').then((m) => m.startNames());
 remember(LANG);
 startAnalytics();
-countPage(`#${main.dataset.page}/`);
+countPage(main.dataset.page);
 startOffline();

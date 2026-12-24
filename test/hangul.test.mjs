@@ -319,12 +319,23 @@ for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short less
     for (const { src } of JSON.parse(fs.readFileSync(manifest, 'utf8')).icons) assert.ok(fs.existsSync(new URL(src, manifest)), src);
   });
 
-test('the letter charts and the first look of the start pages are up to date (npm run offline)', async () => {
-  const site = new URL('../', import.meta.url), map = fs.readFileSync(new URL('sitemap.xml', site), 'utf8');
-  for (const [file, content] of Object.entries(await pages())) {
+test('the written pages, the start pages and the sitemap are up to date (npm run offline)', async () => {
+  const site = new URL('../', import.meta.url), map = fs.readFileSync(new URL('sitemap.xml', site), 'utf8'), all = await pages();
+  const worker = eval(fs.readFileSync(new URL('sw.js', site), 'utf8').match(/const INSIDE = (.*);/)[1]);
+  const titles = {}, descriptions = {};
+  for (const [file, content] of Object.entries(all)) {
     assert.ok(fs.readFileSync(new URL(file, site), 'utf8').replaceAll('\r\n', '\n') === content, file);
+    if (file === 'sitemap.xml') continue;
     assert.ok(map.includes(`<loc>https://rsef.net/${file.replace('index.html', '')}</loc>`), `${file} in the sitemap`);
-    for (const [, link] of content.matchAll(/(?:href|src)="(\.\.\/[^"#]*|chart\/|write\/)["#]/g)) {
+    assert.ok(!/undefined|NaN|\[object|file:/.test(content), file);
+    assert.equal(content.match(/<h1/g).length, 1, `${file}: one main heading`);
+    assert.ok(!/href="[^"]*#(?!practice-faces)/.test(content.replaceAll('href="#', '')), `${file}: no page behind a #`);
+    if (content.includes('js/app.js"></script>') && !/^(..\/)?index/.test(file)) assert.ok(worker.test(file.replace('index.html', '')), `${file} opens without a connection`);
+    const [, title] = content.match(/<title>(.*?)<\/title>/), [, description] = content.match(/name="description" content="(.*?)"/);
+    assert.equal(titles[title], undefined, `${file} and ${titles[title]} have the same title`);
+    assert.equal(descriptions[description], undefined, `${file} and ${descriptions[description]} have the same description`);
+    titles[title] = descriptions[description] = file;
+    for (const [, link] of content.matchAll(/(?:href|src)="((?!https?:|data:|#)[^"#]*)["#]/g)) {
       const at = new URL(link, new URL(file, site));
       assert.ok(fs.existsSync(at.href.endsWith('/') ? new URL('index.html', at) : at), `${file}: ${link}`);
     }

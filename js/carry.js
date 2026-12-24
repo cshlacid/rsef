@@ -1,7 +1,7 @@
 // Taking progress to another device, or keeping a copy, as a link (#progress). The progress is in the part after #,
 // which browsers never send to a server.
 import { LANG, LESSONS, WORDS, T } from './course.js';
-import { editionUrl } from './languages.js';
+import { editionUrl, to } from './address.js';
 import { findPacked, langOf, pack, unpack } from './pack.js';
 import { addProgress, progress, started } from './store.js';
 import { h, show } from './ui.js';
@@ -40,9 +40,9 @@ function receive(text) {
         show(
           h('h1', {}, kept ? T.carry.added : T.carry.title),
           !kept && h('p', { role: 'alert' }, T.carry.notKept),
-          h('a', { className: 'button primary', href: '#lessons' }, T.lesson.all));
+          h('a', { className: 'button primary', href: to('lessons') }, T.lesson.all));
       } }, T.carry.add),
-      h('a', { className: 'button', href: '#lessons' }, T.carry.leave)));
+      h('a', { className: 'button', href: to('lessons') }, T.carry.leave)));
 }
 
 function overview(problem) {
@@ -86,5 +86,5 @@ function giving() {
 
 /** The part of the start page that leads here. */
 export const carryBox = () => (started()
-  ? h('section', { className: 'rule' }, h('h2', {}, T.carry.title), h('p', {}, T.carry.teaser), h('a', { className: 'button', href: '#progress' }, T.carry.link))
-  : h('p', {}, h('a', { href: '#progress' }, T.carry.linkNew)));
+  ? h('section', { className: 'rule' }, h('h2', {}, T.carry.title), h('p', {}, T.carry.teaser), h('a', { className: 'button', href: to('progress') }, T.carry.link))
+  : h('p', {}, h('a', { href: to('progress') }, T.carry.linkNew)));

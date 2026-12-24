@@ -6,16 +6,22 @@ import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
 import { PITCH } from './pitch.js';
 import { FACES, faceStyle } from './faces.js';
 import { strokeOrder } from './strokes.js';
+import { wordButtons } from './letters.js';
 
 const nextButton = (ctx, label = T.continue) => h('button', { className: 'primary', onclick: () => ctx.next() }, label);
 
 // ---------- step: the idea of the lesson ----------
 export const tip = (l) => (ctx) =>
   h('section', {},
-    h('p', { className: 'muted' }, T.lesson.name(l.id)),
     h('h2', {}, l.title),
     h('p', {}, l.tip),
-    h('div', { className: 'row' }, nextButton(ctx, T.lesson.start)));
+    h('div', { className: 'row' }, nextButton(ctx, T.lesson.start)),
+    h('details', { className: 'inside' },
+      h('summary', {}, T.lesson.inside),
+      h('ul', { className: 'hints' },
+        [...l.fresh].map((j) => h('li', {}, ko(j), h('span', {}, LETTERS[j]))),
+        [...(l.bottom ?? '')].map((j) => h('li', {}, ko(j, 'c'), h('span', {}, BOTTOM[j])))),
+      wordButtons(l.words.map((w) => w.ko), Infinity)));
 
 // ---------- step: meet a block, whole first, then its letters ----------
 export const meet = (word, fresh, bottoms) => (ctx) => {

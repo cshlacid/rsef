@@ -10,11 +10,13 @@ export const T = {
   continue: 'Continue',
 
   title: {
-    home: 'rsef – Learn to read Hangul', step: (name) => `${name} – Hangul`, how: 'How Hangul works', letters: 'Letters – Hangul',
-    practice: 'Practice – Hangul', signs: 'Signs – Hangul', voices: 'Voices – Hangul',
-    keyboard: 'Korean keyboard – Hangul',
-    speak: 'Say it aloud – Hangul',
-    speed: 'Read faster – Hangul',
+    home: 'rsef – Learn to read Hangul', step: (name) => `${name} – Hangul`,
+    lesson: (name, title) => `${name}: ${title} – Hangul`,
+    how: 'How Hangul works: blocks, consonants and vowels', letters: 'Korean letters and their sounds – Hangul',
+    practice: 'Hangul practice: read, listen and spell', signs: 'Read real Korean signs – Hangul', voices: 'Voices – Hangul',
+    keyboard: 'Practise typing on the Korean keyboard – Hangul',
+    speak: 'Say Korean words aloud and compare – Hangul',
+    speed: 'Read Hangul faster',
     carry: 'Your progress – Hangul',
   },
 
@@ -79,6 +81,7 @@ export const T = {
     shaky: 'Some of this hasn’t settled yet. Going over the questions you missed will make the rest easier.',
     last: 'That was the last lesson. Now try your reading on real signs and menus.',
     nextUp: (title) => `Next: ${title}`, again: 'Do it again', all: 'All lessons', start: 'Start',
+    inside: 'All its letters and words',
   },
 
   review: {

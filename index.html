@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="css/style.css">
 <!-- written by npm run pages, like the header and the list below -->
 <link rel="modulepreload" fetchpriority="low" href="js/app.js">
+<link rel="modulepreload" fetchpriority="low" href="js/address.js">
 <link rel="modulepreload" fetchpriority="low" href="js/course.js">
 <link rel="modulepreload" fetchpriority="low" href="js/lessons.en.js">
 <link rel="modulepreload" fetchpriority="low" href="js/make-course.js">
@@ -63,9 +64,9 @@
 <link rel="modulepreload" fetchpriority="low" href="js/pitch.js">
 <link rel="modulepreload" fetchpriority="low" href="js/faces.js">
 <link rel="modulepreload" fetchpriority="low" href="js/strokes.js">
-<link rel="modulepreload" fetchpriority="low" href="js/plan.js">
 <link rel="modulepreload" fetchpriority="low" href="js/letters.js">
 <link rel="modulepreload" fetchpriority="low" href="js/typing.js">
+<link rel="modulepreload" fetchpriority="low" href="js/plan.js">
 <link rel="modulepreload" fetchpriority="low" href="js/how.js">
 <link rel="modulepreload" fetchpriority="low" href="js/signs.js">
 <link rel="modulepreload" fetchpriority="low" href="js/credits.js">
@@ -85,8 +86,8 @@
 <link rel="modulepreload" fetchpriority="low" href="js/pack.js">
 </head>
 <body>
-<header><a id="brand" href="#lessons" aria-label="rsef, home"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
-<nav id="menu" aria-label="Main"><a href="#lessons" aria-current="true">Lessons</a><a href="#how">How it works</a><a href="#letters">Letters</a><a href="#practice">Practice</a><a href="#signs">Signs</a></nav>
+<header><a id="brand" href="./" aria-label="rsef, home"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="Main"><a href="./" aria-current="true">Lessons</a><a href="how/">How it works</a><a href="letters/">Letters</a><a href="practice/">Practice</a><a href="signs/">Signs</a></nav>
 <details id="languages"><summary aria-label="Languages: English"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>English</summary><div><a href="./" lang="en" hreflang="en" aria-current="true">English</a><a href="es/" lang="es" hreflang="es">Español</a><a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="zh/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
 <main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
 <script>
@@ -98,23 +99,23 @@ try {
 <div id="start">
 <h1>Learn to read Hangul</h1>
 <p>Made for English speakers, with real Korean voices and no romanization to unlearn later. Start whichever way suits you. You can switch at any time from the menu.</p>
-<div class="row"><a class="button primary" href="#how">See how it works first</a><a class="button" href="#lesson-1">Jump into lesson 1</a></div>
+<div class="row"><a class="button primary" href="how/">See how it works first</a><a class="button" href="lesson-1/">Jump into lesson 1</a></div>
 <ol class="lessons">
-<li><a href="#lesson-1" class="next"><b>1. Your first blocks</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅣ ㅏ ㅗ</span></a></li>
-<li><a href="#lesson-2"><b>2. Lips and teeth</b><span class="state"></span><span lang="ko" class="ko">ㅁ ㅅ ㅂ</span></a></li>
-<li><a href="#lesson-3"><b>3. <span lang="ko">ㅜ</span>, the one that points down</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㄱ ㄷ</span></a></li>
-<li><a href="#lesson-4"><b>4. Tap, j and h</b><span class="state"></span><span lang="ko" class="ko">ㄹ ㅈ ㅎ</span></a></li>
-<li><a href="#lesson-5"><b>5. Two vowels English lacks</b><span class="state"></span><span lang="ko" class="ko">ㅓ ㅡ</span></a></li>
-<li><a href="#lesson-6"><b>6. Add a stroke, add a puff</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
-<li><a href="#lesson-7"><b>7. Double the stroke for y</b><span class="state"></span><span lang="ko" class="ko">ㅑ ㅕ ㅛ ㅠ</span></a></li>
-<li><a href="#lesson-8"><b>8. Two letters, one sound</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅔ</span></a></li>
-<li><a href="#lesson-9"><b>9. A letter underneath</b><span class="state"></span><span lang="ko" class="ko">ㄴ ㅁ ㅇ</span></a></li>
-<li><a href="#lesson-10"><b>10. Stop without letting go</b><span class="state"></span><span lang="ko" class="ko">ㄹ ㄱ ㅂ ㅅ</span></a></li>
-<li><a href="#lesson-11"><b>11. Doubled and tight</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
-<li><a href="#lesson-12"><b>12. Two vowels in one go</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
-<li><a href="#lesson-13"><b>13. Three spellings, one sound</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
-<li><a href="#lesson-14"><b>14. When letters slide over</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
-<li><a href="#lesson-15"><b>15. Two letters at the bottom</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
+<li><a href="lesson-1/" class="next"><b>1. Your first blocks</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅣ ㅏ ㅗ</span></a></li>
+<li><a href="lesson-2/"><b>2. Lips and teeth</b><span class="state"></span><span lang="ko" class="ko">ㅁ ㅅ ㅂ</span></a></li>
+<li><a href="lesson-3/"><b>3. <span lang="ko">ㅜ</span>, the one that points down</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㄱ ㄷ</span></a></li>
+<li><a href="lesson-4/"><b>4. Tap, j and h</b><span class="state"></span><span lang="ko" class="ko">ㄹ ㅈ ㅎ</span></a></li>
+<li><a href="lesson-5/"><b>5. Two vowels English lacks</b><span class="state"></span><span lang="ko" class="ko">ㅓ ㅡ</span></a></li>
+<li><a href="lesson-6/"><b>6. Add a stroke, add a puff</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
+<li><a href="lesson-7/"><b>7. Double the stroke for y</b><span class="state"></span><span lang="ko" class="ko">ㅑ ㅕ ㅛ ㅠ</span></a></li>
+<li><a href="lesson-8/"><b>8. Two letters, one sound</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅔ</span></a></li>
+<li><a href="lesson-9/"><b>9. A letter underneath</b><span class="state"></span><span lang="ko" class="ko">ㄴ ㅁ ㅇ</span></a></li>
+<li><a href="lesson-10/"><b>10. Stop without letting go</b><span class="state"></span><span lang="ko" class="ko">ㄹ ㄱ ㅂ ㅅ</span></a></li>
+<li><a href="lesson-11/"><b>11. Doubled and tight</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
+<li><a href="lesson-12/"><b>12. Two vowels in one go</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
+<li><a href="lesson-13/"><b>13. Three spellings, one sound</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
+<li><a href="lesson-14/"><b>14. When letters slide over</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
+<li><a href="lesson-15/"><b>15. Two letters at the bottom</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
 </ol>
 <p><a href="chart/">All 40 letters on one page, to print</a><br><a href="write/">Writing practice sheets to print</a><br><a href="name/">Your name in Hangul</a></p>
 </div>

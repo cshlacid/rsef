@@ -8,11 +8,13 @@ export const T = {
   stop: '。',
 
   title: {
-    home: 'rsef – 学会读韩文字母', step: (name) => `${name} – 韩文字母`, how: '韩文字母的原理', letters: '字母表 – 韩文字母',
-    practice: '练习 – 韩文字母', signs: '读招牌 – 韩文字母', voices: '录音 – 韩文字母',
-    keyboard: '韩文键盘 – 韩文字母',
-    speak: '开口说 – 韩文字母',
-    speed: '读得更快 – 韩文字母',
+    home: 'rsef – 学会读韩文字母', step: (name) => `${name} – 韩文字母`,
+    lesson: (name, title) => `${name}：${title} – 韩文字母`,
+    how: '韩文字母的原理：方块、辅音和元音', letters: '韩文字母表和发音',
+    practice: '韩文字母练习：读、听、写', signs: '读懂韩国的招牌 – 韩文字母', voices: '录音 – 韩文字母',
+    keyboard: '韩文键盘打字练习 – 韩文字母',
+    speak: '开口说韩语单词 – 韩文字母',
+    speed: '练习快速读韩文 – 韩文字母',
     carry: '学习进度 – 韩文字母',
   },
 
@@ -77,6 +79,7 @@ export const T = {
     shaky: '有些内容还不太熟。先把答错的题再练一遍，后面会更轻松。',
     last: '这是最后一课。接下来试着读读真实的招牌和菜单吧。',
     nextUp: (title) => `下一课：${title}`, again: '再来一遍', all: '全部课程', start: '开始',
+    inside: '这一课的字母和单词',
   },
 
   review: {

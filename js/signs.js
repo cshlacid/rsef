@@ -1,4 +1,5 @@
 // The Signs page: menus, shop signs and place names to read, and how letters change shape.
+import { to } from './address.js';
 import { SCENES, LOOKS, T } from './course.js';
 import { RECORDINGS, play } from './audio.js';
 import { FACES, faceStyle } from './faces.js';
@@ -80,5 +81,5 @@ export function signsPage() {
         h('p', {}, h('b', {}, ko(l.letter)), ' ', l.note),
         h('div', { className: 'looks' }, Object.keys(FACES).map((name) =>
           h('figure', {}, h('div', { className: 'look' }, inFace(l.sample, name)), h('figcaption', {}, T.signs.faces[name])))))))),
-    h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#practice-faces' }, T.signs.practise)));
+    h('div', { className: 'row' }, h('a', { className: 'button primary', href: to('practice-faces') }, T.signs.practise)));
 }

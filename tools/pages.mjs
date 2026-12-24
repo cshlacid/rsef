@@ -1,8 +1,13 @@
 // Writes the parts of the site that must be readable without running any code, for search engines and printing:
-// the letter chart (chart/index.html), writing sheets (write/index.html) and names (name/index.html) of each edition, and the first look of the start page (inside each index.html).
+//  - pages of their own: the letter chart (chart/), writing sheets (write/) and names (name/) of each edition
+//  - a file for every address of the site itself (how/, lesson-3/ …), holding what a newcomer sees there (tools/render.mjs)
+//  - the header, the list of files and the first look of each start page, inside its index.html
+//  - sitemap.xml
 // Everything comes from the lessons and texts the site itself uses. Run after changing those: npm run pages
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import { RECORDINGS, UNCLEAR_START } from '../js/audio.js';
 import { join, letters } from '../js/hangul.js';
 import { numberAt, STROKES } from '../js/strokes.js';
@@ -128,16 +133,32 @@ export function modulesOf(entry, lang, seen = new Set()) {
   if (entry === 'course.js') for (const file of [`lessons.${lang}.js`, `text.${lang}.js`]) modulesOf(file, lang, seen);
   return seen;
 }
+const NOSCRIPT = { en: 'This course needs JavaScript.', es: 'Este curso necesita JavaScript.', ja: 'このサイトを使うにはJavaScriptを有効にしてください。', zh: '请启用 JavaScript 后使用本网站。' };
+
 /** At low priority: the styles, and with them the first thing to read, come before the code. */
 const preload = (files, up) => [...files].map((f) => `<link rel="modulepreload" fetchpriority="low" href="${up}js/${f}">`).join('\n');
 
 /** The header. `home` is the way to the start page and `other(path)` the way to the same page of another edition. */
-const header = (lang, T, home, here, other) => `<header><a id="brand" href="${home || '#lessons'}" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
-<nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([entry, label]) => `<a href="${home}#${entry}"${entry === here ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
+const header = (lang, T, home, here, other) => `<header><a id="brand" href="${home || './'}" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
+<nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([entry, label]) => `<a href="${entry === 'lessons' ? home || './' : `${home}${entry}/`}"${entry === here ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
 <details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}"><span class="globe">${globe}</span>${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${other(path)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>`;
 
-/** A whole page around the content of <main>. `page` is its folder. */
-function frame(lang, T, page, { title, description }, main, here = 'letters') {
+/** What a page of its own needs, compared with a page of the site itself. */
+const OWN = {
+  script: 'paper.js', css: ['style.css'],
+  open: (page) => `<main id="app" class="${page}" data-page="${page}">`,
+  close: (T) => `<footer><p>rsef.net · <a href="../credits/">${esc(T.lessons.sources)}</a></p></footer>\n`,
+  files: (page, lang) => (page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : [])]) : modulesOf('paper.js', lang)),
+};
+const SITES = {
+  script: 'app.js', css: ['fonts.css', 'style.css'],
+  open: () => '<main id="app" tabindex="-1">',
+  close: (T, lang) => `<noscript><p>${NOSCRIPT[lang]}</p></noscript>\n`,
+  files: (page, lang) => modulesOf('app.js', lang),
+};
+
+/** A whole page around the content of <main>. `page` is its folder. The lessons differ between the editions, so they have no `twins`. */
+function frame(lang, T, page, { title, description }, main, here = 'letters', kind = OWN, twins = true) {
   const [dir, , tag] = EDITIONS[lang], up = dir ? '../../' : '../', url = (l) => `${SITE}${EDITIONS[l][0]}${page}/`;
   return `<!DOCTYPE html>
 <!-- Written by npm run pages. Change tools/pages.mjs or the lessons instead. -->
@@ -148,9 +169,9 @@ function frame(lang, T, page, { title, description }, main, here = 'letters') {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url(lang)}">
-${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join('\n')}
+${twins ? `${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${url('en')}">
-<meta property="og:type" content="website">
+` : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="rsef">
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:title" content="${esc(title)}">
@@ -164,16 +185,15 @@ ${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b5d52'/><path d='M8 9.5h15v15' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
 <link rel="apple-touch-icon" href="${up}images/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="${up}css/style.css">
-${preload(page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : [])]) : modulesOf('paper.js', lang), up)}
+${kind.css.map((f) => `<link rel="stylesheet" href="${up}css/${f}">`).join('\n')}
+${preload(kind.files(page, lang), up)}
 </head>
 <body>
-${header(lang, T, '../', here, (path) => `${up}${path}${page}/`)}
-<main id="app" class="${page}" data-page="${page}">
+${header(lang, T, '../', here, (path) => `${up}${path}${twins ? `${page}/` : ''}`)}
+${kind.open(page)}
 ${main}
-<footer><p>rsef.net · <a href="../#credits">${esc(T.lessons.sources)}</a></p></footer>
-</main>
-<script type="module" src="${up}js/paper.js"></script>
+${kind.close(T, lang)}</main>
+<script type="module" src="${up}js/${kind.script}"></script>
 </body>
 </html>
 `;
@@ -189,7 +209,7 @@ function chart(lang, course, T) {
   };
   return frame(lang, T, 'chart', my, `<h1>${esc(my.h1)}</h1>
 <p>${esc(my.intro)}</p>
-<div class="row"><a class="button primary" href="../#lesson-1">${esc(my.learn)}</a><button data-print hidden>${esc(my.print)}</button></div>
+<div class="row"><a class="button primary" href="../lesson-1/">${esc(my.learn)}</a><button data-print hidden>${esc(my.print)}</button></div>
 <p class="muted note" id="note" role="status"></p>
 ${course.CHART.map(({ name, letters }) => `<section>
 <h2>${text(name)}</h2>
@@ -206,7 +226,7 @@ ${[...CONSONANTS].map((c) => `<tr><th scope="row">${c}</th>${[...VOWELS].map((v)
 </section>
 <p>${esc(my.next)}</p>
 <p><a href="../write/">${esc(my.write.from)}</a></p>
-<p><a class="button primary" href="../#lesson-1">${esc(T.lessons.jumpIn)}</a></p>`);
+<p><a class="button primary" href="../lesson-1/">${esc(T.lessons.jumpIn)}</a></p>`);
 }
 
 // ---------- writing sheets ----------
@@ -308,7 +328,7 @@ ${lists.map(([title, list]) => `<h3>${esc(title)}</h3>\n${nameList(lang, list)}`
 <section>
 <h2>${esc(my.learn)}</h2>
 <p>${esc(my.learnText)}</p>
-<div class="row"><a class="button primary" href="../#lesson-1">${esc(T.lessons.jumpIn)}</a><a class="button" href="../chart/">${esc(TEXT[lang].h1)}</a></div>
+<div class="row"><a class="button primary" href="../lesson-1/">${esc(T.lessons.jumpIn)}</a><a class="button" href="../chart/">${esc(TEXT[lang].h1)}</a></div>
 </section>`, 'practice');
 }
 
@@ -324,20 +344,51 @@ try {
 <div id="start">
 <h1>${text(T.lessons.firstTitle)}</h1>
 <p>${text(T.lessons.intro)}</p>
-<div class="row"><a class="button primary" href="#how">${esc(T.lessons.seeHow)}</a><a class="button" href="#lesson-1">${esc(T.lessons.jumpIn)}</a></div>
+<div class="row"><a class="button primary" href="how/">${esc(T.lessons.seeHow)}</a><a class="button" href="lesson-1/">${esc(T.lessons.jumpIn)}</a></div>
 <ol class="lessons">
-${course.LESSONS.map((l) => `<li><a href="#lesson-${l.id}"${l.id === 1 ? ' class="next"' : ''}><b>${l.id}. ${text(l.title)}</b><span class="state"></span><span lang="ko" class="ko">${l.sample ?? [...(l.fresh || l.bottom)].join(' ')}</span></a></li>`).join('\n')}
+${course.LESSONS.map((l) => `<li><a href="lesson-${l.id}/"${l.id === 1 ? ' class="next"' : ''}><b>${l.id}. ${text(l.title)}</b><span class="state"></span><span lang="ko" class="ko">${l.sample ?? [...(l.fresh || l.bottom)].join(' ')}</span></a></li>`).join('\n')}
 </ol>
 <p><a href="chart/">${esc(T.letters.chart)}</a><br><a href="write/">${esc(T.letters.sheets)}</a><br><a href="name/">${esc(T.name.title)}</a></p>
 </div>
 <!-- to here -->`;
 }
 
+// ---------- the pages of the site itself ----------
+/** The first sentences that fit into a search result. */
+export function short(s, most = 160) {
+  if (s.length <= most) return s;
+  const cut = s.slice(0, most), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'), cut.lastIndexOf('? '), cut.lastIndexOf('？'));
+  return end > most / 3 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' ') > most / 2 ? cut.lastIndexOf(' ') : most - 1)}…`;
+}
+
+const plain = (html) => html.replace(/<[^>]*>/g, '').replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&amp;', '&');
+const run = promisify(execFile);
+
+async function sitePages(lang, course, T) {
+  const { stdout } = await run(process.execPath, [fileURLToPath(new URL('render.mjs', import.meta.url)), lang], { maxBuffer: 1e8 });
+  const [dir] = EDITIONS[lang], up = dir ? '../../' : '../', stop = lang === 'ja' || lang === 'zh' ? '。' : '. ';
+  return Object.entries(JSON.parse(stdout)).map(([page, { title, html }]) => {
+    const l = course.LESSONS.find((x) => `lesson-${x.id}` === page);
+    const about = l ? [l.title, l.tip] : [title.split(' – ')[0], plain(html.match(/<p>(.*?)<\/p>/)[1])];
+    const here = l ? 'lessons' : page in T.menu ? page : page === 'credits' ? '' : 'practice';
+    // The site's links are whole addresses; in a file they lead from its folder.
+    const main = html.replaceAll(`href="${root.href}${dir}"`, 'href="../"').replaceAll(`href="${root.href}${dir}`, 'href="../').replaceAll(`href="${root.href}`, `href="${up}`);
+    return [`${dir}${page}/index.html`, frame(lang, T, page, { title, description: short(about.join(stop)) }, main, here, SITES, !l)];
+  });
+}
+
+const sitemap = (files) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${files.map((f) => `  <url><loc>${SITE}${f.replace('index.html', '')}</loc></url>`).join('\n')}
+</urlset>
+`;
+
 /** Every generated file: { path: content } */
 export async function pages() {
-  const out = {};
+  const out = {}, courses = [];
   for (const [lang, [dir]] of Object.entries(EDITIONS)) {
     const course = await import(`../js/lessons.${lang}.js`), { T } = await import(`../js/text.${lang}.js`);
+    courses.push([lang, course, T]);
     out[`${dir}chart/index.html`] = chart(lang, course, T);
     out[`${dir}write/index.html`] = write(lang, course, T);
     out[`${dir}name/index.html`] = names(lang, course, T);
@@ -348,7 +399,8 @@ export async function pages() {
       .replace(/<header>[\s\S]*?<\/header>/, () => header(lang, T, '', 'lessons', (path) => up + path || './'))
       .replace(/(<main id="app"[^>]*>)(?:<!-- from here[\s\S]*?<!-- to here -->)?/, (_, main) => main + start(lang, course, T));
   }
-  return out;
+  for (const list of await Promise.all(courses.map((c) => sitePages(...c)))) Object.assign(out, Object.fromEntries(list));
+  return { ...out, 'sitemap.xml': sitemap(Object.keys(out)) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

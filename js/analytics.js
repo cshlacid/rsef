@@ -1,6 +1,7 @@
 // Visit counts with Google Analytics 4. Nothing is loaded or sent while ID is empty,
 // on any address other than the real site, or when the visitor said no.
-import { LANG, T } from './course.js';
+import { to } from './address.js';
+import { T } from './course.js';
 import { h } from './ui.js';
 
 const ID = 'G-P3LTZ48T4M'; // measurement ID
@@ -33,9 +34,6 @@ const remember = (value) => {
 export const asksFirst = (zone) =>
   /^(Europe|Arctic)\//.test(zone) ||
   ['Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik', 'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta'].includes(zone);
-
-/** The site's pages live after the # sign, which Google Analytics leaves out, so give each one a path. */
-export const pathOf = (hash, lang = LANG) => (lang === 'en' ? '/' : `/${lang}/`) + (hash === '#lessons' ? '' : hash.slice(1));
 
 function gtag() {
   window.dataLayer.push(arguments); // Google's script expects the arguments object itself
@@ -97,8 +95,9 @@ export function startAnalytics(useId = ID, host = location.hostname, zone = Intl
   document.getElementById('app').before(box);
 }
 
-export function countPage(hash) {
-  page = { page_title: document.title, page_location: location.origin + pathOf(hash) + location.search, ...(from && { page_referrer: from }) };
+/** `name` as in js/address.js. Google Analytics leaves out what follows a #, so a page like #progress is given a path. */
+export function countPage(name) {
+  page = { page_title: document.title, page_location: to(name).replace('#', '') + location.search, ...(from && { page_referrer: from }) };
   if (running && ready) sendPage();
 }
 

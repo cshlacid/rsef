@@ -1,4 +1,5 @@
 // "How it works": the principles behind Hangul, each with something to try.
+import { to } from './address.js';
 import { LESSONS, WORDS, MOUTH, FAMILIES, VOWEL_ROWS, GUESSES, LAB, LANG, T } from './course.js';
 import { join } from './hangul.js';
 import { h, ko, show, listenButtons, mark } from './ui.js';
@@ -111,11 +112,11 @@ export function howPage(letterRows) {
     h('section', { className: 'rule' },
       h('h2', {}, T.how.linking),
       h('p', {}, T.how.linkingText),
-      h('p', {}, h('a', { href: `#lesson-${LESSONS.find((l) => l.linking).id}` }, T.how.linkingTry))),
+      h('p', {}, h('a', { href: to(`lesson-${LESSONS.find((l) => l.linking).id}`) }, T.how.linkingTry))),
     h('section', { className: 'rule' },
       h('h2', {}, T.how.guess),
       guesses()),
     h('div', { className: 'row' },
-      h('a', { className: 'button primary', href: '#lesson-1' }, T.how.start),
-      h('a', { className: 'button', href: '#practice' }, T.how.practice)));
+      h('a', { className: 'button primary', href: to('lesson-1') }, T.how.start),
+      h('a', { className: 'button', href: to('practice') }, T.how.practice)));
 }
