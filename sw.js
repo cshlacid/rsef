@@ -1,0 +1,130 @@
+// Keeps the site working without a connection. Two stores in the browser:
+//  - the pages, code and fonts. Each file is stored together with its fingerprint from the list below, so a new
+//    version is taken over whole or not at all, and only changed files are downloaded.
+//  - the recordings, stored as they are played or saved (js/offline.js).
+// The list is written by `npm run offline`; the tests fail when it is out of date.
+const PAGES = 'rsef-pages', SOUNDS = 'rsef-sounds';
+const FILES = {
+  '': 'bd96ccdada',
+  'es/': '0d998d6aa8',
+  'ja/': 'b28b3a7ee7',
+  'zh/': '154536dd27',
+  'css/fonts.css': 'a36125ff8a',
+  'css/style.css': 'f4cd16d550',
+  'fonts/brush.woff2': 'a16c374aeb',
+  'fonts/pen.woff2': '58d436ae20',
+  'fonts/road.woff2': '59fea0ac5b',
+  'fonts/round.woff2': '5458d770e2',
+  'fonts/serif.woff2': '68d9bfcae8',
+  'fonts/sign.woff2': '15983d9ad0',
+  'js/analytics.js': 'f64e386e93',
+  'js/app.js': 'b080423394',
+  'js/audio.js': 'faa6448d97',
+  'js/brand.js': '8b26cfa10a',
+  'js/course.js': '0ae13a3b19',
+  'js/credits.js': 'e103253a28',
+  'js/faces.js': '364a3dd870',
+  'js/feedback.js': 'b0788f2209',
+  'js/hangul.js': '181455b524',
+  'js/how.js': 'd55d1a1470',
+  'js/keyboard.js': 'a71f5119c6',
+  'js/languages.js': '13ff005cd5',
+  'js/lessons.en.js': '6011dba1e0',
+  'js/lessons.es.js': '0ea5e0b12a',
+  'js/lessons.ja.js': '5a6f031dda',
+  'js/lessons.zh.js': 'e0cd326261',
+  'js/letters.js': 'e1c8c9e86d',
+  'js/make-course.js': '1e211b5407',
+  'js/offline.js': '6808e8b065',
+  'js/pitch.js': '97691949a1',
+  'js/plan.js': '52164cc143',
+  'js/recorder.js': '3026b65fdb',
+  'js/recordings.es.js': 'fa7809f92c',
+  'js/recordings.extra.js': 'f76a6fd9b9',
+  'js/recordings.ja.js': 'a7efeee09d',
+  'js/recordings.js': 'eb4cd7badf',
+  'js/recordings.zh.js': '69ca2b8dfb',
+  'js/shuffle.js': '3cbe7ec8da',
+  'js/signs.js': 'd6aa43efdf',
+  'js/sizes.js': '836e9a4013',
+  'js/speak.js': '9070b0b048',
+  'js/steps.js': '7157ec69b1',
+  'js/store.js': '8c71b4b58d',
+  'js/strokes.js': '2b10ba826e',
+  'js/text.en.js': '659738791d',
+  'js/text.es.js': '1e1cd7d165',
+  'js/text.ja.js': 'afd57480e5',
+  'js/text.zh.js': '79ef7d6fbb',
+  'js/typing.js': 'f132062faa',
+  'js/ui.js': '726cf91ae9',
+  'js/voice.js': '30654cf862',
+  'js/words.en.js': '2b2deaa280',
+  'js/words.es.js': 'bea3381267',
+  'js/words.ja.js': '427cbdd10a',
+  'js/words.zh.js': 'ce295c7abc',
+};
+
+const home = new URL('./', self.location).href;
+const keyOf = (path) => `${home}${path}?${FILES[path]}`;
+
+async function fingerprint(bytes) {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return [...hash.slice(0, 5)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function install() {
+  const cache = await caches.open(PAGES);
+  const wanted = [];
+  for (const path in FILES) if (!(await cache.match(keyOf(path)))) wanted.push(path);
+  const get = async () => {
+    for (let path; (path = wanted.pop()) !== undefined;) {
+      const r = await fetch(home + path, { cache: 'no-cache' }), bytes = await r.clone().arrayBuffer();
+      // Just after an update the server may still hand out an old file. Then nothing changes, and the next visit tries again.
+      if (!r.ok || (await fingerprint(bytes)) !== FILES[path]) throw new Error(`${path || 'index.html'} is not the expected version`);
+      await cache.put(keyOf(path), new Response(bytes, { headers: { 'Content-Type': r.headers.get('Content-Type') } }));
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, get));
+  await self.skipWaiting();
+}
+
+async function activate() {
+  const cache = await caches.open(PAGES), keep = new Set(Object.keys(FILES).map(keyOf));
+  for (const { url } of await cache.keys()) if (!keep.has(url)) await cache.delete(url);
+  await self.clients.claim();
+}
+
+const page = async (request, path) => (await (await caches.open(PAGES)).match(keyOf(path))) ?? fetch(request);
+
+/** Players ask for parts of a file, and Safari insists on getting just the part it asked for. */
+async function part(whole, range) {
+  const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(range ?? '') ?? [];
+  if (from === undefined) return whole;
+  const bytes = await whole.arrayBuffer(), end = to ? Math.min(+to, bytes.byteLength - 1) : bytes.byteLength - 1;
+  if (+from > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${bytes.byteLength}` } });
+  return new Response(bytes.slice(+from, end + 1), { status: 206, headers: {
+    'Content-Type': whole.headers.get('Content-Type'), 'Content-Length': end + 1 - from,
+    'Content-Range': `bytes ${from}-${end}/${bytes.byteLength}`, 'Accept-Ranges': 'bytes',
+  } });
+}
+
+async function sound(request) {
+  const cache = await caches.open(SOUNDS);
+  let whole = await cache.match(request.url);
+  if (!whole) {
+    whole = await fetch(request.url);
+    if (whole.status !== 200) return whole;
+    try { await cache.put(request.url, whole.clone()); } catch { /* no room left: it still plays */ }
+  }
+  return part(whole, request.headers.get('Range'));
+}
+
+self.addEventListener('install', (e) => e.waitUntil(install()));
+self.addEventListener('activate', (e) => e.waitUntil(activate()));
+self.addEventListener('fetch', (e) => {
+  const { request } = e, url = request.url.split(/[?#]/)[0];
+  if (request.method !== 'GET' || !url.startsWith(home)) return;
+  const path = url.slice(home.length);
+  if (path.startsWith('audio/')) e.respondWith(sound(request));
+  else if (Object.hasOwn(FILES, path)) e.respondWith(page(request, path));
+});

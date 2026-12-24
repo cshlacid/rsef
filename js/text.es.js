@@ -21,6 +21,13 @@ export const T = {
     failedTap: 'La grabación no se ha cargado. Revisa tu conexión e inténtalo de nuevo.',
   },
 
+  offline: {
+    title: 'Aprender sin conexión', text: 'La lección que abres y la siguiente se guardan en este dispositivo, así que puedes seguir sin internet. También puedes guardar las grabaciones de todo el curso.',
+    save: (mb) => `Guardar todas las grabaciones (${mb} MB)`, saving: (n, all) => `Guardando ${n} de ${all}. Mientras tanto, puedes seguir aprendiendo.`, stop: 'Parar',
+    saved: 'Todas las grabaciones están en este dispositivo. El curso entero funciona sin internet.', remove: 'Borrar las grabaciones',
+    failed: 'No se ha podido guardar todo. Revisa la conexión y el espacio libre del dispositivo, y sigue desde aquí.',
+  },
+
   lessons: {
     firstTitle: 'Aprende a leer hangul', title: 'Lecciones',
     intro: 'El alfabeto coreano, explicado desde el español y con voces coreanas reales. Ya tienes cinco de sus vocales. Empieza como prefieras: puedes cambiar en cualquier momento desde el menú.',

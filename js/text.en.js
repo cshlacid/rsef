@@ -22,6 +22,13 @@ export const T = {
     failedTap: 'The recording didn’t load. Check your connection and try again.',
   },
 
+  offline: {
+    title: 'Learn without a connection', text: 'The lesson you open and the one after it are kept on this device, so you can carry on without internet. You can also save the recordings of the whole course.',
+    save: (mb) => `Save all recordings (${mb} MB)`, saving: (n, all) => `Saving ${n} of ${all}. You can go on learning meanwhile.`, stop: 'Stop',
+    saved: 'All recordings are on this device. The whole course works without internet.', remove: 'Remove recordings',
+    failed: 'Not everything could be saved. Check your connection and the free space on your device, then carry on from here.',
+  },
+
   lessons: {
     firstTitle: 'Learn to read Hangul', title: 'Lessons',
     intro: 'Made for English speakers, with real Korean voices and no romanization to unlearn later. Start whichever way suits you. You can switch at any time from the menu.',

@@ -6,6 +6,7 @@ import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
 import { renumber } from '../js/store.js';
+import { sizes, worker } from '../tools/offline.mjs';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
@@ -106,6 +107,15 @@ test('progress saved before the combined vowels became two lessons is moved alon
   assert.deepEqual(s.open.steps, [{ show: ['tip', 15] }, { show: ['pick', '나', 1], retry: true }, { show: ['read', '나', true] }]);
   assert.deepEqual(s.open.wrong, [['pick', '귀', 13]]);
   assert.deepEqual(renumber({ done: { 3: 100 }, cards: {} }, 12).done, { 3: 100 });
+});
+
+test('the offline copy lists every file as it is now (if not: npm run offline)', () => {
+  const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  const megabytes = (text) => text.match(/\d+(?=[,\s}])/g).map(Number);
+  megabytes(read('js/sizes.js')).forEach((mb, i) => assert.ok(Math.abs(mb - megabytes(sizes())[i]) <= 2));
+  assert.equal(read('sw.js'), worker(read('js/sizes.js')));
+  const name = /SOUNDS = '([\w-]+)'/;
+  assert.equal(read('sw.js').match(name)[1], read('js/offline.js').match(name)[1]);
 });
 
 test('every word comes out right when typed key by key', () => {

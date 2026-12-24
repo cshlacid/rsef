@@ -16,6 +16,7 @@ import { startAnalytics, countPage, count, analyticsNote } from './analytics.js'
 import { feedbackCard, feedbackNote } from './feedback.js';
 import { keyboardPage } from './keyboard.js';
 import { speakPage } from './speak.js';
+import { keepLesson, offlineBox, startOffline } from './offline.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -104,6 +105,7 @@ const recordAnswers = ({ seen, missed }) => seen.forEach((w) => store.grade(w, !
 
 function lesson(l) {
   preload([...l.words.map((w) => w.ko), ...(l.sets ?? []).flat()]);
+  keepLesson(l);
   begin('lesson', lessonPlan(l, { LESSONS, WORDS }), { id: l.id });
 }
 
@@ -194,6 +196,7 @@ function lessonsPage() {
         h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
+    offlineBox(),
     h('footer', {},
       h('p', {}, T.lessons.scope),
       h('p', {}, T.lessons.voices([...new Set(speakers().map((s) => s.by))].join(', ')),
@@ -345,3 +348,4 @@ window.addEventListener('hashchange', turnBrand);
 setTimeout(turnBrand, 900); // seen as rsef first, then as ㄱㄴㄷㄹ
 startAnalytics();
 route();
+startOffline();

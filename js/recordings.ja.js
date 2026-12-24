@@ -136,110 +136,126 @@ export const RECORDINGS = {
    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B2%B0%EA%B3%BC.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/Ko-%EA%B2%B0%EA%B3%BC.ogg/Ko-%EA%B2%B0%EA%B3%BC.ogg.mp3",
+   "url": "audio/acb0-acfc_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/Ko-%EA%B2%B0%EA%B3%BC.ogg/Ko-%EA%B2%B0%EA%B3%BC.ogg.mp3"
   }
  ],
  "민족": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/11/Ko-%EB%AF%BC%EC%A1%B1.ogg/Ko-%EB%AF%BC%EC%A1%B1.ogg.mp3",
+   "url": "audio/bbfc-c871.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/11/Ko-%EB%AF%BC%EC%A1%B1.ogg/Ko-%EB%AF%BC%EC%A1%B1.ogg.mp3"
   }
  ],
  "구조": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q9176_%28kor%29-HappyMidnight-%EA%B5%AC%EC%A1%B0.wav",
+   "url": "audio/ad6c-c870.wav",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q9176_%28kor%29-HappyMidnight-%EA%B5%AC%EC%A1%B0.wav"
   }
  ],
  "고유": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/Ko-%EA%B3%A0%EC%9C%A0.ogg/Ko-%EA%B3%A0%EC%9C%A0.ogg.mp3",
+   "url": "audio/ace0-c720.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/Ko-%EA%B3%A0%EC%9C%A0.ogg/Ko-%EA%B3%A0%EC%9C%A0.ogg.mp3"
   }
  ],
  "이유": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Ko-%EC%9D%B4%EC%9C%A0.ogg/Ko-%EC%9D%B4%EC%9C%A0.ogg.mp3",
+   "url": "audio/c774-c720.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1c/Ko-%EC%9D%B4%EC%9C%A0.ogg/Ko-%EC%9D%B4%EC%9C%A0.ogg.mp3"
   }
  ],
  "시대": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/Ko-%EC%8B%9C%EB%8C%80.ogg/Ko-%EC%8B%9C%EB%8C%80.ogg.mp3",
+   "url": "audio/c2dc-b300.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f4/Ko-%EC%8B%9C%EB%8C%80.ogg/Ko-%EC%8B%9C%EB%8C%80.ogg.mp3"
   }
  ],
  "자료": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/Ko-%EC%9E%90%EB%A3%8C.ogg/Ko-%EC%9E%90%EB%A3%8C.ogg.mp3",
+   "url": "audio/c790-b8cc.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/Ko-%EC%9E%90%EB%A3%8C.ogg/Ko-%EC%9E%90%EB%A3%8C.ogg.mp3"
   }
  ],
  "인간": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/Ko-%EC%9D%B8%EA%B0%84.ogg/Ko-%EC%9D%B8%EA%B0%84.ogg.mp3",
+   "url": "audio/c778-ac04.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/Ko-%EC%9D%B8%EA%B0%84.ogg/Ko-%EC%9D%B8%EA%B0%84.ogg.mp3"
   }
  ],
  "전기": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q9176_%28kor%29-CHK2605-%EC%A0%84%EA%B8%B0.wav",
-   "by": "CHK2605"
+   "url": "audio/c804-ae30.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q9176_%28kor%29-CHK2605-%EC%A0%84%EA%B8%B0.wav"
   }
  ],
  "지진": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/LL-Q9176_%28kor%29-CHK2605-%EC%A7%80%EC%A7%84.wav",
-   "by": "CHK2605"
+   "url": "audio/c9c0-c9c4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/49/LL-Q9176_%28kor%29-CHK2605-%EC%A7%80%EC%A7%84.wav"
   }
  ],
  "심장": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%8B%AC%EC%9E%A5.wav",
-   "by": "호로조"
+   "url": "audio/c2ec-c7a5.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/19/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%8B%AC%EC%9E%A5.wav"
   }
  ],
  "문제": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/Ko-%EB%AC%B8%EC%A0%9C.ogg/Ko-%EB%AC%B8%EC%A0%9C.ogg.mp3",
+   "url": "audio/bb38-c81c.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/Ko-%EB%AC%B8%EC%A0%9C.ogg/Ko-%EB%AC%B8%EC%A0%9C.ogg.mp3"
   }
  ],
  "사전": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%AC%EC%A0%84.wav",
-   "by": "호로조"
+   "url": "audio/c0ac-c804.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/ea/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%AC%EC%A0%84.wav"
   }
  ],
  "시장": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/Ko-%EC%8B%9C%EC%9E%A5.ogg/Ko-%EC%8B%9C%EC%9E%A5.ogg.mp3",
+   "url": "audio/c2dc-c7a5.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/Ko-%EC%8B%9C%EC%9E%A5.ogg/Ko-%EC%8B%9C%EC%9E%A5.ogg.mp3"
   }
  ],
  "관심": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/Ko-%EA%B4%80%EC%8B%AC.ogg/Ko-%EA%B4%80%EC%8B%AC.ogg.mp3",
+   "url": "audio/ad00-c2ec.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/Ko-%EA%B4%80%EC%8B%AC.ogg/Ko-%EA%B4%80%EC%8B%AC.ogg.mp3"
   }
  ],
  "환경": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/Ko-%ED%99%98%EA%B2%BD.ogg/Ko-%ED%99%98%EA%B2%BD.ogg.mp3",
+   "url": "audio/d658-acbd.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/Ko-%ED%99%98%EA%B2%BD.ogg/Ko-%ED%99%98%EA%B2%BD.ogg.mp3"
   }
  ],
  "전쟁": [

@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node test/serve.mjs",
     "test": "node --test test/hangul.test.mjs",
+    "offline": "node tools/offline.mjs",
     "fetch-audio": "node tools/fetch-audio.mjs",
     "fetch-fonts": "node tools/fetch-fonts.mjs",
     "make-images": "node tools/make-images.mjs"
