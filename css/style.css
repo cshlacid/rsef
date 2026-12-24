@@ -324,6 +324,13 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .link-row label { font-weight: 600; }
 .link-row input { width: 100%; min-height: 48px; padding: .5rem .8rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--muted); border-radius: 10px; text-overflow: ellipsis; }
 
+/* The visitor's own name */
+.blocks-of { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin: 0 0 1rem; padding: 0; }
+.blocks-of li { display: grid; justify-items: center; min-width: 4.1rem; padding: .3rem .35rem .5rem; border: 1px solid var(--line); border-radius: 10px; }
+.blocks-of .big { font-size: 2.6rem; font-weight: 700; line-height: 1.3; }
+.blocks-of .parts { color: var(--muted); font-size: 1rem; font-weight: 400; line-height: 1.4; white-space: nowrap; }
+.my-name .stage { text-align: center; }
+
 /* Saying words aloud. Two words side by side share their rows, so the pitch lines can be compared by height. */
 .mic.on { background: var(--red); border-color: var(--red); }
 /* Keeps the message clear of the screen's edge when it is scrolled to. */

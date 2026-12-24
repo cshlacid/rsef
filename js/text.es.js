@@ -15,6 +15,7 @@ export const T = {
     speak: 'Dilo en voz alta – Hangul',
     speed: 'Leer más rápido – Hangul',
     carry: 'Tu progreso – Hangul',
+    name: 'Tu nombre en hangul',
   },
 
   audio: {
@@ -28,6 +29,17 @@ export const T = {
     save: (mb) => `Guardar todas las grabaciones (${mb} MB)`, saving: (n, all) => `Guardando ${n} de ${all}. Mientras tanto, puedes seguir aprendiendo.`, stop: 'Parar',
     saved: 'Todas las grabaciones están en este dispositivo. El curso entero funciona sin internet.', remove: 'Borrar las grabaciones',
     failed: 'No se ha podido guardar todo. Revisa la conexión y el espacio libre del dispositivo, y sigue desde aquí.',
+  },
+
+  name: {
+    title: 'Tu nombre en hangul', teaser: 'Mira cómo se escribe tu nombre en coreano, bloque a bloque.', link: 'Escribir mi nombre',
+    intro: 'El coreano escribe los nombres extranjeros según suenan. Escribe el tuyo y verás sus bloques y las letras que hay dentro.',
+    label: 'Tu nombre', example: 'Sofía García', how: 'Nombre, apellido o los dos, con tildes o sin ellas.',
+    also: 'También verás: ', known: 'Ya has aprendido todas sus letras. ¡Léelo en voz alta!',
+    after: (n) => `Después de la lección ${n} podrás leerlo por tu cuenta.`, go: 'Empezar a aprender las letras',
+    missing: (names) => `No sabemos leer esto: ${names}. Usa solo letras del alfabeto español.`,
+    rules: 'Seguimos las reglas oficiales coreanas para el español. Los nombres de otros idiomas suenan distinto y se escriben de otra manera. Además, cada persona elige cómo escribir el suyo, así que puedes encontrar otras versiones.',
+    private: 'Lo que escribes se queda en este navegador. No se guarda ni se envía.',
   },
 
   carry: {

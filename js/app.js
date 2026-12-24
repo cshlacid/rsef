@@ -19,6 +19,7 @@ import { speakPage } from './speak.js';
 import { speedPage } from './speed.js';
 import { keepLesson, offlineBox, startOffline } from './offline.js';
 import * as store from './store.js';
+import { namePage } from './name.js';
 import { carryBox, carryPage, takeFromAddress } from './carry.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -199,7 +200,7 @@ function lessonsPage() {
         h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
-    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets)),
+    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets), h('br'), h('a', { href: '#name' }, T.name.title)),
     carryBox(),
     offlineBox(),
     h('footer', {},
@@ -296,6 +297,10 @@ function practicePage(problem) {
     problem && h('p', { role: 'alert' }, problem),
     h('button', { className: 'primary', onclick: practice }, T.practice.start),
     h('section', { className: 'rule' },
+      h('h2', {}, T.name.title),
+      h('p', {}, T.name.teaser),
+      h('a', { className: 'button', href: '#name' }, T.name.link)),
+    h('section', { className: 'rule' },
       h('h2', {}, T.speak.title),
       h('p', {}, T.speak.teaser),
       h('a', { className: 'button', href: '#speak' }, T.speak.link)),
@@ -315,7 +320,7 @@ function practicePage(problem) {
 
 // ---------- menu and routing ----------
 /** Pages that aren't in the menu, with the menu entry they belong to. */
-const MORE = { '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#progress': ['#lessons', carryPage], '#credits': ['', creditsPage] };
+const MORE = { '#name': ['#practice', namePage], '#speak': ['#practice', speakPage], '#speed': ['#practice', speedPage], '#keyboard': ['#practice', keyboardPage], '#progress': ['#lessons', carryPage], '#credits': ['', creditsPage] };
 const PAGES = {
   '#lessons': [T.menu.lessons, lessonsPage],
   '#how': [T.menu.how, () => howPage(letterRows)],

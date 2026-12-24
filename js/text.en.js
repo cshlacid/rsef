@@ -16,6 +16,7 @@ export const T = {
     speak: 'Say it aloud – Hangul',
     speed: 'Read faster – Hangul',
     carry: 'Your progress – Hangul',
+    name: 'Your name in Hangul',
   },
 
   audio: {
@@ -29,6 +30,17 @@ export const T = {
     save: (mb) => `Save all recordings (${mb} MB)`, saving: (n, all) => `Saving ${n} of ${all}. You can go on learning meanwhile.`, stop: 'Stop',
     saved: 'All recordings are on this device. The whole course works without internet.', remove: 'Remove recordings',
     failed: 'Not everything could be saved. Check your connection and the free space on your device, then carry on from here.',
+  },
+
+  name: {
+    title: 'Your name in Hangul', teaser: 'See how Korean writes your name, block by block.', link: 'Write your name',
+    intro: 'Korean writes names from other languages by their sound. Type yours to see its blocks and the letters inside them.',
+    label: 'Your name', example: 'Emma Johnson', how: 'First name, last name or both, in English spelling.',
+    also: 'You will also see: ', known: 'You have learned every letter in it. Read it aloud!',
+    after: (n) => `After lesson ${n} you can read it yourself.`, go: 'Start learning the letters',
+    missing: (names) => `Not on our list yet: ${names}. English spelling doesn’t say how a name sounds, so we keep a list of common ones. Try a short form or another spelling with the same sound.`,
+    rules: 'The spelling that follows the official Korean rules comes first. People choose how to write their own names, so you may meet other versions.',
+    private: 'What you type stays in this browser. It is neither saved nor sent.',
   },
 
   carry: {
