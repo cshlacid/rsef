@@ -266,9 +266,10 @@ export const RECORDINGS = {
  ],
  "일": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/29/Ko-%EC%9D%BC.ogg/Ko-%EC%9D%BC.ogg.mp3",
+   "url": "audio/c77c.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/29/Ko-%EC%9D%BC.ogg/Ko-%EC%9D%BC.ogg.mp3"
   }
  ],
  "육": [

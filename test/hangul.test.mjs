@@ -1,9 +1,9 @@
 import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
+import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
-import { lessonPlan, oldWords, comingBack, againPlan, stillValid } from '../js/plan.js';
+import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } from '../js/plan.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
@@ -72,6 +72,15 @@ test('where a pitch line is drawn, the plain word really starts lower than its r
       }
     }
   assert.ok(drawn >= 6);
+});
+
+test('mix-ups name the sounds, wherever they are in the word', () => {
+  assert.deepEqual(mixUps('고기', '거기'), ['ㅓ/ㅗ']);
+  assert.deepEqual(mixUps('각', '갑'), ['_ㄱ/_ㅂ']);
+  assert.deepEqual(mixUps('간', '가'), ['_/_ㄴ']);
+  assert.deepEqual(mixUps('고', '커'), ['ㄱ/ㅋ', 'ㅓ/ㅗ']);
+  assert.deepEqual(mixUps('개', '게'), []); // the same sound today
+  assert.deepEqual(mixUps('고기', '고'), []);
 });
 
 test('every edition has its own feedback form, with the finished lessons filled in', () => {
@@ -219,6 +228,23 @@ for (const [lang, course] of Object.entries(COURSES)) {
       }
     });
 
+  test(`${lang}: a round about mixed-up sounds always offers the very sound it is mixed up with`, () => {
+    for (const pair of ['ㅓ/ㅗ', 'ㅜ/ㅡ', 'ㄱ/ㅋ', 'ㄲ/ㅋ', 'ㅂ/ㅍ', '_ㄱ/_ㅂ', '_ㅁ/_ㅇ', 'ㅏ/ㅓ'])
+      for (const reached of [1, last]) {
+        const plan = mixUpPlan([pair], course, reached, 10).filter(([kind]) => kind !== 'build');
+        assert.ok(plan.length >= 6, `${pair} after ${reached}: ${plan.length}`);
+        for (const step of plan) {
+          assert.ok(stillValid(step, WORDS), step.join(' '));
+          const [kind, x, y] = step;
+          const [word, options] = kind === 'compare' ? [y, x] : [x, choicesFor(x, knownAt(y), bottomsAt(y), undefined, step[3])];
+          assert.ok(options.some((o) => mixUps(word, o).join() === pair), `${pair}: ${word} in ${options}`);
+        }
+      }
+    assert.equal(mixUpPlan(['ㅓ/ㅗ', '_ㄱ/_ㅂ', 'ㄱ/ㅋ'], course, last, 10).length, 10);
+    assert.deepEqual(mixUpPlan([], course, last, 10), []);
+    assert.equal(mixUpPlan(['_ㅁ/_ㅅ'], course, last, 10).length, 10); // a pair with a single set
+  });
+
   test(`${lang}: whatever a lesson teaches returns within three lessons`, () => {
     for (const l of LESSONS.slice(0, -1)) for (const j of [...l.fresh, ...[...l.bottom].map((c) => '_' + c)])
       assert.equal(LESSONS.filter((x) => comingBack(x, LESSONS).includes(j)).length, 1, j);
@@ -329,7 +355,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
         assert.ok(WORDS[a], a);
         for (const b of set) if (a !== b) {
           assert.equal(distance(a, b), 1, `${a}/${b}`);
-          assert.ok(CUES[firstDifference(a, b).want], `${a}/${b} has a cue`);
+          assert.ok(cueFor(firstDifference(a, b), CUES), `${a}/${b} has a cue`);
         }
       }
     }
@@ -372,10 +398,10 @@ for (const [lang, course] of Object.entries(COURSES)) {
 
   test(`${lang}: the lessons compare the hard vowels, and plain, puffed and tight consonants`, () => {
     const met = new Set(LESSONS.flatMap((l) => l.sets ?? []).flatMap((set) => set.flatMap((a) => set.filter((b) => b !== a).map((b) => {
-      const { want, got } = firstDifference(a, b);
-      return want + got;
+      const { want, got, bottom } = firstDifference(a, b);
+      return (bottom ? '_' : '') + want + got;
     }))));
-    for (const pair of ['ㅓㅗ', 'ㅡㅜ', 'ㅂㅍ', 'ㄱㄲ', 'ㅋㄲ', 'ㅍㅃ', 'ㅌㄸ']) assert.ok(met.has(pair), pair);
+    for (const pair of ['ㅓㅗ', 'ㅡㅜ', 'ㅂㅍ', 'ㄱㄲ', 'ㅋㄲ', 'ㅍㅃ', 'ㅌㄸ', '_ㄱㅂ', '_ㄱㅇ', '_ㅅㅁ']) assert.ok(met.has(pair), pair);
   });
 
   test(`${lang}: every practice kind has a name, and lesson sets use only letters already taught`, () => {
@@ -390,7 +416,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
             const [o, v, c] = split(s);
             assert.ok(knownAt(l.id).has(o) && knownAt(l.id).has(v) && (!c || bottomsAt(l.id).has(c)), `lesson ${l.id}: ${w}`);
           }
-          for (const x of set) if (x !== w) assert.ok(distance(w, x) === 1 && CUES[firstDifference(w, x).want], `${w}/${x}`);
+          for (const x of set) if (x !== w) assert.ok(distance(w, x) === 1 && cueFor(firstDifference(w, x), CUES), `${w}/${x}`);
         }
       }
   });

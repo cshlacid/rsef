@@ -1,6 +1,6 @@
 // The exercises. Each one is a function of its content that returns a step: step(ctx) -> { el, start }.
 import { LESSONS, LETTERS, BOTTOM, WORDS, LOAN_HINTS, CUES, knownAt, bottomsAt, T } from './course.js';
-import { split, letters, compose, soundKey, choicesFor, firstDifference, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
+import { split, letters, compose, soundKey, choicesFor, firstDifference, cueFor, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
 import { h, ko, shuffle, listenButtons, mark } from './ui.js';
 import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
 import { PITCH } from './pitch.js';
@@ -66,15 +66,15 @@ const unfair = (word, other) => [word, other].some((w) => UNCLEAR_START.has(w)) 
 const feedbackBox = () => h('div', { className: 'feedback', 'aria-live': 'polite' });
 
 // ---------- step: hear it, pick the spelling ----------
-export const pick = (word, lessonId) => (ctx) => {
+export const pick = (word, lessonId, rival) => (ctx) => {
   const audio = listenButtons(word);
   const middle = LESSONS[lessonId - 1].middle;
   const fair = (w) => !unfair(word, w) && !(middle && rivalStart(word, w));
   const fb = feedbackBox();
-  const buttons = choicesFor(word, knownAt(lessonId), bottomsAt(lessonId), fair).map((w) => h('button', { lang: 'ko', onclick: () => {
+  const buttons = choicesFor(word, knownAt(lessonId), bottomsAt(lessonId), fair, rival).map((w) => h('button', { lang: 'ko', onclick: () => {
     const ok = w === word;
     mark(buttons, word, w);
-    ctx.answer(word, ok);
+    ctx.answer(word, ok, w, buttons.map((b) => b.textContent));
     feedback(fb, ok ? T.step.yesMeans(ko(word), WORDS[word].means) : [...explain(word, w), T.step.listenAgain], ctx);
     if (!ok) audio.start();
   } }, w));
@@ -177,13 +177,14 @@ export const compare = (set, word) => (ctx) => {
   const buttons = set.map((w) => h('button', { lang: 'ko', onclick: () => {
     const ok = w === word;
     mark(buttons, word, w);
-    ctx.answer(word, ok);
+    ctx.answer(word, ok, w, set);
     const letterOf = (x) => firstDifference(x, set.find((y) => y !== x)).want;
+    const cue = (x) => cueFor(firstDifference(x, set.find((y) => y !== x)), CUES);
     feedback(fb, T.step.sideBySide(ok, ko(word)), ctx, [
       h('div', { className: 'side' }, set.map((x) => h('div', {},
         h('button', { onclick: () => play(x, 1, by), 'aria-label': T.step.hear(x) }, ko(x), h('span', { className: 'muted' }, ` ${WORDS[x].means}`)),
         lines?.(x),
-        h('p', { className: 'muted' }, ko(letterOf(x)), `: ${CUES[letterOf(x)]}`)))),
+        h('p', { className: 'muted' }, ko(letterOf(x)), `: ${cue(x)}`)))),
       lines && h('p', { className: 'muted note' }, T.step.pitch),
     ]);
   } }, w));
@@ -281,7 +282,7 @@ export const build = (word, lessonId) => (ctx) => {
     const ok = got === word || (whole && soundKey(got) === soundKey(word));
     [...tiles, undo].forEach((b) => (b.disabled = true));
     slot.classList.add(ok ? 'yes' : 'no');
-    ctx.answer(word, ok);
+    ctx.answer(word, ok, got);
     feedback(fb,
       got === word ? T.step.built(WORDS[word].means)
       : ok ? T.step.sameSound(ko(word))

@@ -33,7 +33,7 @@ export const EXTRA_WORDS = [
   // these also serve the side-by-side listening practice (CONTRASTS in lessons.en.js)
   ['가다', 'to go'], ['까다', 'to peel'], ['자다', 'to sleep'], ['덜다', 'to take some away'], ['털다', 'to shake off'], ['돌다', 'to turn'],
   ['갈다', 'to grind'], ['깔다', 'to spread out'], ['팔다', 'to sell'], ['캐다', 'to dig up'], ['파다', 'to dig'],
-  ['비우다', 'to empty'], ['피우다', 'to light; to smoke'], ['거기', 'there'], ['구리', 'copper'], ['이르다', 'to be early; to reach'], ['이루다', 'to achieve'], ['골', 'goal (in sport)'], ['점', 'dot, point'], ['좀', 'a little; please'],
+  ['비우다', 'to empty'], ['피우다', 'to light; to smoke'], ['거기', 'there'], ['구리', 'copper'], ['이르다', 'to be early; to reach'], ['이루다', 'to achieve'], ['골', 'goal (in sport)'], ['점', 'dot, point'], ['각', 'angle; each'], ['갑', 'small box, pack'], ['곡', 'song, tune'], ['공', 'ball'], ['박', 'gourd'], ['방', 'room'], ['몸', 'body'], ['못', 'nail (for wood)'], ['일', 'work; one; day'], ['좀', 'a little; please'],
   // ideas
   ['꿈', 'dream'], ['춤', 'dance'], ['글씨', 'handwriting'], ['냄새', 'smell'], ['과학', 'science'], ['화학', 'chemistry'], ['의학', 'medicine (the field)'],
   ['교육', 'education'], ['평화', 'peace'], ['천사', 'angel'], ['도깨비', 'goblin'], ['농구', 'basketball'], ['배구', 'volleyball'], ['영어', 'English'],
@@ -55,7 +55,7 @@ export const EXTRA_WORDS = [
 // the lessons leave out, so they never appear in a quiz. Format: [Korean, English]
 export const LISTEN_WORDS = [
   ['얘기', 'talk, story'],
-  ['곧', 'soon'], ['듣다', 'to listen'], ['닫다', 'to close'], ['믿다', 'to believe'], ['숟가락', 'spoon'],
+  ['격', 'rank, status'], ['겹', 'layer'], ['곧', 'soon'], ['듣다', 'to listen'], ['닫다', 'to close'], ['믿다', 'to believe'], ['숟가락', 'spoon'],
   ['빗다', 'to comb'], ['있다', 'to exist; to have'], ['겠', 'will (verb ending)'],
   ['찾다', 'to look for'], ['맞다', 'to be right'], ['잊다', 'to forget'], ['쫓다', 'to chase'],
   ['끝', 'end'], ['밑', 'underneath'], ['붙다', 'to stick'], ['뱉다', 'to spit out'],

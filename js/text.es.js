@@ -50,11 +50,12 @@ export const T = {
     name: 'Práctica', title: 'Práctica', finished: 'Ronda terminada',
     kinds: {
       mix: 'Un poco de todo', read: 'Leer y buscar el sonido que corresponde', faces: 'Leer letreros y letra manuscrita',
-      vowels: 'Sonidos parecidos: ㅓ, ㅗ, ㅜ, ㅡ', finals: 'Sonidos parecidos debajo: ㄴ, ㅁ, ㅇ', strength: 'Sonidos parecidos: floja, con aire o tensa',
+      vowels: 'Sonidos parecidos: ㅓ, ㅗ, ㅜ, ㅡ', finals: 'Sonidos parecidos debajo: ㄴ, ㅁ, ㅇ', stops: 'Sonidos parecidos debajo: ㄱ, ㅂ, ㅅ', strength: 'Sonidos parecidos: floja, con aire o tensa',
       pick: 'Escuchar y elegir cómo se escribe', build: 'Escuchar y armar la palabra', write: 'Escribir de memoria', decode: 'Leer palabras que ya conoces',
     },
     intro: (n) => `Entra por donde quieras. Una ronda tiene hasta ${n} preguntas, y las que falles vuelven una vez.`,
     what: 'Qué practicar', which: 'Con qué palabras', done: 'Lecciones que he terminado', upTo: (n) => `Lecciones 1 a ${n}`, all: 'Todas las lecciones',
+    mixUps: 'Sonidos que sueles confundir: ', mixUpsStart: 'Practicarlos',
     fixed: 'Los sonidos parecidos usan siempre los mismos grupos, elijas las palabras que elijas.',
     none: 'Todavía no hay palabras así en ese grupo. Prueba con uno más amplio.',
     start: 'Empezar una ronda', another: 'Otra ronda', change: 'Cambiar la práctica', lookUp: 'Consultar las letras',

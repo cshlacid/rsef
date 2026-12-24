@@ -108,9 +108,12 @@ export function firstDifference(want, got) {
   const a = [...want].map(split);
   const b = [...got].map((s) => split(s) ?? []);
   for (let i = 0; i < a.length; i++)
-    for (let k = 0; k < 3; k++) if (a[i][k] !== b[i]?.[k]) return { want: a[i][k], got: b[i]?.[k] };
+    for (let k = 0; k < 3; k++) if (a[i][k] !== b[i]?.[k]) return { want: a[i][k], got: b[i]?.[k], ...(k === 2 && { bottom: true }) };
   return null;
 }
+
+/** What to listen for in the letter that differs. At the bottom of a block the same letter sounds different. */
+export const cueFor = ({ want, bottom }, cues) => (bottom && cues['_' + want]) || cues[want];
 
 const FAMILIES = ['ㄱㅋㄲ', 'ㄷㅌㄸ', 'ㅂㅍㅃ', 'ㅈㅊㅉ', 'ㅅㅆ'];
 /** True for differences like ㄱ/ㅋ/ㄲ: same mouth position, different breath and pitch. */
@@ -131,6 +134,18 @@ export function linked(word, { keep = false, drop = false } = {}) {
   return parts.map((p) => join(...p)).join('');
 }
 
+/** Which sounds an answer took for each other: 고 heard as 거 gives ['ㅓ/ㅗ']; letters at the bottom get a _. */
+export function mixUps(word, got) {
+  const a = [...word], b = [...got];
+  if (a.length !== b.length || !b.every(split)) return [];
+  return a.flatMap((block, i) => split(block).flatMap((letter, k, parts) => {
+    const other = split(b[i])[k];
+    const swapped = parts.map((p, n) => (n === k ? other : p));
+    if (letter === other || soundKey(join(...swapped)) === soundKey(block)) return [];
+    return [[letter, other].map((j) => (k === 2 ? '_' : '') + j).sort().join('/')];
+  }));
+}
+
 /** Both changes at once: 고 with 코 and 거 gives 커. Null if they change the same letter. */
 function bothChanges(word, x, y) {
   const [w, a, b] = [word, x, y].map((t) => [...t].map(split));
@@ -147,11 +162,14 @@ function bothChanges(word, x, y) {
  * The word and three wrong answers. They form a square, 고 코 거 커: every answer is as close to the others
  * as the right one, so it can't be found by looking for what the answers have in common.
  * A plain/puffed/tight rival (고 for 코) comes first when there is one: it's the hardest contrast.
+ * `rival` ('ㅓ/ㅗ') asks for one particular contrast instead.
  */
-export function choicesFor(word, known, bottoms, fair = () => true) {
+export function choicesFor(word, known, bottoms, fair = () => true, rival) {
   const near = shuffle(nearMisses(word, known, bottoms).filter(fair));
   near.sort((a, b) => samePlace(firstDifference(word, b)) - samePlace(firstDifference(word, a)));
-  for (const x of near)
+  const wanted = near.filter((w) => mixUps(word, w).includes(rival));
+  if (wanted.length) near.sort((a, b) => wanted.includes(b) - wanted.includes(a));
+  for (const x of wanted.length ? wanted : near)
     for (const y of near) {
       const both = x !== y && bothChanges(word, x, y);
       const all = [word, x, y, both];

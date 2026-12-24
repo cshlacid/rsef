@@ -1,10 +1,11 @@
 // Pages, menu and the running of lessons. Pages live in the address (#how, #lesson-3),
 // so the browser's back button works and learners can move around freely.
-import { LANG, LESSONS, WORDS, CONTRASTS, RANGES, T } from './course.js';
+import { LANG, LESSONS, WORDS, CONTRASTS, RANGES, knownAt, bottomsAt, T } from './course.js';
+import { join, mixUps } from './hangul.js';
 import { preload } from './audio.js';
 import { h, ko, shuffle, show } from './ui.js';
 import { tip, meet, pick, read, typeface, compare, meetLink, link, build, write, decode } from './steps.js';
-import { lessonPlan, againPlan, twoPasses, stillValid } from './plan.js';
+import { lessonPlan, againPlan, mixUpPlan, twoPasses, stillValid } from './plan.js';
 import { letterRows, lettersPage } from './letters.js';
 import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
@@ -60,13 +61,19 @@ function next() {
 
 // Only first attempts count towards the score. A missed question returns once, a few steps
 // later; after that it waits for tomorrow's review, so nobody gets stuck on one sound.
-function answer(word, ok) {
+// `got` and `options` tell which sounds were taken for each other, or told apart.
+function answer(word, ok, got, options = []) {
   const s = session, now = s.steps[s.step];
   s.answered = true;
   if (!s.seen.includes(word)) s.seen.push(word);
   if (!ok && !s.missed.includes(word)) s.missed.push(word);
   if (!now.retry) {
     s.asked++;
+    if (!ok && got) {
+      const pairs = mixUps(word, got);
+      pairs.forEach((p) => store.noteMixUp(p, pairs.length > 1 ? 1 : 2));
+    }
+    if (ok) for (const o of options) if (mixUps(word, o).length === 1) store.noteMixUp(mixUps(word, o)[0], -1);
     if (ok) s.right++;
     else {
       s.wrong.push(now.show);
@@ -176,6 +183,7 @@ function lessonsPage() {
     due.length > 0 && h('section', { className: 'notice' },
       h('p', {}, T.lessons.due(due.length)),
       h('button', { className: 'primary', onclick: () => review(due.slice(0, 12)) }, T.lessons.reviewNow)),
+    !due.length && mixUpBox(),
     h('ol', { className: 'lessons' }, LESSONS.map((l) => {
       const score = store.scoreOf(l.id);
       return h('li', {}, h('a', { className: l === next ? 'next' : '', href: `#lesson-${l.id}` },
@@ -192,10 +200,30 @@ function lessonsPage() {
   );
 }
 
+/** 'ㅓ/ㅗ' as it is; letters at the bottom inside a block, 각/갑. */
+const pairLabel = (pair) => pair.split('/').map((j) => (j[0] === '_' ? join('ㄱ', 'ㅏ', j.slice(1)) : j)).join('/');
+const mixUpBox = () => {
+  const pairs = store.mixedUp();
+  return pairs.length > 0 && !session && h('section', { className: 'notice' },
+    h('p', {}, T.practice.mixUps, ko(pairs.map(pairLabel).join(', '))),
+    h('button', { className: 'primary', onclick: () => {
+      choice.kind = 'mixUps';
+      practice();
+    } }, T.practice.mixUpsStart));
+};
+
 const ROUND = 10;
 const choice = { kind: 'mix', upTo: null }; // remembered while the page is open
 
 function practice() {
+  if (choice.kind === 'mixUps') {
+    const steps = mixUpPlan(store.mixedUp(), { LESSONS, WORDS, CONTRASTS, knownAt, bottomsAt }, Math.max(1, ...store.finished()), ROUND);
+    if (steps.length) {
+      preload(steps.flatMap(([, w]) => w));
+      return begin('practice', steps, { choice: { ...choice } });
+    }
+    Object.assign(choice, { kind: 'mix', upTo: 'done' }); // all sorted out: on with a mix
+  }
   const inRange = Object.values(WORDS).filter((w) => (choice.upTo === 'done' ? store.scoreOf(w.lesson) != null : w.lesson <= choice.upTo));
   const words = shuffle(inRange.filter((w) => !w.said || ['mix', 'read', 'faces', 'decode'].includes(choice.kind)).map((w) => w.ko));
   const loans = words.filter((w) => WORDS[w].loan);
@@ -243,11 +271,13 @@ function practicePage(problem) {
     ...RANGES.map((n) => [n, T.practice.upTo(n)]), [LESSONS.length, T.practice.all],
   ];
   choice.upTo ??= ranges[0][0];
+  if (choice.kind === 'mixUps') choice.kind = 'mix';
   const option = (name, value, label) => h('label', { className: 'option' },
     h('input', { type: 'radio', name, value, ...(choice[name] === value && { checked: '' }), onchange: () => (choice[name] = value) }), label);
   show(
     h('h1', {}, T.practice.title),
     resumeBox(),
+    mixUpBox(),
     h('p', {}, T.practice.intro(ROUND)),
     h('fieldset', {}, h('legend', {}, T.practice.what), Object.entries(T.practice.kinds).map(([k, label]) => option('kind', k, label))),
     h('fieldset', {}, h('legend', {}, T.practice.which), ranges.map(([v, label]) => option('upTo', v, label))),

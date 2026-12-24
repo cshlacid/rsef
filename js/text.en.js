@@ -51,11 +51,12 @@ export const T = {
     name: 'Practice', title: 'Practice', finished: 'Round finished',
     kinds: {
       mix: 'A mix of everything', read: 'Read it, find the matching sound', faces: 'Read signs and handwriting',
-      strength: 'Similar sounds: plain, puffed or tight', vowels: 'Similar sounds: ㅓ or ㅗ, ㅡ or ㅜ',
+      strength: 'Similar sounds: plain, puffed or tight', vowels: 'Similar sounds: ㅓ or ㅗ, ㅡ or ㅜ', stops: 'Similar sounds: ㄱ, ㅂ or ㅅ at the bottom',
       pick: 'Hear it, pick the spelling', build: 'Hear it, build the word', write: 'Write from memory', decode: 'Read words you already know',
     },
     intro: (n) => `Jump in anywhere. A round is up to ${n} questions, and wrong answers come back once.`,
     what: 'What to do', which: 'Which words', done: 'Lessons I’ve finished', upTo: (n) => `Lessons 1 to ${n}`, all: 'All lessons',
+    mixUps: 'Sounds you often mix up: ', mixUpsStart: 'Practise these',
     fixed: 'Similar sounds always use the same fixed sets, whichever words you choose.',
     none: 'There are no words like that in this range yet. Try a wider one.',
     start: 'Start a round', another: 'Another round', change: 'Change practice', lookUp: 'Look up letters',

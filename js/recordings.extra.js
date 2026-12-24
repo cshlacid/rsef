@@ -2138,5 +2138,61 @@ export const RECORDINGS = {
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/1/1e/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%98%AE%EA%B8%B0%EB%8B%A4.wav"
   }
+ ],
+ "각": [
+  {
+   "url": "audio/ac01.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/Ko-%EA%B0%81.ogg/Ko-%EA%B0%81.ogg.mp3"
+  }
+ ],
+ "갑": [
+  {
+   "url": "audio/ac11.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Ko-%EA%B0%91.ogg/Ko-%EA%B0%91.ogg.mp3"
+  }
+ ],
+ "박": [
+  {
+   "url": "audio/bc15.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/Ko-%EB%B0%95.ogg/Ko-%EB%B0%95.ogg.mp3"
+  }
+ ],
+ "못": [
+  {
+   "url": "audio/babb.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/53/Ko-%EB%AA%BB.ogg/Ko-%EB%AA%BB.ogg.mp3"
+  }
+ ],
+ "곡": [
+  {
+   "url": "audio/ace1.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Ko-%EA%B3%A1.ogg/Ko-%EA%B3%A1.ogg.mp3"
+  }
+ ],
+ "격": [
+  {
+   "url": "audio/aca9.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Ko-%EA%B2%A9.ogg/Ko-%EA%B2%A9.ogg.mp3"
+  }
+ ],
+ "겹": [
+  {
+   "url": "audio/acb9.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Ko-%EA%B2%B9.ogg/Ko-%EA%B2%B9.ogg.mp3"
+  }
  ]
 };

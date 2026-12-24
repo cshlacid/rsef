@@ -36,6 +36,20 @@ export function finishLesson(id, percent) {
   save();
 }
 
+/**
+ * Sounds the learner takes for each other, 'ㅓ/ㅗ' -> 0 to 8. A mix-up counts 2 and a right answer takes 1 off,
+ * so one slip is soon forgotten.
+ */
+export function noteMixUp(pair, change) {
+  const mixed = (state.mixed ??= {});
+  mixed[pair] = Math.min(8, Math.max(0, (mixed[pair] ?? 0) + change));
+  if (!mixed[pair]) delete mixed[pair];
+  save();
+}
+/** The worst three, once they have happened more than once. */
+export const mixedUp = () =>
+  Object.entries(state.mixed ?? {}).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([pair]) => pair);
+
 /** Right moves a due word one box up (longer gap); wrong sends it back to tomorrow. */
 export function grade(word, right, now = Date.now()) {
   const card = state.cards[word];

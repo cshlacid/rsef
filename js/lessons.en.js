@@ -124,7 +124,7 @@ const lessons = [
     title: 'Stop without letting go', fresh: '', bottom: 'ㄹㄱㅂㅅ',
     tip: 'At the bottom, ㄱ ㅂ ㅅ are caught, not released: stop as if someone cut you off mid-word. ㅅ becomes a caught “t”.',
     words: [['발', 'foot'], ['별', 'star'], ['돌', 'stone'], ['목', 'neck'], ['북', 'drum; north'], ['입', 'mouth'], ['옷', 'clothes'], ['서울', 'Seoul', true], ['초콜릿', 'chocolate', true], ['인터넷', 'internet', true]],
-    sets: [['덜다', '돌다'], ['덜다', '털다']],
+    sets: [['각', '갑'], ['박', '방'], ['몸', '못'], ['덜다', '돌다'], ['덜다', '털다']],
   },
   {
     title: 'Doubled and tight', fresh: 'ㄲㄸㅃㅆㅉ', bottom: 'ㅊ',
@@ -241,6 +241,7 @@ export const LOAN_HINTS = { ㅍ: 'could be p or f', ㄹ: 'could be r or l', ㅂ:
 // ---------- Similar sounds, side by side ----------
 // Every word in a set must be recorded by one and the same speaker, so the voice gives nothing away.
 export const CONTRASTS = {
+  stops: [['각', '갑'], ['박', '방'], ['몸', '못'], ['곡', '곧'], ['일', '입'], ['격', '겹'], ['곡', '공']],
   strength: [
     ['풀', '뿔'], ['바다', '파다'], ['빨다', '팔다'], ['비우다', '피우다'], ['덜다', '털다', '떨다'], ['뛰다', '튀다'],
     ['가다', '까다'], ['갈다', '깔다'], ['깨다', '캐다'], ['자다', '짜다'],
@@ -257,6 +258,9 @@ export const CUES = {
   ...Object.fromEntries([...'ㅋㅌㅍㅊ'].map((j) => [j, 'a burst of air, and starts higher'])),
   ...Object.fromEntries([...'ㄲㄸㅃㅉㅆ'].map((j) => [j, 'no air, a hard and sudden start'])),
   ㅓ: 'open, relaxed lips', ㅗ: 'round lips', ㅡ: 'flat, spread lips', ㅜ: 'round lips',
+  // the same letters at the bottom of a block
+  _ㄱ: 'stopped short at the back of the tongue', _ㅂ: 'stopped short by closing the lips', _ㅅ: 'stopped short by the tongue tip', _ㄷ: 'stopped short by the tongue tip',
+  _ㅇ: 'ng, hums on with the mouth open', _ㅁ: 'm, hums on with the lips closed', _ㄹ: 'l, tongue tip up',
 };
 
 // ---------- Signs ----------

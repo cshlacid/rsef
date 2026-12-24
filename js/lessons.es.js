@@ -147,7 +147,7 @@ const lessons = [
     title: 'Cortar sin soltar', fresh: '', bottom: 'ㄱㅂㅅㅊ',
     tip: 'Debajo, ㄱ ㅂ ㅅ se cierran y no se sueltan. Di «apto» y párate en la p, con los labios cerrados: eso es ㅂ. No añadas ninguna vocal después. ㅅ y ㅊ debajo no son s ni ch: son una t cortada.',
     words: [['목', 'cuello'], ['책', 'libro'], ['북', 'tambor; norte'], ['입', 'boca'], ['집', 'casa'], ['밥', 'arroz; comida'], ['옷', 'ropa'], ['빛', 'luz'], ['꽃', 'flor'], ['수박', 'sandía'], ['가족', 'familia'], ['서울', 'Seúl', true], ['초콜릿', 'chocolate', true], ['인터넷', 'internet', true], ['멕시코', 'México', true]],
-    sets: [['덜다', '털다', '떨다'], ['빨다', '팔다'], ['풀', '뿔']],
+    sets: [['각', '갑'], ['박', '방'], ['몸', '못'], ['덜다', '털다', '떨다'], ['빨다', '팔다'], ['풀', '뿔']],
   },
   {
     title: 'Dos vocales de un golpe', fresh: 'ㅘㅝㅟㅚㅙㅞㅢㅖ',
@@ -259,6 +259,7 @@ export const LOAN_HINTS = { ㅍ: 'puede ser p o f', ㄹ: 'puede ser r o l', ㅂ:
 // ---------- Sonidos parecidos, uno al lado del otro ----------
 // Every word in a set must be recorded by one and the same speaker, so the voice gives nothing away.
 export const CONTRASTS = {
+  stops: [['각', '갑'], ['박', '방'], ['몸', '못'], ['곡', '곧'], ['일', '입'], ['격', '겹'], ['곡', '공']],
   vowels: [
     ['거기', '고기'], ['덜다', '돌다'], ['걸', '골'], ['점', '좀'], ['접다', '좁다'], ['넣다', '놓다'],
     ['거리', '구리'], ['얼다', '울다'], ['너', '나'], ['걸다', '갈다'], ['얼다', '알다'],
@@ -278,6 +279,8 @@ export const CUES = {
   ...Object.fromEntries([...'ㄲㄸㅃㅉㅆ'].map((j) => [j, 'sin aire, comienzo duro y repentino'])),
   ㅏ: 'boca bien abierta', ㅓ: 'labios sueltos, sin redondear', ㅗ: 'labios redondos', ㅜ: 'labios redondos y muy cerrados', ㅡ: 'labios estirados',
   ㄴ: 'punta de la lengua en los dientes', ㅁ: 'labios cerrados', ㅇ: 'fondo de la lengua, como en «banco»', ㄹ: 'l, como en «sal»',
+  // las mismas letras debajo del bloque
+  _ㄱ: 'se corta en el fondo de la boca', _ㅂ: 'se corta al cerrar los labios', _ㅅ: 'se corta con la punta de la lengua', _ㄷ: 'se corta con la punta de la lengua',
 };
 
 // ---------- Letreros ----------

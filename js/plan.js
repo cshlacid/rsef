@@ -1,6 +1,6 @@
 // What a lesson asks, and in which order. A step is plain data, [kind, ...arguments], so that a lesson
 // can be saved half-way and picked up again. app.js turns each step into an exercise.
-import { split } from './hangul.js';
+import { mixUps, nearMisses, split } from './hangul.js';
 import { shuffle } from './shuffle.js';
 
 /** The letters of a word by place: 산 -> ㅅ ㅏ _ㄴ. The same letter at the bottom is a separate thing to learn. */
@@ -101,6 +101,34 @@ export const againPlan = (wrong, id) =>
     return kind === 'pick' ? ['build', w, id] : kind === 'build' ? ['read', w] : kind === 'read' ? ['pick', w, id] : step;
   });
 
+/**
+ * A round about the sounds someone mixes up (['ㅓ/ㅗ', '_ㄱ/_ㅂ']): recorded pairs side by side, and words
+ * offered next to the very word they'd be taken for. `reached` is the last lesson the learner has done.
+ */
+export function mixUpPlan(pairs, { LESSONS, WORDS, CONTRASTS, knownAt, bottomsAt }, reached, count) {
+  const sets = [...new Map([...Object.values(CONTRASTS).flat(), ...LESSONS.flatMap((l) => l.sets ?? [])].map((s) => [s.join(), s])).values()];
+  const queues = pairs.map((pair) => {
+    const compares = twoPasses(sets).flatMap((set) => {
+      const words = set.filter((a) => set.some((b) => mixUps(a, b).join() === pair));
+      return words.length ? [['compare', set, shuffle(words)[0]]] : [];
+    });
+    const picks = shuffle(Object.values(WORDS).filter((w) => w.lesson !== Infinity && !w.said)).flatMap(({ ko, lesson }) => {
+      const id = LESSONS.find((l) => l.id >= Math.max(lesson, reached) && pair.split('/').every((j) =>
+        (j[0] === '_' ? !j[1] || bottomsAt(l.id).has(j[1]) : knownAt(l.id).has(j))))?.id;
+      const early = lesson <= Math.max(reached, id === undefined ? 0 : id);
+      return id && early && nearMisses(ko, knownAt(id), bottomsAt(id)).some((x) => mixUps(ko, x).join() === pair) ? [['pick', ko, id, pair]] : [];
+    });
+    return Array.from({ length: Math.max(compares.length, picks.length) }, (_, i) => [compares[i], picks[i]]).flat().filter(Boolean);
+  });
+  const steps = [];
+  for (let i = 0; steps.length < count && queues.some((q) => i < q.length); i++)
+    for (const q of queues) if (q[i] && steps.length < count) steps.push(q[i]);
+  // Some pairs have few words of their own: fill up by building words with either sound in them.
+  const sounds = pairs.flatMap((p) => p.split('/')).filter((j) => j !== '_');
+  const more = shuffle(Object.values(WORDS).filter((w) => w.lesson <= reached && !w.said && places(w.ko).some((j) => sounds.includes(j))));
+  return [...steps, ...more.slice(0, count - steps.length).map((w) => ['build', w.ko, w.lesson])];
+}
+
 /** Can this step still be shown? A lesson saved before an update may name words that are gone. */
 export const stillValid = ([kind, ...args], WORDS) =>
-  (kind === 'write' ? args.slice(1) : args).flat().filter((x) => typeof x === 'string').every((w) => WORDS[w]);
+  (kind === 'write' ? args.slice(1) : kind === 'pick' ? args.slice(0, 1) : args).flat().filter((x) => typeof x === 'string').every((w) => WORDS[w]);

@@ -30,7 +30,7 @@ export const EXTRA_WORDS = [
   ['가다', 'ir'], ['까다', 'pelar'], ['자다', 'dormir'], ['덜다', 'quitar una parte'], ['털다', 'sacudir'], ['떨다', 'temblar'], ['돌다', 'girar'], ['갈다', 'moler'], ['깔다', 'extender'],
   ['팔다', 'vender'], ['빨다', 'lavar (ropa)'], ['깨다', 'despertarse; romper'], ['캐다', 'desenterrar'], ['비우다', 'vaciar'], ['피우다', 'fumar; encender'], ['다르다', 'ser diferente'],
   ['뛰다', 'correr; saltar'], ['튀다', 'rebotar'], ['뿔', 'cuerno'], ['구리', 'cobre'], ['사다', 'comprar'], ['걸다', 'colgar'], ['얼다', 'congelarse'], ['울다', 'llorar'], ['알다', 'saber, conocer'],
-  ['몰다', 'conducir (un animal, un coche)'], ['물다', 'morder'], ['골', 'gol'], ['점', 'punto'], ['좀', 'un poco; por favor'], ['도시', 'ciudad'], ['차', 'té; coche, carro'], ['구', 'nueve'], ['비', 'lluvia'], ['피', 'sangre'], ['가지', 'berenjena'], ['가치', 'valor'],
+  ['몰다', 'conducir (un animal, un coche)'], ['물다', 'morder'], ['골', 'gol'], ['점', 'punto'], ['각', 'ángulo; cada'], ['갑', 'cajita, cajetilla'], ['곡', 'canción, melodía'], ['박', 'calabaza (de cáscara dura)'], ['못', 'clavo'], ['일', 'trabajo; uno; día'], ['좀', 'un poco; por favor'], ['도시', 'ciudad'], ['차', 'té; coche, carro'], ['구', 'nueve'], ['비', 'lluvia'], ['피', 'sangre'], ['가지', 'berenjena'], ['가치', 'valor'],
   ['간', 'hígado'], ['감', 'caqui'], ['광', 'brillo'], ['관', 'tubo; ataúd'], ['전', 'antes'], ['검', 'espada'], ['건', 'asunto, caso'], ['천', 'mil; tela'], ['모르다', 'no saber'], ['무르다', 'ser blando'],
   ['이르다', 'ser temprano; llegar a'], ['이루다', 'lograr'],
   // ideas
@@ -52,7 +52,7 @@ export const EXTRA_WORDS = [
 // the lessons leave out, so they never appear in a quiz. Format: [Korean, Spanish]
 export const LISTEN_WORDS = [
   ['얘기', 'charla, historia'],
-  ['곧', 'pronto'], ['듣다', 'escuchar'], ['닫다', 'cerrar'], ['숟가락', 'cuchara'],
+  ['격', 'rango, categoría'], ['겹', 'capa'], ['곧', 'pronto'], ['듣다', 'escuchar'], ['닫다', 'cerrar'], ['숟가락', 'cuchara'],
   ['빗다', 'peinarse'], ['있다', 'haber, estar; tener'], ['겠', '(terminación de futuro)'],
   ['찾다', 'buscar'], ['맞다', 'ser correcto'], ['잊다', 'olvidar'], ['쫓다', 'perseguir'],
   ['끝', 'fin'], ['밑', 'debajo'], ['붙다', 'pegarse'], ['뱉다', 'escupir'],

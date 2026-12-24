@@ -816,44 +816,51 @@ export const RECORDINGS = {
  ],
  "온두라스": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/LL-Q9176_%28kor%29-CHK2605-%EC%98%A8%EB%91%90%EB%9D%BC%EC%8A%A4.wav",
-   "by": "CHK2605"
+   "url": "audio/c628-b450-b77c-c2a4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/6b/LL-Q9176_%28kor%29-CHK2605-%EC%98%A8%EB%91%90%EB%9D%BC%EC%8A%A4.wav"
   }
  ],
  "에스파냐": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/LL-Q9176_%28kor%29-CHK2605-%EC%97%90%EC%8A%A4%ED%8C%8C%EB%83%90.wav",
-   "by": "CHK2605"
+   "url": "audio/c5d0-c2a4-d30c-b0d0.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b9/LL-Q9176_%28kor%29-CHK2605-%EC%97%90%EC%8A%A4%ED%8C%8C%EB%83%90.wav"
   }
  ],
  "포르투갈": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/LL-Q9176_%28kor%29-CHK2605-%ED%8F%AC%EB%A5%B4%ED%88%AC%EA%B0%88.wav",
-   "by": "CHK2605"
+   "url": "audio/d3ec-b974-d22c-ac08.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/LL-Q9176_%28kor%29-CHK2605-%ED%8F%AC%EB%A5%B4%ED%88%AC%EA%B0%88.wav"
   }
  ],
  "오스트리아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%98%A4%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%95%84.wav",
-   "by": "호로조"
+   "url": "audio/c624-c2a4-d2b8-b9ac-c544.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%98%A4%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%95%84.wav"
   }
  ],
  "우크라이나": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-CHK2605-%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98.wav",
-   "by": "CHK2605"
+   "url": "audio/c6b0-d06c-b77c-c774-b098.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-CHK2605-%EC%9A%B0%ED%81%AC%EB%9D%BC%EC%9D%B4%EB%82%98.wav"
   }
  ],
  "아르메니아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EB%A5%B4%EB%A9%94%EB%8B%88%EC%95%84.wav",
-   "by": "CHK2605"
+   "url": "audio/c544-b974-ba54-b2c8-c544.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9176_%28kor%29-CHK2605-%EC%95%84%EB%A5%B4%EB%A9%94%EB%8B%88%EC%95%84.wav"
   }
  ],
  "니제르": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/LL-Q9176_%28kor%29-CHK2605-%EB%8B%88%EC%A0%9C%EB%A5%B4.wav",
-   "by": "CHK2605"
+   "url": "audio/b2c8-c81c-b974.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9d/LL-Q9176_%28kor%29-CHK2605-%EB%8B%88%EC%A0%9C%EB%A5%B4.wav"
   }
  ],
  "인도네시아": [
