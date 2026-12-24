@@ -224,7 +224,7 @@ export const T = {
 
   voices: {
     title: 'Voices', intro: 'Every word was recorded by a volunteer and shared on Wikimedia Commons. Tap a word to see its original page.',
-    converted: '. Ogg files were converted to MP3, otherwise unchanged.',
+    converted: '. The files were converted to MP3, otherwise unchanged.',
     lettering: 'Lettering', letteringText: 'The typefaces on the Signs page are free under the SIL Open Font License: ',
   },
 

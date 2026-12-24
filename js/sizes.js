@@ -1,2 +1,2 @@
 // Written by npm run offline: how many megabytes the recordings of each edition take.
-export const SIZES = { en: 33, es: 38, ja: 37, zh: 36 };
+export const SIZES = { en: 6, es: 7, ja: 8, zh: 7 };

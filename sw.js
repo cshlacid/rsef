@@ -35,26 +35,26 @@ const FILES = {
   'js/lessons.zh.js': 'e0cd326261',
   'js/letters.js': 'e1c8c9e86d',
   'js/make-course.js': '1e211b5407',
-  'js/offline.js': '6808e8b065',
+  'js/offline.js': 'e6f7e2d65b',
   'js/pitch.js': '97691949a1',
   'js/plan.js': '52164cc143',
   'js/recorder.js': '3026b65fdb',
-  'js/recordings.es.js': 'fa7809f92c',
-  'js/recordings.extra.js': 'f76a6fd9b9',
-  'js/recordings.ja.js': 'a7efeee09d',
-  'js/recordings.js': 'eb4cd7badf',
+  'js/recordings.es.js': '2b7d38c7a7',
+  'js/recordings.extra.js': '40a10d3339',
+  'js/recordings.ja.js': '08e51ff15b',
+  'js/recordings.js': '46594b5599',
   'js/recordings.zh.js': '69ca2b8dfb',
   'js/shuffle.js': '3cbe7ec8da',
   'js/signs.js': 'd6aa43efdf',
-  'js/sizes.js': '836e9a4013',
+  'js/sizes.js': 'cebb7957b6',
   'js/speak.js': '9070b0b048',
   'js/steps.js': '7157ec69b1',
   'js/store.js': '8c71b4b58d',
   'js/strokes.js': '2b10ba826e',
-  'js/text.en.js': '659738791d',
-  'js/text.es.js': '1e1cd7d165',
-  'js/text.ja.js': 'afd57480e5',
-  'js/text.zh.js': '79ef7d6fbb',
+  'js/text.en.js': '8074c94841',
+  'js/text.es.js': 'c014c9f3f6',
+  'js/text.ja.js': 'e94b8d4455',
+  'js/text.zh.js': 'a6ab75b661',
   'js/typing.js': 'f132062faa',
   'js/ui.js': '726cf91ae9',
   'js/voice.js': '30654cf862',
@@ -91,6 +91,9 @@ async function install() {
 async function activate() {
   const cache = await caches.open(PAGES), keep = new Set(Object.keys(FILES).map(keyOf));
   for (const { url } of await cache.keys()) if (!keep.has(url)) await cache.delete(url);
+  // Until 2026-12-24 the recordings were WAV files, seven times the size.
+  const sounds = await caches.open(SOUNDS);
+  for (const { url } of await sounds.keys()) if (url.endsWith('.wav')) await sounds.delete(url);
   await self.clients.claim();
 }
 

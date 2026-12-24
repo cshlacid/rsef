@@ -64,5 +64,5 @@ for (const { list, word, takes } of jobs)
       if (t) { t.source = t.url; t.url = `audio/${name}`; write(list, now); }
       if (++done % 10 === 0) log(done, 'files');
     }
-log('finished:', done, 'files; failed:', failed.join(' ') || 'none');
+log('finished:', done, 'files; failed:', failed.join(' ') || 'none', '– next: python tools/shrink.py, npm run offline');
 process.exitCode = failed.length ? 1 : 0;

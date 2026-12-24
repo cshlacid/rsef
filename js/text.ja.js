@@ -222,7 +222,7 @@ export const T = {
 
   voices: {
     title: '声', intro: '単語の音声は、ボランティアが録音し、Wikimedia Commonsで公開しているものです。単語を押すと、もとのページが開きます。',
-    converted: '。OggファイルをMP3に変換したほかは、変更していません。',
+    converted: '。ファイルをMP3に変換したほかは、変更していません。',
     lettering: '書体', letteringText: '看板のページの書体は、SIL Open Font Licenseで公開されている無料のものです：',
   },
 

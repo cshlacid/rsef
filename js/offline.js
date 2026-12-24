@@ -76,9 +76,10 @@ let redraw = () => {};
 export function offlineBox() {
   if (!on()) return null;
   const all = soundsOf(Object.keys(WORDS)), text = h('p', { role: 'status' }), bar = h('progress', { max: all.length, 'aria-label': T.offline.title });
-  const button = h('button'), box = h('section', { className: 'offline rule' }, h('h2', {}, T.offline.title), text, bar, button);
+  const button = h('button'), box = h('section', { className: 'offline rule', hidden: '' }, h('h2', {}, T.offline.title), text, bar, button);
   const draw = async () => {
     const left = saving ? saving.left : (await missing(all).catch(() => all)).length;
+    box.hidden = false; // once it is known what is stored
     bar.hidden = !saving;
     bar.value = all.length - left;
     text.textContent = saving ? T.offline.saving(all.length - left, all.length)

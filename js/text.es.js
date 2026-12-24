@@ -223,7 +223,7 @@ export const T = {
 
   voices: {
     title: 'Voces', intro: 'Cada palabra la grabó una persona voluntaria y la compartió en Wikimedia Commons. Toca una palabra para ver su página original.',
-    converted: '. Los archivos Ogg se convirtieron a MP3; por lo demás, sin cambios.',
+    converted: '. Los archivos se convirtieron a MP3; por lo demás, sin cambios.',
     lettering: 'Tipos de letra', letteringText: 'Los tipos de letra de la página Letreros son libres, con la licencia SIL Open Font License: ',
   },
 

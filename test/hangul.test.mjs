@@ -109,6 +109,10 @@ test('progress saved before the combined vowels became two lessons is moved alon
   assert.deepEqual(renumber({ done: { 3: 100 }, cards: {} }, 12).done, { 3: 100 });
 });
 
+test('no recording is left uncompressed (if one is: python tools/shrink.py)', () => {
+  assert.deepEqual(Object.values(RECORDINGS).flat().map((t) => t.url).filter((u) => u.startsWith('audio/') && !u.endsWith('.mp3')), []);
+});
+
 test('the offline copy lists every file as it is now (if not: npm run offline)', () => {
   const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
   const megabytes = (text) => text.match(/\d+(?=[,\s}])/g).map(Number);

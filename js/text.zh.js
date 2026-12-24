@@ -222,7 +222,7 @@ export const T = {
 
   voices: {
     title: '录音', intro: '每个词都由志愿者录制，发布在 Wikimedia Commons。点单词可以打开原始页面。',
-    converted: '。Ogg 文件转换成了 MP3，其他没有改动。',
+    converted: '。文件转换成了 MP3，其他没有改动。',
     lettering: '字体', letteringText: '招牌页面使用的字体都是免费字体，采用 SIL Open Font License：',
   },
 

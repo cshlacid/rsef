@@ -19,7 +19,7 @@ export const RECORDINGS = {
  ],
  "교수": [
   {
-   "url": "audio/ad50-c218.wav",
+   "url": "audio/ad50-c218.mp3",
    "by": "HappyMidnight",
    "license": "CC BY-SA 4.0",
    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a7/LL-Q9176_%28kor%29-HappyMidnight-%EA%B5%90%EC%88%98.wav"
@@ -27,7 +27,7 @@ export const RECORDINGS = {
  ],
  "도끼": [
   {
-   "url": "audio/b3c4-b07c.wav",
+   "url": "audio/b3c4-b07c.mp3",
    "by": "CHK2605",
    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q9176_%28kor%29-CHK2605-%EB%8F%84%EB%81%BC.wav"
   }
@@ -58,7 +58,7 @@ export const RECORDINGS = {
  ],
  "그림": [
   {
-   "url": "audio/adf8-b9bc.wav",
+   "url": "audio/adf8-b9bc.mp3",
    "by": "HappyMidnight",
    "license": "CC BY-SA 4.0",
    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q9176_%28kor%29-HappyMidnight-%EA%B7%B8%EB%A6%BC.wav"
@@ -66,21 +66,21 @@ export const RECORDINGS = {
  ],
  "삼": [
   {
-   "url": "audio/c0bc.wav",
+   "url": "audio/c0bc.mp3",
    "by": "CHK2605",
    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/LL-Q9176_%28kor%29-CHK2605-%EC%82%BC.wav"
   }
  ],
  "기린": [
   {
-   "url": "audio/ae30-b9b0.wav",
+   "url": "audio/ae30-b9b0.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/0/04/LL-Q9176_%28kor%29-Jeebeen_%28%ED%98%B8%EB%A1%9C%EC%A1%B0%29-%EA%B8%B0%EB%A6%B0.wav"
   }
  ],
  "산소": [
   {
-   "url": "audio/c0b0-c18c.wav",
+   "url": "audio/c0b0-c18c.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d8/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%B0%EC%86%8C.wav"
   }
@@ -95,7 +95,7 @@ export const RECORDINGS = {
  ],
  "인도": [
   {
-   "url": "audio/c778-b3c4.wav",
+   "url": "audio/c778-b3c4.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/6/66/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B8%EB%8F%84.wav"
   }
@@ -110,7 +110,7 @@ export const RECORDINGS = {
  ],
  "지방": [
   {
-   "url": "audio/c9c0-bc29.wav",
+   "url": "audio/c9c0-bc29.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/9/99/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A7%80%EB%B0%A9.wav"
   },
@@ -131,7 +131,7 @@ export const RECORDINGS = {
  ],
  "결과": [
   {
-   "url": "audio/acb0-acfc.wav",
+   "url": "audio/acb0-acfc.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B2%B0%EA%B3%BC.wav"
   },
@@ -152,7 +152,7 @@ export const RECORDINGS = {
  ],
  "구조": [
   {
-   "url": "audio/ad6c-c870.wav",
+   "url": "audio/ad6c-c870.mp3",
    "by": "HappyMidnight",
    "license": "CC BY-SA 4.0",
    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q9176_%28kor%29-HappyMidnight-%EA%B5%AC%EC%A1%B0.wav"
@@ -200,21 +200,21 @@ export const RECORDINGS = {
  ],
  "전기": [
   {
-   "url": "audio/c804-ae30.wav",
+   "url": "audio/c804-ae30.mp3",
    "by": "CHK2605",
    "source": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q9176_%28kor%29-CHK2605-%EC%A0%84%EA%B8%B0.wav"
   }
  ],
  "지진": [
   {
-   "url": "audio/c9c0-c9c4.wav",
+   "url": "audio/c9c0-c9c4.mp3",
    "by": "CHK2605",
    "source": "https://upload.wikimedia.org/wikipedia/commons/4/49/LL-Q9176_%28kor%29-CHK2605-%EC%A7%80%EC%A7%84.wav"
   }
  ],
  "심장": [
   {
-   "url": "audio/c2ec-c7a5.wav",
+   "url": "audio/c2ec-c7a5.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/1/19/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%8B%AC%EC%9E%A5.wav"
   }
@@ -229,7 +229,7 @@ export const RECORDINGS = {
  ],
  "사전": [
   {
-   "url": "audio/c0ac-c804.wav",
+   "url": "audio/c0ac-c804.mp3",
    "by": "호로조",
    "source": "https://upload.wikimedia.org/wikipedia/commons/e/ea/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%82%AC%EC%A0%84.wav"
   }
