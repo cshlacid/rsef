@@ -27,15 +27,38 @@
 <link rel="apple-touch-icon" href="../../images/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../../css/style.css">
+<link rel="modulepreload" fetchpriority="low" href="../../js/paper.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/analytics.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/course.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/lessons.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/make-course.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/hangul.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/shuffle.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/words.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/text.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/ui.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/audio.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.extra.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.ja.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.zh.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/languages.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/offline.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/sizes.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/name.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/names.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/store.js">
 </head>
 <body>
 <header><a id="brand" href="../" aria-label="rsef, inicio"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
 <nav id="menu" aria-label="Principal"><a href="../#lessons">Lecciones</a><a href="../#how">Reglas</a><a href="../#letters">Letras</a><a href="../#practice" aria-current="true">Práctica</a><a href="../#signs">Letreros</a></nav>
-<details id="languages"><summary aria-label="Idiomas: Español">Español</summary><div><a href="../../name/" lang="en" hreflang="en">English</a><a href="../../es/name/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../ja/name/" lang="ja" hreflang="ja">日本語</a><a href="../../zh/name/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
+<details id="languages"><summary aria-label="Idiomas: Español"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>Español</summary><div><a href="../../name/" lang="en" hreflang="en">English</a><a href="../../es/name/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../ja/name/" lang="ja" hreflang="ja">日本語</a><a href="../../zh/name/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
 <main id="app" class="name" data-page="name">
 <h1>Tu nombre en hangul</h1>
 <p>El coreano escribe los nombres extranjeros según suenan. Escribe el tuyo y verás sus bloques y las letras que hay dentro.</p>
-<div id="ask" hidden>
+<noscript><style>#ask { display: none; }</style></noscript>
+<div id="ask">
 <div class="link-row"><label for="name">Tu nombre</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Sofía García"><p class="muted">Nombre, apellido o los dos, con tildes o sin ellas.</p></div>
 <div id="my-name" class="my-name" aria-live="polite"></div>
 <p class="muted">Seguimos las reglas oficiales coreanas para el español. Los nombres de otros idiomas suenan distinto y se escriben de otra manera. Además, cada persona elige cómo escribir el suyo, así que puedes encontrar otras versiones.</p>

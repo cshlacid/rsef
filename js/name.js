@@ -43,7 +43,6 @@ const card = (block) => h('li', {}, ko(block, 'big'), ko(split(block).filter(Boo
 
 export async function startNames() {
   const input = document.getElementById('name'), result = document.getElementById('my-name');
-  document.getElementById('ask').hidden = false; // the box is of no use without this code
   const convert = await ready();
   const draw = () => {
     if (!input.value.trim()) return result.replaceChildren();

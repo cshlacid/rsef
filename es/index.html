@@ -29,9 +29,51 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="../css/style.css">
+<!-- written by npm run pages, like the header and the list below -->
+<link rel="modulepreload" fetchpriority="low" href="../js/app.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/course.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/lessons.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/make-course.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/hangul.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/shuffle.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/words.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/text.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/audio.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.extra.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.ja.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.zh.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/ui.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/steps.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/pitch.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/faces.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/strokes.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/plan.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/letters.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/typing.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/how.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/signs.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/credits.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/brand.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/languages.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/analytics.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/feedback.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/store.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/keyboard.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/speak.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recorder.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/voice.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/speed.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/offline.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/sizes.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/carry.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/pack.js">
 </head>
 <body>
-<header><nav id="menu" aria-label="Principal"></nav></header>
+<header><a id="brand" href="#lessons" aria-label="rsef, inicio"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="Principal"><a href="#lessons" aria-current="true">Lecciones</a><a href="#how">Reglas</a><a href="#letters">Letras</a><a href="#practice">Práctica</a><a href="#signs">Letreros</a></nav>
+<details id="languages"><summary aria-label="Idiomas: Español"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>Español</summary><div><a href="../" lang="en" hreflang="en">English</a><a href="../es/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
 <main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
 <script>
 // Only a newcomer to the start page sees this first look. For anyone else another page is about to appear here.

@@ -329,6 +329,9 @@ const PAGES = {
 };
 
 history.scrollRestoration = 'manual'; // every page starts at the top
+// The page comes with a header, so that nothing moves when the working one takes its place.
+document.getElementById('brand')?.remove();
+document.getElementById('languages')?.remove();
 const brand = brandLink();
 document.getElementById('menu').before(brand);
 const languages = languageMenu();

@@ -27,15 +27,39 @@
 <link rel="apple-touch-icon" href="../images/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="modulepreload" fetchpriority="low" href="../js/paper.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/analytics.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/course.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/lessons.en.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/make-course.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/hangul.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/shuffle.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/words.en.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/text.en.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/ui.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/audio.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.extra.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.ja.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/recordings.zh.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/languages.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/offline.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/sizes.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/name.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/names.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/store.js">
+<link rel="modulepreload" fetchpriority="low" href="../js/names.en.js">
 </head>
 <body>
 <header><a id="brand" href="../" aria-label="rsef, home"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
 <nav id="menu" aria-label="Main"><a href="../#lessons">Lessons</a><a href="../#how">How it works</a><a href="../#letters">Letters</a><a href="../#practice" aria-current="true">Practice</a><a href="../#signs">Signs</a></nav>
-<details id="languages"><summary aria-label="Languages: English">English</summary><div><a href="../name/" lang="en" hreflang="en" aria-current="true">English</a><a href="../es/name/" lang="es" hreflang="es">Español</a><a href="../ja/name/" lang="ja" hreflang="ja">日本語</a><a href="../zh/name/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
+<details id="languages"><summary aria-label="Languages: English"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>English</summary><div><a href="../name/" lang="en" hreflang="en" aria-current="true">English</a><a href="../es/name/" lang="es" hreflang="es">Español</a><a href="../ja/name/" lang="ja" hreflang="ja">日本語</a><a href="../zh/name/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
 <main id="app" class="name" data-page="name">
 <h1>Your name in Hangul</h1>
 <p>Korean writes names from other languages by their sound. Type yours to see its blocks and the letters inside them.</p>
-<div id="ask" hidden>
+<noscript><style>#ask { display: none; }</style></noscript>
+<div id="ask">
 <div class="link-row"><label for="name">Your name</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Emma Johnson"><p class="muted">First name, last name or both, in English spelling.</p></div>
 <div id="my-name" class="my-name" aria-live="polite"></div>
 <p class="muted">The spelling that follows the official Korean rules comes first. People choose how to write their own names, so you may meet other versions.</p>

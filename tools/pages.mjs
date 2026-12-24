@@ -9,6 +9,7 @@ import { numberAt, STROKES } from '../js/strokes.js';
 import { chinese, english, japanese, readingsFrom, spanish } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
 import { READINGS } from '../js/pinyin.js';
+import { globe } from '../js/languages.js';
 import { nameOf } from '../js/typing.js';
 import { COMMON } from './common-names.mjs';
 
@@ -118,6 +119,23 @@ const CONSONANTS = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', VOWELS = 'ㅏ�
 /** A recorded word that shows the letter well: it starts with it if possible, and sounds the way it is written. */
 export const exampleOf = (j, wordsWith) => wordsWith(j).find((w) => !w.said && RECORDINGS[w.ko]?.length && !UNCLEAR_START.has(w.ko));
 
+/** Every file a script needs, in the edition of a language, so that the browser can fetch them all at once. */
+export function modulesOf(entry, lang, seen = new Set()) {
+  if (seen.has(entry)) return seen;
+  seen.add(entry);
+  const code = fs.readFileSync(new URL(`js/${entry}`, root), 'utf8');
+  for (const [, file] of code.matchAll(/^(?:import|export)\b[^;]*?from '\.\/([^']+)'/gm)) modulesOf(file, lang, seen);
+  if (entry === 'course.js') for (const file of [`lessons.${lang}.js`, `text.${lang}.js`]) modulesOf(file, lang, seen);
+  return seen;
+}
+/** At low priority: the styles, and with them the first thing to read, come before the code. */
+const preload = (files, up) => [...files].map((f) => `<link rel="modulepreload" fetchpriority="low" href="${up}js/${f}">`).join('\n');
+
+/** The header. `home` is the way to the start page and `other(path)` the way to the same page of another edition. */
+const header = (lang, T, home, here, other) => `<header><a id="brand" href="${home || '#lessons'}" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
+<nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([entry, label]) => `<a href="${home}#${entry}"${entry === here ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
+<details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}"><span class="globe">${globe}</span>${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${other(path)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>`;
+
 /** A whole page around the content of <main>. `page` is its folder. */
 function frame(lang, T, page, { title, description }, main, here = 'letters') {
   const [dir, , tag] = EDITIONS[lang], up = dir ? '../../' : '../', url = (l) => `${SITE}${EDITIONS[l][0]}${page}/`;
@@ -147,11 +165,10 @@ ${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="
 <link rel="apple-touch-icon" href="${up}images/icon-180.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="${up}css/style.css">
+${preload(page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : [])]) : modulesOf('paper.js', lang), up)}
 </head>
 <body>
-<header><a id="brand" href="../" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
-<nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([entry, label]) => `<a href="../#${entry}"${entry === here ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
-<details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}">${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${up}${path}${page}/" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>
+${header(lang, T, '../', here, (path) => `${up}${path}${page}/`)}
 <main id="app" class="${page}" data-page="${page}">
 ${main}
 <footer><p>rsef.net · <a href="../#credits">${esc(T.lessons.sources)}</a></p></footer>
@@ -272,7 +289,8 @@ function names(lang, course, T) {
   if (lang === 'ja' || lang === 'zh') lists.reverse(); // the surname comes first there
   return frame(lang, T, 'name', my, `<h1>${text(T.name.title)}</h1>
 <p>${text(T.name.intro)}</p>
-<div id="ask" hidden>
+<noscript><style>#ask { display: none; }</style></noscript>
+<div id="ask">
 <div class="link-row"><label for="name">${esc(T.name.label)}</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="${esc(T.name.example)}"><p class="muted">${esc(T.name.how)}</p></div>
 <div id="my-name" class="my-name" aria-live="polite"></div>
 <p class="muted">${text(T.name.rules)}</p>
@@ -324,7 +342,11 @@ export async function pages() {
     out[`${dir}write/index.html`] = write(lang, course, T);
     out[`${dir}name/index.html`] = names(lang, course, T);
     const html = fs.readFileSync(new URL(`${dir}index.html`, root), 'utf8').replaceAll('\r\n', '\n');
-    out[`${dir}index.html`] = html.replace(/(<main id="app"[^>]*>)(?:<!-- from here[\s\S]*?<!-- to here -->)?/, (_, main) => main + start(lang, course, T));
+    const up = dir ? '../' : '';
+    out[`${dir}index.html`] = html
+      .replace(/(css\/style\.css">\n)[\s\S]*?<\/head>/, (_, css) => `${css}<!-- written by npm run pages, like the header and the list below -->\n${preload(modulesOf('app.js', lang), up)}\n</head>`)
+      .replace(/<header>[\s\S]*?<\/header>/, () => header(lang, T, '', 'lessons', (path) => up + path || './'))
+      .replace(/(<main id="app"[^>]*>)(?:<!-- from here[\s\S]*?<!-- to here -->)?/, (_, main) => main + start(lang, course, T));
   }
   return out;
 }

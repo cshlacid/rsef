@@ -9,7 +9,7 @@ import { combine, renumber } from '../js/store.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
 import { COMMON } from '../tools/common-names.mjs';
-import { EDITIONS, exampleOf, pages, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
+import { EDITIONS, exampleOf, modulesOf, pages, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { chinese, english, japanese, listFrom, readingsFrom, spanish } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
@@ -215,6 +215,15 @@ for (const [lang, [dir]] of Object.entries(EDITIONS))
     }
     assert.equal(html.match(/<li>/g).length, COMMON[lang].flat().length);
     assert.ok(html.includes('id="my-name"'));
+  });
+
+for (const [lang, [dir]] of Object.entries(EDITIONS))
+  test(`${lang}: the start page asks for all its code at once, and for nothing else`, () => {
+    const html = fs.readFileSync(new URL(`../${dir}index.html`, import.meta.url), 'utf8');
+    const listed = [...html.matchAll(/rel="modulepreload" fetchpriority="low" href="(?:\.\.\/)?js\/([^"]+)"/g)].map((m) => m[1]);
+    for (const f of ['app.js', 'course.js', 'audio.js', `lessons.${lang}.js`, `words.${lang}.js`, `text.${lang}.js`]) assert.ok(listed.includes(f), f);
+    for (const other of Object.keys(EDITIONS).filter((l) => l !== lang)) assert.ok(!listed.includes(`lessons.${other}.js`), other);
+    assert.deepEqual([...modulesOf('app.js', lang)], listed);
   });
 
 test('no recording is left uncompressed (if one is: python tools/shrink.py)', () => {
