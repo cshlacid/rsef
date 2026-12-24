@@ -150,10 +150,16 @@ const lessons = [
     sets: [['각', '갑'], ['박', '방'], ['몸', '못'], ['덜다', '털다', '떨다'], ['빨다', '팔다'], ['풀', '뿔']],
   },
   {
-    title: 'Dos vocales de un golpe', fresh: 'ㅘㅝㅟㅚㅙㅞㅢㅖ',
-    tip: 'Tú ya juntas vocales: «cuatro», «cuidado», «bueno». El coreano hace lo mismo y dibuja las dos letras juntas. ㅙ, ㅚ y ㅞ suenan todas «ue», así que no busques diferencias. (Falta una, ㅒ, «ie», tan rara que basta con aprenderla cuando aparezca.)',
-    words: [['귀', 'oreja'], ['쥐', 'ratón'], ['뇌', 'cerebro'], ['월', 'mes'], ['예', 'sí (formal)'], ['사과', 'manzana; disculpa'], ['과일', 'fruta'], ['의사', 'médico'], ['돼지', 'cerdo'], ['시계', 'reloj'], ['영화', 'película'], ['병원', 'hospital'], ['스위스', 'Suiza', true], ['쿠웨이트', 'Kuwait', true]],
-    sets: [['뛰다', '튀다'], ['깨다', '캐다']],
+    title: 'Dos vocales de un golpe', fresh: 'ㅘㅝㅟㅢ',
+    tip: 'Tú ya juntas vocales: «cuatro», «cuidado». El coreano hace lo mismo y dibuja las dos letras juntas: ㅗ + ㅏ es ㅘ, «ua», y ㅜ + ㅣ es ㅟ, «ui». ㅢ es distinta: los labios siguen estirados mientras pasas de ㅡ a ㅣ.',
+    words: [['귀', 'oreja'], ['쥐', 'ratón'], ['월', 'mes'], ['사과', 'manzana; disculpa'], ['과일', 'fruta'], ['가위', 'tijeras'], ['의사', 'médico'], ['의자', 'silla'], ['영화', 'película'], ['병원', 'hospital'], ['화산', 'volcán'], ['스위스', 'Suiza', true]],
+    sets: [['뛰다', '튀다'], ['거리', '구리']],
+  },
+  {
+    title: 'Tres letras, un solo sonido', fresh: 'ㅚㅙㅞㅖ',
+    tip: 'ㅚ, ㅙ y ㅞ suenan casi siempre igual: «ue», como en «bueno». Los propios coreanos no las distinguen de oído, así que hay que aprender cómo se escribe cada palabra, igual que tú con la b y la v. ㅖ es ㅔ con una raya corta más: «ie», como en «bien». (Falta una, ㅒ, también «ie», tan rara que basta con aprenderla cuando aparezca.)',
+    words: [['뇌', 'cerebro'], ['왜', 'por qué'], ['예', 'sí (formal)'], ['돼지', 'cerdo'], ['시계', 'reloj'], ['외우다', 'memorizar'], ['계란', 'huevo'], ['계절', 'estación del año'], ['쿠웨이트', 'Kuwait', true], ['노르웨이', 'Noruega', true]],
+    sets: [['깨다', '캐다'], ['모르다', '무르다']],
   },
   {
     title: 'Letras que cambian de bloque', fresh: '', linking: true, sample: '음악 → 으막',

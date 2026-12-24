@@ -14,18 +14,18 @@ export const EXTRA_WORDS = [
   ['고릴라', 'gorilla', true], ['캥거루', 'kangaroo', true],
   // food
   ['감자', 'potato'], ['당근', 'carrot'], ['양파', 'onion'], ['양배추', 'cabbage'], ['마늘', 'garlic'], ['호박', 'pumpkin'], ['콩', 'bean'],
-  ['딸기', 'strawberry'], ['수박', 'watermelon'], ['계란', 'egg'], ['과자', 'snack'], ['꿀', 'honey'], ['설탕', 'sugar'], ['소금', 'salt'],
+  ['딸기', 'strawberry'], ['수박', 'watermelon'], ['꿀', 'honey'], ['설탕', 'sugar'], ['소금', 'salt'],
   ['기름', 'oil'], ['귀리', 'oats'], ['보리', 'barley'], ['음식', 'food'],
   ['버터', 'butter', true], ['코코넛', 'coconut', true], ['아보카도', 'avocado', true], ['요구르트', 'yogurt', true],
   // nature and time
-  ['봄', 'spring (season)'], ['여름', 'summer'], ['가을', 'autumn'], ['겨울', 'winter'], ['계절', 'season'], ['날씨', 'weather'], ['바람', 'wind'],
+  ['봄', 'spring (season)'], ['여름', 'summer'], ['가을', 'autumn'], ['겨울', 'winter'], ['날씨', 'weather'], ['바람', 'wind'],
   ['구름', 'cloud'], ['무지개', 'rainbow'], ['태양', 'the Sun'], ['빛', 'light'], ['섬', 'island'], ['호수', 'lake'], ['모래', 'sand'],
-  ['풀', 'grass'], ['장미', 'rose'], ['화산', 'volcano'], ['행성', 'planet'], ['금', 'gold'], ['은', 'silver'], ['철', 'iron'],
+  ['풀', 'grass'], ['장미', 'rose'], ['행성', 'planet'], ['금', 'gold'], ['은', 'silver'], ['철', 'iron'],
   ['내일', 'tomorrow'], ['매일', 'every day'], ['저녁', 'evening'], ['생일', 'birthday'], ['언제', 'when'], ['그때', 'at that time'], ['항상', 'always'],
   ['사월', 'April'], ['구월', 'September'], ['토요일', 'Saturday'],
   // things and places
-  ['의자', 'chair'], ['의미', 'meaning'], ['왜', 'why'],
-  ['가방', 'bag'], ['가위', 'scissors'], ['거울', 'mirror'], ['공책', 'notebook'], ['연필', 'pencil'], ['종이', 'paper'], ['편지', 'letter (mail)'],
+  ['의미', 'meaning'],
+  ['가방', 'bag'], ['거울', 'mirror'], ['공책', 'notebook'], ['연필', 'pencil'], ['종이', 'paper'], ['편지', 'letter (mail)'],
   ['우산', 'umbrella'], ['양말', 'socks'], ['바퀴', 'wheel'], ['비누', 'soap'], ['침대', 'bed'], ['창문', 'window'], ['칼', 'knife'], ['초', 'candle; second'],
   ['자동차', 'car'], ['비행기', 'airplane'], ['도서관', 'library'], ['마을', 'village'], ['남쪽', 'south'], ['저기', 'over there'],
   ['공항', 'airport'],
@@ -42,13 +42,13 @@ export const EXTRA_WORDS = [
   ['하다', 'to do'], ['오다', 'to come'], ['크다', 'to be big'], ['쓰다', 'to write; to be bitter'], ['타다', 'to ride; to burn'], ['뛰다', 'to run; to jump'],
   ['쉬다', 'to rest'], ['뜨다', 'to float'], ['서다', 'to stand'], ['살다', 'to live'], ['놀다', 'to play'], ['울다', 'to cry'], ['깨다', 'to wake up; to break'],
   ['끌다', 'to pull'], ['떨다', 'to tremble'], ['빨다', 'to wash (clothes)'], ['튀다', 'to bounce'], ['그리다', 'to draw'], ['마시다', 'to drink'],
-  ['고치다', 'to fix'], ['다치다', 'to get hurt'], ['싸우다', 'to fight'], ['찌르다', 'to poke'], ['따르다', 'to follow; to pour'], ['외우다', 'to memorise'],
+  ['고치다', 'to fix'], ['다치다', 'to get hurt'], ['싸우다', 'to fight'], ['찌르다', 'to poke'], ['따르다', 'to follow; to pour'],
   ['배우다', 'to learn'], ['도와주다', 'to help'], ['나빠지다', 'to get worse'], ['기뻐하다', 'to be glad'], ['청소하다', 'to clean'], ['사랑하다', 'to love'],
   // countries
   ['미국', 'the USA'], ['영국', 'the UK'], ['중국', 'China'], ['일본', 'Japan'], ['태국', 'Thailand'], ['호주', 'Australia'],
   ['피지', 'Fiji', true], ['필리핀', 'the Philippines', true], ['알제리', 'Algeria', true], ['시리아', 'Syria', true], ['네덜란드', 'the Netherlands', true],
   ['네팔', 'Nepal', true], ['칠레', 'Chile', true], ['프랑스', 'France', true], ['스페인', 'Spain', true], ['이탈리아', 'Italy', true], ['브라질', 'Brazil', true],
-  ['베트남', 'Vietnam', true], ['노르웨이', 'Norway', true], ['쿠웨이트', 'Kuwait', true], ['뉴질랜드', 'New Zealand', true], ['싱가포르', 'Singapore', true],
+  ['베트남', 'Vietnam', true], ['뉴질랜드', 'New Zealand', true], ['싱가포르', 'Singapore', true],
 ];
 
 // Words to listen to on the Letters page only. Their spelling and sound differ, or they use letters

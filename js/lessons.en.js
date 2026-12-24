@@ -133,10 +133,16 @@ const lessons = [
     sets: [['풀', '뿔'], ['덜다', '털다', '떨다'], ['빨다', '팔다'], ['가다', '까다'], ['자다', '짜다'], ['갈다', '깔다']],
   },
   {
-    title: 'Vowels that combine', fresh: 'ㅘㅝㅟㅚㅙㅞㅢㅖ',
-    tip: 'Nothing new to memorise: each one is two vowels you know, said quickly. ㅙ, ㅚ and ㅞ usually sound the same, so don’t strain to tell them apart. (A last one, ㅒ “ye”, is rare enough to learn when you meet it.)',
-    words: [['귀', 'ear'], ['쥐', 'mouse'], ['뇌', 'brain'], ['월', 'month'], ['예', 'yes'], ['사과', 'apple; apology'], ['과일', 'fruit'], ['의사', 'doctor'], ['돼지', 'pig'], ['시계', 'clock'], ['병원', 'hospital'], ['스웨덴', 'Sweden', true]],
-    sets: [['깨다', '캐다'], ['뛰다', '튀다']],
+    title: 'Two vowels in one go', fresh: 'ㅘㅝㅟㅢ',
+    tip: 'Nothing new to memorise: each one is two vowels you know, said quickly. ㅗ + ㅏ is ㅘ, “wa”. ㅜ + ㅣ is ㅟ, “wee”. ㅢ is the odd one: your lips stay flat while you slide from ㅡ to ㅣ.',
+    words: [['귀', 'ear'], ['쥐', 'mouse'], ['월', 'month'], ['사과', 'apple; apology'], ['과일', 'fruit'], ['과자', 'snack'], ['가위', 'scissors'], ['의사', 'doctor'], ['의자', 'chair'], ['병원', 'hospital'], ['화산', 'volcano']],
+    sets: [['뛰다', '튀다'], ['거리', '구리']],
+  },
+  {
+    title: 'Three spellings, one sound', fresh: 'ㅚㅙㅞㅖ',
+    tip: 'ㅚ, ㅙ and ㅞ usually all sound like the “we” in “wet”. Koreans don’t hear a difference either, so you learn which one a word takes, as with “see” and “sea”. ㅖ is ㅔ with one more short line: “ye”. (A last one, ㅒ, also “ye”, is rare enough to learn when you meet it.)',
+    words: [['뇌', 'brain'], ['왜', 'why'], ['예', 'yes'], ['돼지', 'pig'], ['시계', 'clock'], ['외우다', 'to memorise'], ['계란', 'egg'], ['계절', 'season'], ['스웨덴', 'Sweden', true], ['쿠웨이트', 'Kuwait', true], ['노르웨이', 'Norway', true]],
+    sets: [['깨다', '캐다'], ['이르다', '이루다']],
   },
   {
     title: 'When letters slide over', fresh: '', linking: true, sample: '음악 → 으막',

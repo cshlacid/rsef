@@ -13,16 +13,16 @@ export const EXTRA_WORDS = [
   ['잠자리', 'libélula'], ['코뿔소', 'rinoceronte'], ['염소', 'cabra'], ['고릴라', 'gorila', true],
   // comida
   ['감자', 'patata, papa'], ['당근', 'zanahoria'], ['양파', 'cebolla'], ['마늘', 'ajo'], ['호박', 'calabaza'], ['콩', 'legumbre; soja'], ['딸기', 'fresa'],
-  ['계란', 'huevo'], ['과자', 'galleta, aperitivo'], ['꿀', 'miel'], ['설탕', 'azúcar'], ['소금', 'sal'], ['기름', 'aceite'], ['보리', 'cebada'], ['음식', 'comida'],
+  ['과자', 'galleta, aperitivo'], ['꿀', 'miel'], ['설탕', 'azúcar'], ['소금', 'sal'], ['기름', 'aceite'], ['보리', 'cebada'], ['음식', 'comida'],
   ['포도주', 'vino'], ['살구', 'albaricoque'], ['오렌지', 'naranja'], ['치즈', 'queso'], ['버터', 'mantequilla'], ['코코넛', 'coco'], ['아이스크림', 'helado'],
   // naturaleza y tiempo
-  ['여름', 'verano'], ['가을', 'otoño'], ['겨울', 'invierno'], ['계절', 'estación del año'], ['날씨', 'tiempo (clima)'], ['바람', 'viento'], ['구름', 'nube'],
+  ['여름', 'verano'], ['가을', 'otoño'], ['겨울', 'invierno'], ['날씨', 'tiempo (clima)'], ['바람', 'viento'], ['구름', 'nube'],
   ['하늘', 'cielo'], ['무지개', 'arcoíris'], ['태양', 'el Sol'], ['섬', 'isla'], ['호수', 'lago'], ['모래', 'arena'], ['풀', 'hierba'], ['장미', 'rosa'],
-  ['화산', 'volcán'], ['행성', 'planeta'], ['금', 'oro'], ['은', 'plata'], ['철', 'hierro'], ['불', 'fuego'],
+  ['행성', 'planeta'], ['금', 'oro'], ['은', 'plata'], ['철', 'hierro'], ['불', 'fuego'],
   ['내일', 'mañana (el día siguiente)'], ['매일', 'cada día'], ['오늘', 'hoy'], ['지금', 'ahora'], ['시간', 'hora; tiempo'], ['아침', 'mañana (parte del día)'], ['저녁', 'tarde-noche'], ['생일', 'cumpleaños'], ['언제', 'cuándo'],
   ['그때', 'entonces'], ['항상', 'siempre'], ['사월', 'abril'], ['오월', 'mayo'], ['구월', 'septiembre'], ['토요일', 'sábado'],
   // cosas y lugares
-  ['의자', 'silla'], ['의미', 'significado'], ['왜', 'por qué'], ['가방', 'bolso, mochila'], ['가위', 'tijeras'], ['거울', 'espejo'], ['공책', 'cuaderno'], ['연필', 'lápiz'],
+  ['의미', 'significado'], ['가방', 'bolso, mochila'], ['거울', 'espejo'], ['공책', 'cuaderno'], ['연필', 'lápiz'],
   ['편지', 'carta'], ['우산', 'paraguas'], ['양말', 'calcetines'], ['바퀴', 'rueda'], ['침대', 'cama'], ['칼', 'cuchillo'], ['자동차', 'coche, carro'], ['비행기', 'avión'],
   ['도서관', 'biblioteca'], ['마을', 'pueblo'], ['남쪽', 'sur'], ['저기', 'allí'], ['포크', 'tenedor'], ['거실', 'sala de estar'],
   ['기타', 'guitarra', true], ['바이올린', 'violín', true], ['컴퓨터', 'computadora, ordenador', true], ['프로그램', 'programa', true], ['라디오', 'radio', true],
@@ -39,9 +39,9 @@ export const EXTRA_WORDS = [
   // verbos y adjetivos, en la forma del diccionario
   ['하다', 'hacer'], ['오다', 'venir'], ['보다', 'ver, mirar'], ['주다', 'dar'], ['크다', 'ser grande'], ['쉬다', 'descansar'], ['살다', 'vivir'], ['놀다', 'jugar, divertirse'],
   ['그리다', 'dibujar'], ['마시다', 'beber'], ['기다리다', 'esperar'], ['다니다', 'ir con frecuencia'], ['지나다', 'pasar'], ['배우다', 'aprender'], ['가르치다', 'enseñar'],
-  ['도와주다', 'ayudar'], ['외우다', 'memorizar'], ['노래하다', 'cantar'], ['사랑하다', 'amar'], ['청소하다', 'limpiar'], ['열다', 'abrir'], ['달리다', 'correr'],
+  ['도와주다', 'ayudar'], ['노래하다', 'cantar'], ['사랑하다', 'amar'], ['청소하다', 'limpiar'], ['열다', 'abrir'], ['달리다', 'correr'],
   // países
-  ['미국', 'Estados Unidos'], ['영국', 'Reino Unido'], ['중국', 'China'], ['일본', 'Japón'], ['호주', 'Australia'], ['노르웨이', 'Noruega', true], ['스페인', 'España'],
+  ['미국', 'Estados Unidos'], ['영국', 'Reino Unido'], ['중국', 'China'], ['일본', 'Japón'], ['호주', 'Australia'], ['스페인', 'España'],
   ['칠레', 'Chile', true], ['아르헨티나', 'Argentina', true], ['온두라스', 'Honduras', true], ['에스파냐', 'España (como se dice en español)', true], ['프랑스', 'Francia', true],
   ['이탈리아', 'Italia', true], ['브라질', 'Brasil', true], ['포르투갈', 'Portugal', true], ['필리핀', 'Filipinas', true], ['베트남', 'Vietnam', true], ['알제리', 'Argelia', true],
   ['오스트리아', 'Austria', true], ['우크라이나', 'Ucrania', true], ['아르메니아', 'Armenia', true], ['니제르', 'Níger', true], ['인도네시아', 'Indonesia', true], ['에스토니아', 'Estonia', true],

@@ -95,39 +95,45 @@ export const RECORDINGS = {
  ],
  "인도": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B8%EB%8F%84.wav",
-   "by": "호로조"
+   "url": "audio/c778-b3c4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/66/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B8%EB%8F%84.wav"
   }
  ],
  "운동": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/Ko-%EC%9A%B4%EB%8F%99.ogg/Ko-%EC%9A%B4%EB%8F%99.ogg.mp3",
+   "url": "audio/c6b4-b3d9.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/Ko-%EC%9A%B4%EB%8F%99.ogg/Ko-%EC%9A%B4%EB%8F%99.ogg.mp3"
   }
  ],
  "지방": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A7%80%EB%B0%A9.wav",
-   "by": "호로조"
+   "url": "audio/c9c0-bc29.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/99/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A7%80%EB%B0%A9.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/Ko-%EC%A7%80%EB%B0%A9.ogg/Ko-%EC%A7%80%EB%B0%A9.ogg.mp3",
+   "url": "audio/c9c0-bc29_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/Ko-%EC%A7%80%EB%B0%A9.ogg/Ko-%EC%A7%80%EB%B0%A9.ogg.mp3"
   }
  ],
  "말": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a6/Ko-%EB%A7%90.ogg/Ko-%EB%A7%90.ogg.mp3",
+   "url": "audio/b9d0.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a6/Ko-%EB%A7%90.ogg/Ko-%EB%A7%90.ogg.mp3"
   }
  ],
  "결과": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B2%B0%EA%B3%BC.wav",
-   "by": "호로조"
+   "url": "audio/acb0-acfc.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B2%B0%EA%B3%BC.wav"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/Ko-%EA%B2%B0%EA%B3%BC.ogg/Ko-%EA%B2%B0%EA%B3%BC.ogg.mp3",

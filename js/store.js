@@ -1,16 +1,37 @@
 // Progress lives in this browser only.
-import { LANG } from './course.js';
+import { LANG, LESSONS } from './course.js';
 
 const KEY = `hangul-first.${LANG}.v1`; // each language edition has its own lessons
 const DAY = 86400000;
 const GAPS = [0, 1, 3, 7, 16, 35]; // days until a word returns, by box
 
+/** Until 2026-12-24 the combined vowels were one lesson, with this number. Now they are two. */
+const SPLIT = { en: 12, es: 14, ja: 10, zh: 10 };
+
+/** Progress saved before then: later lessons move up by one, and whoever did the old lesson has done both halves. */
+export function renumber(s, at) {
+  const now = (id) => (typeof id === 'number' && id >= at ? id + 1 : id);
+  const done = Object.fromEntries(Object.entries(s.done).map(([id, score]) => [now(+id), score]));
+  if (s.done[at] != null) done[at] = s.done[at];
+  const { open } = s;
+  return {
+    ...s, done, split: true,
+    ...(open && { open: {
+      ...open, ...(open.id && { id: now(open.id) }),
+      ...(open.choice && { choice: { ...open.choice, upTo: now(open.choice.upTo) } }),
+      steps: open.steps.map((x) => ({ ...x, show: x.show.map(now) })),
+      wrong: open.wrong.map((x) => x.map(now)),
+    } }),
+  };
+}
+
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s?.done && s?.cards) return s;
+    // A browser may still hold the old lessons for some minutes after an update: then leave everything as it is.
+    if (s?.done && s?.cards) return s.split || !LESSONS[SPLIT[LANG]].fresh.includes('ㅖ') ? s : renumber(s, SPLIT[LANG]);
   } catch {}
-  return { done: {}, cards: {} };
+  return { done: {}, cards: {}, split: true };
 }
 const state = load();
 const save = () => {

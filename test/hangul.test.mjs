@@ -5,6 +5,7 @@ import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, fi
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
+import { renumber } from '../js/store.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
@@ -92,6 +93,19 @@ test('every edition has its own feedback form, with the finished lessons filled 
   assert.equal(url.pathname, `/forms/d/e/${FORMS.ja}/viewform`);
   assert.ok([...url.searchParams.values()].includes('1, 2, 5 / 16'));
   assert.ok(formLink('en', [], 14).includes('0+%2F+14'));
+});
+
+test('progress saved before the combined vowels became two lessons is moved along', () => {
+  const old = {
+    done: { 1: 90, 12: 80, 13: 70 }, cards: { 나: { box: 1, due: 5 } }, mixed: { 'ㅓ/ㅗ': 3 },
+    open: { type: 'lesson', id: 14, step: 1, wrong: [['pick', '귀', 12]], steps: [{ show: ['tip', 14] }, { show: ['pick', '나', 1], retry: true }, { show: ['read', '나', true] }] },
+  };
+  const s = renumber(structuredClone(old), 12);
+  assert.deepEqual(s.done, { 1: 90, 12: 80, 13: 80, 14: 70 });
+  assert.deepEqual([s.cards, s.mixed, s.open.id, s.open.step], [old.cards, old.mixed, 15, 1]);
+  assert.deepEqual(s.open.steps, [{ show: ['tip', 15] }, { show: ['pick', '나', 1], retry: true }, { show: ['read', '나', true] }]);
+  assert.deepEqual(s.open.wrong, [['pick', '귀', 13]]);
+  assert.deepEqual(renumber({ done: { 3: 100 }, cards: {} }, 12).done, { 3: 100 });
 });
 
 test('every word comes out right when typed key by key', () => {
@@ -270,7 +284,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
       for (let i = 0; i < 20; i++) {
         const plan = lessonPlan(l, course);
         assert.deepEqual(JSON.parse(JSON.stringify(plan)), plan, 'can be saved');
-        assert.ok(plan.length >= 12 && plan.length <= 40, `${plan.length} steps`);
+        assert.ok(plan.length >= 12 && plan.length <= 31, `${plan.length} steps`);
         for (const step of plan) assert.ok(stillValid(step, WORDS), step.join(' '));
         plan.forEach(([kind, w], k) => {
           const before = plan[k - 1];
