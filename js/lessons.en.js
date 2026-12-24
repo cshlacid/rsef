@@ -5,6 +5,8 @@ import { EXTRA_WORDS, LISTEN_WORDS } from './words.en.js';
 //  - a word only uses letters already taught, and has a real recording
 //  - every new letter shows up in at least one word of its own lesson
 // Look-alike letters (ㅏ/ㅓ, ㅗ/ㅜ) are deliberately taught in different lessons.
+// `sets` are similar words compared side by side within the lesson. ㅓ/ㅗ comes back when bottoms are taught, and
+// ㄲ/ㅋ one lesson after ㄲ, so that each contrast is met more than once.
 // `loan: true` marks words an English speaker can recognise once they are read aloud.
 
 export const LETTERS = {
@@ -94,11 +96,13 @@ const lessons = [
     title: 'Two vowels English lacks', fresh: 'ㅓㅡ',
     tip: 'ㅓ is the mirror image of ㅏ. ㅓ and ㅗ are easy to confuse by ear, so watch the lips: ㅗ is round, ㅓ is not.',
     words: [['너', 'you'], ['그', 'that; he'], ['저', 'I (polite)'], ['거미', 'spider'], ['머리', 'head; hair'], ['거리', 'street'], ['어머니', 'mother'], ['아버지', 'father'], ['러시아', 'Russia', true]],
+    sets: [['거기', '고기'], ['그', '구'], ['거리', '구리'], ['이르다', '이루다']],
   },
   {
     title: 'Add a stroke, add a puff', fresh: 'ㅋㅌㅍㅊ',
     tip: 'Don’t listen only for the puff of air. At the start of a word, the syllable after ㅋ ㅌ ㅍ ㅊ starts higher in pitch, and after ㄱ ㄷ ㅂ ㅈ it starts lower. Koreans rely on that pitch.',
     words: [['코', 'nose'], ['차', 'tea; car'], ['피', 'blood'], ['파리', 'a fly; Paris'], ['기차', 'train'], ['포도', 'grapes'], ['토마토', 'tomato', true], ['피자', 'pizza', true], ['치즈', 'cheese', true], ['포크', 'fork', true], ['쿠바', 'Cuba', true]],
+    sets: [['바다', '파다'], ['비우다', '피우다']],
   },
   {
     title: 'Double the stroke for y', fresh: 'ㅑㅕㅛㅠ',
@@ -114,21 +118,25 @@ const lessons = [
     title: 'A letter underneath', fresh: '', bottom: 'ㄴㅁㅇ',
     tip: 'A consonant can sit at the bottom of a block and close the syllable. ㅇ is silent on top, but at the bottom it is “ng”.',
     words: [['산', 'mountain'], ['눈', 'eye; snow'], ['손', 'hand'], ['문', 'door'], ['밤', 'night; chestnut'], ['곰', 'bear'], ['강', 'river'], ['안녕', 'hi; bye'], ['레몬', 'lemon', true], ['오렌지', 'orange', true]],
+    sets: [['점', '좀']],
   },
   {
     title: 'Stop without letting go', fresh: '', bottom: 'ㄹㄱㅂㅅ',
     tip: 'At the bottom, ㄱ ㅂ ㅅ are caught, not released: stop as if someone cut you off mid-word. ㅅ becomes a caught “t”.',
     words: [['발', 'foot'], ['별', 'star'], ['돌', 'stone'], ['목', 'neck'], ['북', 'drum; north'], ['입', 'mouth'], ['옷', 'clothes'], ['서울', 'Seoul', true], ['초콜릿', 'chocolate', true], ['인터넷', 'internet', true]],
+    sets: [['덜다', '돌다'], ['덜다', '털다']],
   },
   {
     title: 'Doubled and tight', fresh: 'ㄲㄸㅃㅆㅉ', bottom: 'ㅊ',
-    tip: 'You already make these sounds after s: sky, sty, spy. Say “spy”, then drop the s and keep the p just as tight.',
+    tip: 'You already make these sounds after s: sky, sty, spy. Say “spy”, then drop the s and keep the p just as tight. No air comes out: that is what sets ㅃ apart from ㅍ.',
     words: [['빵', 'bread'], ['뿔', 'horn'], ['꽃', 'flower'], ['땀', 'sweat'], ['씨', 'seed'], ['꼬리', 'tail'], ['토끼', 'rabbit'], ['오빠', 'older brother (of a woman)'], ['뿌리', 'root'], ['짜다', 'salty'], ['코끼리', 'elephant']],
+    sets: [['풀', '뿔'], ['덜다', '털다', '떨다'], ['빨다', '팔다'], ['가다', '까다'], ['자다', '짜다'], ['갈다', '깔다']],
   },
   {
     title: 'Vowels that combine', fresh: 'ㅘㅝㅟㅚㅙㅞㅢㅖ',
     tip: 'Nothing new to memorise: each one is two vowels you know, said quickly. ㅙ, ㅚ and ㅞ usually sound the same, so don’t strain to tell them apart. (A last one, ㅒ “ye”, is rare enough to learn when you meet it.)',
     words: [['귀', 'ear'], ['쥐', 'mouse'], ['뇌', 'brain'], ['월', 'month'], ['예', 'yes'], ['사과', 'apple; apology'], ['과일', 'fruit'], ['의사', 'doctor'], ['돼지', 'pig'], ['시계', 'clock'], ['병원', 'hospital'], ['스웨덴', 'Sweden', true]],
+    sets: [['깨다', '캐다'], ['뛰다', '튀다']],
   },
   {
     title: 'When letters slide over', fresh: '', linking: true, sample: '음악 → 으막',
@@ -239,6 +247,7 @@ export const CONTRASTS = {
   ],
   vowels: [
     ['거기', '고기'], ['덜다', '돌다'], ['넣다', '놓다'], ['걸', '골'], ['점', '좀'], ['접다', '좁다'], ['그', '구'], ['긁다', '굵다'],
+    ['거리', '구리'], ['이르다', '이루다'],
   ],
 };
 

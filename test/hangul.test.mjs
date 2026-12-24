@@ -370,13 +370,22 @@ for (const [lang, course] of Object.entries(COURSES)) {
         for (const w of list) assert.ok(RECORDINGS[w]?.length && [...w].some((s) => split(s)[2] === j), `${w} shows ${j}`);
   });
 
+  if (['en', 'es'].includes(lang)) test(`${lang}: the lessons compare the hard vowels, and plain, puffed and tight consonants`, () => {
+    const met = new Set(LESSONS.flatMap((l) => l.sets ?? []).flatMap((set) => set.flatMap((a) => set.filter((b) => b !== a).map((b) => {
+      const { want, got } = firstDifference(a, b);
+      return want + got;
+    }))));
+    for (const pair of ['ㅓㅗ', 'ㅡㅜ', 'ㅂㅍ', 'ㄱㄲ', 'ㅋㄲ', 'ㅍㅃ', 'ㅌㄸ']) assert.ok(met.has(pair), pair);
+  });
+
   test(`${lang}: every practice kind has a name, and lesson sets use only letters already taught`, () => {
     for (const k of Object.keys(CONTRASTS)) assert.ok(T.practice.kinds[k], k);
     for (const l of LESSONS)
       for (const set of l.sets ?? []) {
         assert.ok(sharedVoices(set).length, `${set} share a speaker`);
         for (const w of set) {
-          assert.ok(WORDS[w], w);
+          assert.ok(WORDS[w] && WORDS[w].lesson !== Infinity && !WORDS[w].said, `${w} can also come up in a review`);
+          assert.ok(!UNCLEAR_START.has(w), w);
           for (const s of w) {
             const [o, v, c] = split(s);
             assert.ok(knownAt(l.id).has(o) && knownAt(l.id).has(v) && (!c || bottomsAt(l.id).has(c)), `lesson ${l.id}: ${w}`);

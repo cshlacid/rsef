@@ -736,24 +736,28 @@ export const RECORDINGS = {
  ],
  "기다리다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/ae30-b2e4-b9ac-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9a/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ko-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.ogg/Ko-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.ogg.mp3",
+   "url": "audio/ae30-b2e4-b9ac-b2e4_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Ko-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.ogg/Ko-%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.ogg.mp3"
   }
  ],
  "다니다": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%8B%A4%EB%8B%88%EB%8B%A4.wav",
-   "by": "호로조"
+   "url": "audio/b2e4-b2c8-b2e4.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/44/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%8B%A4%EB%8B%88%EB%8B%A4.wav"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/Ko-%EB%8B%A4%EB%8B%88%EB%8B%A4.ogg/Ko-%EB%8B%A4%EB%8B%88%EB%8B%A4.ogg.mp3",
+   "url": "audio/b2e4-b2c8-b2e4_2.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/Ko-%EB%8B%A4%EB%8B%88%EB%8B%A4.ogg/Ko-%EB%8B%A4%EB%8B%88%EB%8B%A4.ogg.mp3"
   }
  ],
  "지나다": [

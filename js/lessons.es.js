@@ -129,6 +129,7 @@ const lessons = [
     title: 'Otra e, y una i rápida', fresh: 'ㅐㅑㅕㅛㅠ',
     tip: 'ㅐ se escribe distinto de ㅔ, pero hoy suena igual: para ti las dos son «e», y no hay más que oír. La otra regla te da cuatro vocales: un segundo trazo corto pone una i rápida delante, como en «piano» o «radio».',
     words: [['새', 'pájaro'], ['배', 'pera; barco; barriga'], ['해', 'sol'], ['노래', 'canción'], ['고래', 'ballena'], ['혀', 'lengua'], ['여우', 'zorro'], ['야구', 'béisbol'], ['우유', 'leche'], ['유리', 'vidrio'], ['여기', 'aquí'], ['여자', 'mujer'], ['아니요', 'no'], ['캐나다', 'Canadá', true], ['요구르트', 'yogur', true]],
+    sets: [['깨다', '캐다']],
   },
   {
     title: 'Una letra debajo: n, m, l', fresh: '', bottom: 'ㄴㅁㄹ',
@@ -146,11 +147,13 @@ const lessons = [
     title: 'Cortar sin soltar', fresh: '', bottom: 'ㄱㅂㅅㅊ',
     tip: 'Debajo, ㄱ ㅂ ㅅ se cierran y no se sueltan. Di «apto» y párate en la p, con los labios cerrados: eso es ㅂ. No añadas ninguna vocal después. ㅅ y ㅊ debajo no son s ni ch: son una t cortada.',
     words: [['목', 'cuello'], ['책', 'libro'], ['북', 'tambor; norte'], ['입', 'boca'], ['집', 'casa'], ['밥', 'arroz; comida'], ['옷', 'ropa'], ['빛', 'luz'], ['꽃', 'flor'], ['수박', 'sandía'], ['가족', 'familia'], ['서울', 'Seúl', true], ['초콜릿', 'chocolate', true], ['인터넷', 'internet', true], ['멕시코', 'México', true]],
+    sets: [['덜다', '털다', '떨다'], ['빨다', '팔다'], ['풀', '뿔']],
   },
   {
     title: 'Dos vocales de un golpe', fresh: 'ㅘㅝㅟㅚㅙㅞㅢㅖ',
     tip: 'Tú ya juntas vocales: «cuatro», «cuidado», «bueno». El coreano hace lo mismo y dibuja las dos letras juntas. ㅙ, ㅚ y ㅞ suenan todas «ue», así que no busques diferencias. (Falta una, ㅒ, «ie», tan rara que basta con aprenderla cuando aparezca.)',
     words: [['귀', 'oreja'], ['쥐', 'ratón'], ['뇌', 'cerebro'], ['월', 'mes'], ['예', 'sí (formal)'], ['사과', 'manzana; disculpa'], ['과일', 'fruta'], ['의사', 'médico'], ['돼지', 'cerdo'], ['시계', 'reloj'], ['영화', 'película'], ['병원', 'hospital'], ['스위스', 'Suiza', true], ['쿠웨이트', 'Kuwait', true]],
+    sets: [['뛰다', '튀다'], ['깨다', '캐다']],
   },
   {
     title: 'Letras que cambian de bloque', fresh: '', linking: true, sample: '음악 → 으막',
