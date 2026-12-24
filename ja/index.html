@@ -32,7 +32,39 @@
 </head>
 <body>
 <header><nav id="menu" aria-label="メインメニュー"></nav></header>
-<main id="app" tabindex="-1"><noscript>このサイトを使うにはJavaScriptを有効にしてください。</noscript></main>
+<main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
+<script>
+// Only a newcomer to the start page sees this first look. For anyone else another page is about to appear here.
+try {
+  if (window.leaving || !['', '#lessons'].includes(location.hash) || localStorage.getItem('hangul-first.ja.v1')) document.documentElement.classList.add('wait');
+} catch {}
+</script>
+<div id="start">
+<h1>ハングルを読もう</h1>
+<p>日本語の音と漢字の知識を手がかりに、ハングルの読み書きを学びます。音声はすべて韓国語話者の録音です。どこから始めてもかまいません。メニューからいつでも移れます。</p>
+<div class="row"><a class="button primary" href="#how">まず、しくみを見る</a><a class="button" href="#lesson-1">レッスン1を始める</a></div>
+<ol class="lessons">
+<li><a href="#lesson-1" class="next"><b>1. ア・イ・エ・オから始めよう</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅁ ㅏ ㅣ ㅔ ㅗ</span></a></li>
+<li><a href="#lesson-2"><b>2. そのまま使えるラ行・サ行・ハ行</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㄹ ㅅ ㅎ</span></a></li>
+<li><a href="#lesson-3"><b>3. 語の途中で濁る音</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㄷ ㅂ ㅈ</span></a></li>
+<li><a href="#lesson-4"><b>4. 二つめの「オ」、<span lang="ko">ㅓ</span></b><span class="state"></span><span lang="ko" class="ko">ㅓ</span></a></li>
+<li><a href="#lesson-5"><b>5. 二つめの「ウ」、<span lang="ko">ㅡ</span></b><span class="state"></span><span lang="ko" class="ko">ㅡ</span></a></li>
+<li><a href="#lesson-6"><b>6. ヤ行は線をもう一本</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅑ ㅕ ㅛ ㅠ</span></a></li>
+<li><a href="#lesson-7"><b>7. 濁らない音、激音</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
+<li><a href="#lesson-8"><b>8. 「っ」の音、濃音</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
+<li><a href="#lesson-9"><b>9. 語の最初は、声の高さで聞く</b><span class="state"></span><span lang="ko" class="ko">바다 파다</span></a></li>
+<li><a href="#lesson-10"><b>10. 二つの母音を一気に</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
+<li><a href="#lesson-11"><b>11. つづりは三つ、音は一つ</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
+<li><a href="#lesson-12"><b>12. 「ん」は三つある：<span lang="ko">ㅁ</span>と<span lang="ko">ㄴ</span></b><span class="state"></span><span lang="ko" class="ko">ㅁ ㄴ</span></a></li>
+<li><a href="#lesson-13"><b>13. 三つめの「ん」、<span lang="ko">ㅇ</span></b><span class="state"></span><span lang="ko" class="ko">ㅇ</span></a></li>
+<li><a href="#lesson-14"><b>14. 「ル」と言わない<span lang="ko">ㄹ</span></b><span class="state"></span><span lang="ko" class="ko">ㄹ</span></a></li>
+<li><a href="#lesson-15"><b>15. 「っ」で止める</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㅂ ㅅ ㅊ</span></a></li>
+<li><a href="#lesson-16"><b>16. 席を移る文字、連音化</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
+<li><a href="#lesson-17"><b>17. 二つ並ぶパッチム</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
+</ol>
+<p><a href="chart/">全40文字の一覧表（印刷できます）</a></p>
+</div>
+<!-- to here --><noscript>このサイトを使うにはJavaScriptを有効にしてください。</noscript></main>
 <script type="module" src="../js/app.js"></script>
 </body>
 </html>

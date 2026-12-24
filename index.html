@@ -46,7 +46,37 @@
 </head>
 <body>
 <header><nav id="menu" aria-label="Main"></nav></header>
-<main id="app" tabindex="-1"><noscript>This course needs JavaScript.</noscript></main>
+<main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
+<script>
+// Only a newcomer to the start page sees this first look. For anyone else another page is about to appear here.
+try {
+  if (window.leaving || !['', '#lessons'].includes(location.hash) || localStorage.getItem('hangul-first.en.v1')) document.documentElement.classList.add('wait');
+} catch {}
+</script>
+<div id="start">
+<h1>Learn to read Hangul</h1>
+<p>Made for English speakers, with real Korean voices and no romanization to unlearn later. Start whichever way suits you. You can switch at any time from the menu.</p>
+<div class="row"><a class="button primary" href="#how">See how it works first</a><a class="button" href="#lesson-1">Jump into lesson 1</a></div>
+<ol class="lessons">
+<li><a href="#lesson-1" class="next"><b>1. Your first blocks</b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅣ ㅏ ㅗ</span></a></li>
+<li><a href="#lesson-2"><b>2. Lips and teeth</b><span class="state"></span><span lang="ko" class="ko">ㅁ ㅅ ㅂ</span></a></li>
+<li><a href="#lesson-3"><b>3. <span lang="ko">ㅜ</span>, the one that points down</b><span class="state"></span><span lang="ko" class="ko">ㅜ ㄱ ㄷ</span></a></li>
+<li><a href="#lesson-4"><b>4. Tap, j and h</b><span class="state"></span><span lang="ko" class="ko">ㄹ ㅈ ㅎ</span></a></li>
+<li><a href="#lesson-5"><b>5. Two vowels English lacks</b><span class="state"></span><span lang="ko" class="ko">ㅓ ㅡ</span></a></li>
+<li><a href="#lesson-6"><b>6. Add a stroke, add a puff</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
+<li><a href="#lesson-7"><b>7. Double the stroke for y</b><span class="state"></span><span lang="ko" class="ko">ㅑ ㅕ ㅛ ㅠ</span></a></li>
+<li><a href="#lesson-8"><b>8. Two letters, one sound</b><span class="state"></span><span lang="ko" class="ko">ㅐ ㅔ</span></a></li>
+<li><a href="#lesson-9"><b>9. A letter underneath</b><span class="state"></span><span lang="ko" class="ko">ㄴ ㅁ ㅇ</span></a></li>
+<li><a href="#lesson-10"><b>10. Stop without letting go</b><span class="state"></span><span lang="ko" class="ko">ㄹ ㄱ ㅂ ㅅ</span></a></li>
+<li><a href="#lesson-11"><b>11. Doubled and tight</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
+<li><a href="#lesson-12"><b>12. Two vowels in one go</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
+<li><a href="#lesson-13"><b>13. Three spellings, one sound</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
+<li><a href="#lesson-14"><b>14. When letters slide over</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
+<li><a href="#lesson-15"><b>15. Two letters at the bottom</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
+</ol>
+<p><a href="chart/">All 40 letters on one page, to print</a></p>
+</div>
+<!-- to here --><noscript>This course needs JavaScript.</noscript></main>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

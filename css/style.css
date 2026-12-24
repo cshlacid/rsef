@@ -234,6 +234,43 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text-decoration: underline; }
 @media (max-width: 42rem) { #consent { margin-inline: 1rem; } }
 
+/* First look, before the code runs */
+.wait #start { visibility: hidden; }
+
+/* Letter chart */
+.chart section { margin: 2rem 0; }
+.chart table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); }
+.chart :is(th, td) { border: 1px solid var(--line); text-align: left; vertical-align: top; padding: .5rem .6rem; font-weight: 400; }
+.letters thead { font-size: .9rem; color: var(--muted); }
+.letters :is(th, td):first-child { width: 4.4rem; text-align: center; }
+.letters :is(th, td):last-child { width: 7rem; }
+.letters tbody th b { display: block; font-size: 2.1rem; line-height: 1.15; color: var(--teal); }
+.letters tbody th span { font-size: .85rem; white-space: nowrap; }
+.letters td { font-size: .95rem; line-height: 1.45; }
+.letters button { width: 100%; padding: .4rem; }
+.letters button span { display: block; line-height: 1.3; }
+.letters button .muted { font-size: .8rem; overflow-wrap: anywhere; }
+.blocks { table-layout: fixed; }
+.chart .blocks :is(th, td) { text-align: center; padding: .35rem 0; font-size: clamp(1rem, 4.6vw, 1.4rem); }
+.chart .blocks th { color: var(--teal); font-weight: 600; background: var(--teal-soft); }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #444; --line: #999; --teal: #000; --teal-soft: #eee; color-scheme: light; }
+  header, #consent, .chart > p, .chart .row, .letters thead { display: none; }
+  p { max-width: none; }
+  main { max-width: none; padding: 0; }
+  .chart { font-size: 10pt; }
+  .chart h1 { margin-top: 0; }
+  .chart section { margin: .5rem 0; }
+  .chart h2 { break-after: avoid; font-size: 13pt; }
+  .chart tr { break-inside: avoid; }
+  .chart section:last-of-type { break-before: page; }
+  .chart .letters td { font-size: 9pt; line-height: 1.3; padding: .15rem .5rem; vertical-align: middle; }
+  .chart .letters tbody th { padding: 0 .4rem; width: 6.6rem; text-align: left; vertical-align: middle; }
+  .letters tbody th b { display: inline-block; font-size: 17pt; line-height: 1.1; min-width: 2.2rem; }
+  .letters button span { display: inline; }
+  .letters button { border: 0; padding: 0; min-height: 0; text-align: left; }
+}
+
 /* Reading faster */
 .speed { scroll-margin-top: 6.5rem; }
 .speed .wide { width: 100%; min-height: 4.5rem; font-size: 1.1rem; }

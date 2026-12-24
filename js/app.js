@@ -198,6 +198,7 @@ function lessonsPage() {
         h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
+    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart)),
     offlineBox(),
     h('footer', {},
       h('p', {}, T.lessons.scope),

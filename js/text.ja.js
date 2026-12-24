@@ -142,6 +142,7 @@ export const T = {
 
   // ---------- 文字 ----------
   letters: {
+    chart: '全40文字の一覧表（印刷できます）',
     title: '文字の表', intro: '文字を押すと、書き順と発音、その文字を使った単語の音声が出ます。',
     more: (n) => `あと${n}個`, hear: (word, means) => `${word}（${means}）を聞く`, practise: (id) => `レッスン${id}で練習する`,
     name: '名前：', names: '文字の名前',

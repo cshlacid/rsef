@@ -144,6 +144,7 @@ export const T = {
 
   // ---------- Letters ----------
   letters: {
+    chart: 'All 40 letters on one page, to print',
     title: 'All the letters', intro: 'Tap a letter to see how it’s written and said, and hear it in real words.',
     more: (n) => `${n} more`, hear: (word, means) => `Hear ${word}, ${means}`, practise: (id) => `Practise it in lesson ${id}`,
     name: 'Its name: ', names: 'What the letters are called',

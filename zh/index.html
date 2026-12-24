@@ -32,7 +32,39 @@
 </head>
 <body>
 <header><nav id="menu" aria-label="主菜单"></nav></header>
-<main id="app" tabindex="-1"><noscript>请启用 JavaScript 后使用本网站。</noscript></main>
+<main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
+<script>
+// Only a newcomer to the start page sees this first look. For anyone else another page is about to appear here.
+try {
+  if (window.leaving || !['', '#lessons'].includes(location.hash) || localStorage.getItem('hangul-first.zh.v1')) document.documentElement.classList.add('wait');
+} catch {}
+</script>
+<div id="start">
+<h1>学会读韩文字母</h1>
+<p>从造字原理开始，借助拼音和汉字，学会读写韩文字母（<span lang="ko">한글</span>）。所有录音都来自韩语母语者。从哪里开始都可以，随时能从菜单切换。</p>
+<div class="row"><a class="button primary" href="#how">先看原理</a><a class="button" href="#lesson-1">直接上第1课</a></div>
+<ol class="lessons">
+<li><a href="#lesson-1" class="next"><b>1. 人的左右：<span lang="ko">ㅏ</span>和<span lang="ko">ㅓ</span></b><span class="state"></span><span lang="ko" class="ko">ㅇ ㄴ ㅁ ㅣ ㅏ ㅓ</span></a></li>
+<li><a href="#lesson-2"><b>2. 地的上下：<span lang="ko">ㅗ</span>和<span lang="ko">ㅜ</span></b><span class="state"></span><span lang="ko" class="ko">ㅗ ㅜ ㄹ ㅅ</span></a></li>
+<li><a href="#lesson-3"><b>3. 位置不同，声音也变</b><span class="state"></span><span lang="ko" class="ko">ㄱ ㄷ ㅂ ㅈ</span></a></li>
+<li><a href="#lesson-4"><b>4. “思”的韵母：<span lang="ko">ㅡ</span></b><span class="state"></span><span lang="ko" class="ko">ㅎ ㅡ</span></a></li>
+<li><a href="#lesson-5"><b>5. 最难的元音：<span lang="ko">ㅗ</span></b><span class="state"></span><span lang="ko" class="ko">고 거 구</span></a></li>
+<li><a href="#lesson-6"><b>6. 加一笔，就送气</b><span class="state"></span><span lang="ko" class="ko">ㅋ ㅌ ㅍ ㅊ</span></a></li>
+<li><a href="#lesson-7"><b>7. 听高低，分松音和送气音</b><span class="state"></span><span lang="ko" class="ko">바다 파다</span></a></li>
+<li><a href="#lesson-8"><b>8. 紧音：短促，不送气</b><span class="state"></span><span lang="ko" class="ko">ㄲ ㄸ ㅃ ㅆ ㅉ</span></a></li>
+<li><a href="#lesson-9"><b>9. 再加一点，前面多个 i</b><span class="state"></span><span lang="ko" class="ko">ㅔ ㅐ ㅑ ㅕ ㅛ ㅠ</span></a></li>
+<li><a href="#lesson-10"><b>10. 两个元音拼成一个</b><span class="state"></span><span lang="ko" class="ko">ㅘ ㅝ ㅟ ㅢ</span></a></li>
+<li><a href="#lesson-11"><b>11. 三种写法，一个音</b><span class="state"></span><span lang="ko" class="ko">ㅚ ㅙ ㅞ ㅖ</span></a></li>
+<li><a href="#lesson-12"><b>12. 收音<span lang="ko">ㄹ</span>：停在 l 上</b><span class="state"></span><span lang="ko" class="ko">ㄹ</span></a></li>
+<li><a href="#lesson-13"><b>13. 收音<span lang="ko">ㄴ</span>和<span lang="ko">ㅁ</span>：三和山</b><span class="state"></span><span lang="ko" class="ko">ㄴ ㅁ</span></a></li>
+<li><a href="#lesson-14"><b>14. 收音<span lang="ko">ㅇ</span>：只听最后</b><span class="state"></span><span lang="ko" class="ko">ㅇ</span></a></li>
+<li><a href="#lesson-15"><b>15. 堵住不放：<span lang="ko">ㄱㅂㅅ</span></b><span class="state"></span><span lang="ko" class="ko">ㄱ ㅂ ㅅ ㅊ</span></a></li>
+<li><a href="#lesson-16"><b>16. 收音搬到下一块：连音</b><span class="state"></span><span lang="ko" class="ko">음악 → 으막</span></a></li>
+<li><a href="#lesson-17"><b>17. 两个收音写在一起</b><span class="state"></span><span lang="ko" class="ko">닭 → 닥</span></a></li>
+</ol>
+<p><a href="chart/">一页看完40个字母（可打印）</a></p>
+</div>
+<!-- to here --><noscript>请启用 JavaScript 后使用本网站。</noscript></main>
 <script type="module" src="../js/app.js"></script>
 </body>
 </html>

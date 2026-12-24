@@ -7,6 +7,7 @@ import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } fr
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
 import { renumber } from '../js/store.js';
 import { sizes, worker } from '../tools/offline.mjs';
+import { EDITIONS, exampleOf, pages } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
@@ -209,6 +210,28 @@ for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short less
     const manifest = new URL(linked.find((f) => f.endsWith('.webmanifest')), at);
     for (const file of linked) assert.ok(fs.existsSync(new URL(file, at)), file);
     for (const { src } of JSON.parse(fs.readFileSync(manifest, 'utf8')).icons) assert.ok(fs.existsSync(new URL(src, manifest)), src);
+  });
+
+test('the letter charts and the first look of the start pages are up to date (npm run offline)', async () => {
+  const site = new URL('../', import.meta.url), map = fs.readFileSync(new URL('sitemap.xml', site), 'utf8');
+  for (const [file, content] of Object.entries(await pages())) {
+    assert.ok(fs.readFileSync(new URL(file, site), 'utf8').replaceAll('\r\n', '\n') === content, file);
+    assert.ok(map.includes(`<loc>https://rsef.net/${file.replace('index.html', '')}</loc>`), `${file} in the sitemap`);
+    for (const [, link] of content.matchAll(/(?:href|src)="(\.\.\/[^"#]*|chart\/)["#]/g)) {
+      const at = new URL(link, new URL(file, site));
+      assert.ok(fs.existsSync(at.href.endsWith('/') ? new URL('index.html', at) : at), `${file}: ${link}`);
+    }
+  }
+});
+
+for (const [lang, [dir]] of Object.entries(EDITIONS))
+  test(`${lang}: the chart has all 40 letters, each with a word that can be heard`, () => {
+    const { CHART, wordsWith } = COURSES[lang], all = CHART.flatMap((r) => [...r.letters]);
+    assert.equal(new Set(all).size, 40);
+    for (const j of all) assert.ok(exampleOf(j, wordsWith), j);
+    const html = fs.readFileSync(new URL(`../${dir}chart/index.html`, import.meta.url), 'utf8');
+    assert.equal(html.match(/data-word=/g).length, 40);
+    assert.ok(!/undefined|\[object/.test(html));
   });
 
 test('rsef.net/ opens the language used last, or the one the browser prefers', () => {
