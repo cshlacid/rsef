@@ -234,6 +234,18 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text-decoration: underline; }
 @media (max-width: 42rem) { #consent { margin-inline: 1rem; } }
 
+/* Reading faster */
+.speed { scroll-margin-top: 6.5rem; }
+.speed .wide { width: 100%; min-height: 4.5rem; font-size: 1.1rem; }
+.speed h2:focus { outline: none; }
+.said { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .4rem; }
+.said li { display: grid; grid-template-columns: 1fr auto; gap: .4rem; }
+.said li > :first-child { text-align: left; }
+.said [aria-pressed="true"] { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.bars { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .35rem; }
+.bars li { display: grid; grid-template-columns: 1fr 2.5rem; align-items: center; gap: .6rem; }
+.bars span { height: .8rem; border-radius: 4px; background: var(--teal); }
+
 /* Learning offline */
 .offline progress { display: block; width: 100%; margin: 0 0 1rem; }
 .offline progress[hidden] { display: none; }

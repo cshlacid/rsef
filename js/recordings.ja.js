@@ -260,42 +260,48 @@ export const RECORDINGS = {
  ],
  "전쟁": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LL-Q9176_%28kor%29-CHK2605-%EC%A0%84%EC%9F%81.wav",
-   "by": "CHK2605"
+   "url": "audio/c804-c7c1.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LL-Q9176_%28kor%29-CHK2605-%EC%A0%84%EC%9F%81.wav"
   }
  ],
  "경제": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/Ko-%EA%B2%BD%EC%A0%9C.ogg/Ko-%EA%B2%BD%EC%A0%9C.ogg.mp3",
+   "url": "audio/acbd-c81c.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/Ko-%EA%B2%BD%EC%A0%9C.ogg/Ko-%EA%B2%BD%EC%A0%9C.ogg.mp3"
   }
  ],
  "정부": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Ko-%EC%A0%95%EB%B6%80.ogg/Ko-%EC%A0%95%EB%B6%80.ogg.mp3",
+   "url": "audio/c815-bd80.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Ko-%EC%A0%95%EB%B6%80.ogg/Ko-%EC%A0%95%EB%B6%80.ogg.mp3"
   }
  ],
  "정치": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/Ko-%EC%A0%95%EC%B9%98.ogg/Ko-%EC%A0%95%EC%B9%98.ogg.mp3",
+   "url": "audio/c815-ce58.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/84/Ko-%EC%A0%95%EC%B9%98.ogg/Ko-%EC%A0%95%EC%B9%98.ogg.mp3"
   }
  ],
  "대학": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Ko-%EB%8C%80%ED%95%99.ogg/Ko-%EB%8C%80%ED%95%99.ogg.mp3",
+   "url": "audio/b300-d559.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Ko-%EB%8C%80%ED%95%99.ogg/Ko-%EB%8C%80%ED%95%99.ogg.mp3"
   }
  ],
  "칠": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/LL-Q9176_%28kor%29-CHK2605-%EC%B9%A0.wav",
-   "by": "CHK2605"
+   "url": "audio/ce60.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/27/LL-Q9176_%28kor%29-CHK2605-%EC%B9%A0.wav"
   }
  ],
  "일": [
@@ -308,20 +314,23 @@ export const RECORDINGS = {
  ],
  "육": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/LL-Q9176_%28kor%29-CHK2605-%EC%9C%A1.wav",
-   "by": "CHK2605"
+   "url": "audio/c721.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/8/87/LL-Q9176_%28kor%29-CHK2605-%EC%9C%A1.wav"
   }
  ],
  "백": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/LL-Q9176_%28kor%29-CHK2605-%EB%B0%B1.wav",
-   "by": "CHK2605"
+   "url": "audio/bc31.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/06/LL-Q9176_%28kor%29-CHK2605-%EB%B0%B1.wav"
   }
  ],
  "십": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/LL-Q9176_%28kor%29-CHK2605-%EC%8B%AD.wav",
-   "by": "CHK2605"
+   "url": "audio/c2ed.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/ce/LL-Q9176_%28kor%29-CHK2605-%EC%8B%AD.wav"
   }
  ],
  "견": [
@@ -350,8 +359,9 @@ export const RECORDINGS = {
  ],
  "나이지리아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/LL-Q9176_%28kor%29-CHK2605-%EB%82%98%EC%9D%B4%EC%A7%80%EB%A6%AC%EC%95%84.wav",
-   "by": "CHK2605"
+   "url": "audio/b098-c774-c9c0-b9ac-c544.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/2/20/LL-Q9176_%28kor%29-CHK2605-%EB%82%98%EC%9D%B4%EC%A7%80%EB%A6%AC%EC%95%84.wav"
   }
  ]
 };

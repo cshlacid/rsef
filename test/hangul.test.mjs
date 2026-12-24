@@ -7,6 +7,7 @@ import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } fr
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
 import { renumber } from '../js/store.js';
 import { sizes, worker } from '../tools/offline.mjs';
+import { pickList, rate, verdict } from '../js/speed.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
@@ -94,6 +95,14 @@ test('every edition has its own feedback form, with the finished lessons filled 
   assert.equal(url.pathname, `/forms/d/e/${FORMS.ja}/viewform`);
   assert.ok([...url.searchParams.values()].includes('1, 2, 5 / 16'));
   assert.ok(formLink('en', [], 14).includes('0+%2F+14'));
+});
+
+test('the reading-speed exercise puts accuracy before speed', () => {
+  assert.equal(rate(['나비', '물'], 3000), 60);
+  assert.equal(verdict([{ rate: 40, slips: 2 }]), 'first');
+  assert.equal(verdict([{ rate: 40, slips: 0 }, { rate: 90, slips: 3 }]), 'careful');
+  assert.equal(verdict([{ rate: 40, slips: 0 }, { rate: 41, slips: 1 }]), 'faster');
+  assert.equal(verdict([{ rate: 40, slips: 0 }, { rate: 40, slips: 0 }]), 'steady');
 });
 
 test('progress saved before the combined vowels became two lessons is moved along', () => {
@@ -340,6 +349,14 @@ for (const [lang, course] of Object.entries(COURSES)) {
     const pairs = pitchPairs(CONTRASTS);
     assert.ok(pairs.length >= 6, `${pairs.length}`);
     for (const { words: [low, high], by } of pairs) assert.ok(PITCH[high][by][0][0][1] - PITCH[low][by][0][0][1] >= 1.5, `${low} ${high}`);
+  });
+
+  test(`${lang}: the reading-speed exercise offers known words, and other ones the next time`, () => {
+    const start = pickList(WORDS, []);
+    assert.ok(start.length === 10 && start.every((w) => WORDS[w].lesson <= 3), start.join(' '));
+    const done = [1, 2, 3], one = pickList(WORDS, done), two = pickList(WORDS, done, one);
+    assert.equal(new Set([...one, ...two]).size, 20);
+    for (const w of [...one, ...two]) assert.ok(done.includes(WORDS[w].lesson) && !WORDS[w].said, w);
   });
 
   test(`${lang}: every keyboard step has words to type`, () => {

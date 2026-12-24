@@ -14,6 +14,7 @@ export const T = {
     practice: 'Practice – Hangul', signs: 'Signs – Hangul', voices: 'Voices – Hangul',
     keyboard: 'Korean keyboard – Hangul',
     speak: 'Say it aloud – Hangul',
+    speed: 'Read faster – Hangul',
   },
 
   audio: {
@@ -182,6 +183,21 @@ export const T = {
       failed: 'The recording didn’t work. Try again.',
       old: 'This browser can’t record. Try the latest version of Chrome, Safari, Edge or Firefox.',
     },
+  },
+
+  // ---------- Reading faster ----------
+  speed: {
+    title: 'Read faster', link: 'Practise reading speed',
+    teaser: 'Knowing the letters is one thing, reading them without stopping is another. Read ten words against the clock.',
+    intro: 'Say each word aloud and move on as soon as you have read it. Look at whole blocks, not single letters.',
+    round: (n, all) => `Reading ${n} of ${all}`, newWords: (n) => `${n} words from your lessons, one at a time. The clock starts when you do.`,
+    sameWords: 'The same words, in another order.', start: 'Start', next: 'I’ve read it',
+    check: 'Check yourself', checkText: 'Tap a word to hear it. Mark the ones you read differently.', missed: 'Missed', missedWord: (w) => `I missed ${w}`, checked: 'Done checking',
+    rate: (n) => `${n} syllables a minute`,
+    first: 'Now read the same words again. They should go more smoothly.', faster: 'Faster than the first time.', steady: 'No faster this time. That’s fine: smooth matters more than quick.',
+    careful: 'Quite a few slips. Forget the clock and read slowly until every word is right. Speed follows.',
+    again: 'Read them again', newList: 'New words',
+    record: 'Your speed with new words', recordText: 'Words you have just practised always get faster. How fast you read a new list shows how your reading itself is coming along. The latest is at the bottom, and lists with more than two slips don’t count.',
   },
 
   // ---------- Keyboard ----------

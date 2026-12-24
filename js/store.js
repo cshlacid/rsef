@@ -71,6 +71,13 @@ export function noteMixUp(pair, change) {
 export const mixedUp = () =>
   Object.entries(state.mixed ?? {}).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([pair]) => pair);
 
+/** Reading speed, in syllables a minute, for the last ten lists of new words. */
+export const speeds = () => state.speeds ?? [];
+export function noteSpeed(value) {
+  state.speeds = [...speeds(), value].slice(-10);
+  save();
+}
+
 /** Right moves a due word one box up (longer gap); wrong sends it back to tomorrow. */
 export function grade(word, right, now = Date.now()) {
   const card = state.cards[word];

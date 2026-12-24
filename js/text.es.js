@@ -13,6 +13,7 @@ export const T = {
     practice: 'Práctica – Hangul', signs: 'Letreros – Hangul', voices: 'Voces – Hangul',
     keyboard: 'Teclado coreano – Hangul',
     speak: 'Dilo en voz alta – Hangul',
+    speed: 'Leer más rápido – Hangul',
   },
 
   audio: {
@@ -181,6 +182,21 @@ export const T = {
       failed: 'La grabación no ha funcionado. Inténtalo de nuevo.',
       old: 'Este navegador no puede grabar. Prueba con la última versión de Chrome, Safari, Edge o Firefox.',
     },
+  },
+
+  // ---------- Leer más rápido ----------
+  speed: {
+    title: 'Leer más rápido', link: 'Practicar la velocidad',
+    teaser: 'Una cosa es conocer las letras y otra leerlas sin pararse. Lee diez palabras contra el reloj.',
+    intro: 'Di cada palabra en voz alta y pasa a la siguiente en cuanto la hayas leído. Mira bloques enteros, no letras sueltas.',
+    round: (n, all) => `Lectura ${n} de ${all}`, newWords: (n) => `${n} palabras de tus lecciones, de una en una. El reloj empieza cuando tú empieces.`,
+    sameWords: 'Las mismas palabras, en otro orden.', start: 'Empezar', next: 'Ya la he leído',
+    check: 'Compruébalo', checkText: 'Toca una palabra para oírla. Marca las que hayas leído de otra manera.', missed: 'Fallada', missedWord: (w) => `He fallado ${w}`, checked: 'Ya está comprobado',
+    rate: (n) => `${n} sílabas por minuto`,
+    first: 'Ahora lee otra vez las mismas palabras. Deberían salirte con más soltura.', faster: 'Más rápido que la primera vez.', steady: 'Esta vez no ha sido más rápido. No pasa nada: importa más la soltura que la prisa.',
+    careful: 'Ha habido bastantes fallos. Olvida el reloj y lee despacio hasta que salgan todas bien. La velocidad vendrá después.',
+    again: 'Leerlas otra vez', newList: 'Palabras nuevas',
+    record: 'Tu velocidad con palabras nuevas', recordText: 'Las palabras recién practicadas siempre se leen más rápido. Lo que muestra cómo avanza tu lectura es la velocidad con una lista nueva. La más reciente está abajo, y las listas con más de dos fallos no cuentan.',
   },
 
   // ---------- Teclado ----------
