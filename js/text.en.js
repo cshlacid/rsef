@@ -13,6 +13,7 @@ export const T = {
     home: 'rsef – Learn to read Hangul', step: (name) => `${name} – Hangul`, how: 'How Hangul works', letters: 'Letters – Hangul',
     practice: 'Practice – Hangul', signs: 'Signs – Hangul', voices: 'Voices – Hangul',
     keyboard: 'Korean keyboard – Hangul',
+    speak: 'Say it aloud – Hangul',
   },
 
   audio: {
@@ -150,6 +151,30 @@ export const T = {
       'When English words and names are written in Hangul, some different English sounds land on the same letter. If a borrowed word makes no sense at first, try the other sound.',
       'This is only about spelling. When you speak Korean, use the Korean sound: ㅍ is a puffed p, never an f.',
     ],
+  },
+
+  // ---------- Speaking ----------
+  speak: {
+    title: 'Say it aloud', link: 'Record yourself', after: 'Say the words aloud',
+    teaser: 'Record a word, then hear a Korean speaker and yourself one after the other.',
+    tabs: ['Words', 'High or low start'],
+    intros: ['Listen, then record. Right after, you hear the Korean speaker and yourself. What is different?',
+      'Record both words. The first one starts low, the second one high. We measure how high your own voice starts.'],
+    record: 'Record', again: 'Record again', stop: 'Stop', now: 'Say it now.', silent: 'We couldn’t hear a word. Move closer to the microphone and try again.',
+    mine: 'My voice', both: 'Korean, then me', korean: 'Korean speaker', you: 'You',
+    next: 'Next word', nextPair: 'Next pair',
+    higher: (a, b) => ['Yes: you start ', b, ' higher than ', a, ', as the Korean speaker does.'],
+    same: (a, b) => ['You start both about equally high. Begin ', a, ' lower, and ', b, ' as if you were calling out.'],
+    lower: (a, b) => ['You start ', a, ' higher than ', b, '. It should be the other way round: ', a, ' low, ', b, ' high.'],
+    unmeasured: (w) => ['We couldn’t measure how ', w, ' starts. Say it a little slower and louder.'],
+    onlyStart: 'This checks only how high each word starts. Whether the puff of air or the tightness is right is for your ear to judge.',
+    privacy: 'Your recordings stay on this device. They are not sent anywhere and are gone when you leave this page.',
+    problems: {
+      denied: 'The browser isn’t allowed to use the microphone. Allow it in the browser’s settings for this site, then try again.',
+      none: 'No microphone was found. Connect one and try again.',
+      failed: 'The recording didn’t work. Try again.',
+      old: 'This browser can’t record. Try the latest version of Chrome, Safari, Edge or Firefox.',
+    },
   },
 
   // ---------- Keyboard ----------

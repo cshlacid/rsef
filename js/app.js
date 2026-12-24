@@ -15,6 +15,7 @@ import { languageMenu } from './languages.js';
 import { startAnalytics, countPage, count, analyticsNote } from './analytics.js';
 import { feedbackCard, feedbackNote } from './feedback.js';
 import { keyboardPage } from './keyboard.js';
+import { speakPage } from './speak.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -131,6 +132,7 @@ function lessonDone(result) {
     !LESSONS[id] && h('p', {}, T.lesson.last),
     h('div', { className: 'row' },
       shaky ? [again, on] : [on, again],
+      h('a', { className: 'button', href: '#speak' }, T.speak.after),
       h('button', { onclick: () => lesson(l) }, T.lesson.again),
       h('a', { className: 'button', href: '#lessons' }, T.lesson.all)),
     feedbackCard());
@@ -286,6 +288,10 @@ function practicePage(problem) {
     problem && h('p', { role: 'alert' }, problem),
     h('button', { className: 'primary', onclick: practice }, T.practice.start),
     h('section', { className: 'rule' },
+      h('h2', {}, T.speak.title),
+      h('p', {}, T.speak.teaser),
+      h('a', { className: 'button', href: '#speak' }, T.speak.link)),
+    h('section', { className: 'rule' },
       h('h2', {}, T.keyboard.title),
       h('p', {}, T.keyboard.teaser),
       h('a', { className: 'button', href: '#keyboard' }, T.keyboard.link)),
@@ -297,7 +303,7 @@ function practicePage(problem) {
 
 // ---------- menu and routing ----------
 /** Pages that aren't in the menu, with the menu entry they belong to. */
-const MORE = { '#keyboard': ['#practice', keyboardPage], '#credits': ['', creditsPage] };
+const MORE = { '#speak': ['#practice', speakPage], '#keyboard': ['#practice', keyboardPage], '#credits': ['', creditsPage] };
 const PAGES = {
   '#lessons': [T.menu.lessons, lessonsPage],
   '#how': [T.menu.how, () => howPage(letterRows)],

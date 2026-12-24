@@ -234,6 +234,18 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text-decoration: underline; }
 @media (max-width: 42rem) { #consent { margin-inline: 1rem; } }
 
+/* Saying words aloud. Two words side by side share their rows, so the pitch lines can be compared by height. */
+.mic.on { background: var(--red); border-color: var(--red); }
+/* Keeps the message clear of the screen's edge when it is scrolled to. */
+.verdict { scroll-margin: 1rem; }
+.privacy { margin-top: 1.5rem; }
+.cues { list-style: none; padding: 0; margin: .75rem 0; }
+.say-pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: .75rem; text-align: center; }
+.say-pair > div { display: grid; grid-row: span 9; grid-template-rows: subgrid; align-items: start; gap: .35rem 0; }
+.say-pair .target { font-size: clamp(1.8rem, 9vw, 2.6rem); font-weight: 700; line-height: 1.2; }
+.say-pair p { margin: 0; font-size: .95rem; }
+.verdict { min-height: 3.1em; margin: .75rem auto 0; text-align: center; }
+
 /* Keyboard. On a phone everything down to the last row of keys fits on one screen. */
 .levels { gap: .4rem; }
 .levels button { min-height: 44px; padding: .4rem .7rem; font-size: .95rem; }

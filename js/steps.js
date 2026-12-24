@@ -154,6 +154,15 @@ export const typeface = (word, lessonId) => (ctx) => {
 };
 
 // ---------- step: similar sounds side by side, always in one voice ----------
+/** One word's pitch as a drawn line. Runs are [[ms, semitones], …] stretches; what doesn't fit the box is held at its edge. */
+export function pitchLine(runs) {
+  const at = ([ms, semitones]) => [Math.min(156, 8 + ms * 0.36), Math.min(64, Math.max(4, 8 + (7 - semitones) * 4.6))].map((v) => v.toFixed(1));
+  const box = h('div', { className: 'pitch' }), [x, y] = at(runs[0][0]);
+  box.innerHTML = `<svg viewBox="0 0 160 68" aria-hidden="true"><path class="middle" d="M4 40.2h152"/>${
+    runs.map((run, i) => `<polyline class="${i ? '' : 'first'}" points="${run.map(at).join(' ')}"/>`).join('')}<circle cx="${x}" cy="${y}" r="4"/></svg>`;
+  return box;
+}
+
 /**
  * How the voice moved in this recording, on one scale for every word. Drawn only where pitch is what
  * tells the words apart: a plain consonant at the start (it begins low) against a puffed or tight one.
@@ -161,13 +170,7 @@ export const typeface = (word, lessonId) => (ctx) => {
 export function pitchLines(set, by) {
   const starts = set.map((w) => split(w[0])[0]);
   if (new Set(starts).size < set.length || !starts.some((j) => 'ㄱㄷㅂㅈ'.includes(j)) || !set.every((w) => PITCH[w]?.[by])) return null;
-  const at = ([ms, semitones]) => `${8 + ms * 0.36},${(8 + (7 - semitones) * 4.6).toFixed(1)}`;
-  return (word) => {
-    const runs = PITCH[word][by], box = h('div', { className: 'pitch' });
-    box.innerHTML = `<svg viewBox="0 0 160 68" aria-hidden="true"><path class="middle" d="M4 40.2h152"/>${
-      runs.map((run, i) => `<polyline class="${i ? '' : 'first'}" points="${run.map(at).join(' ')}"/>`).join('')}<circle cx="${at(runs[0][0]).split(',')[0]}" cy="${at(runs[0][0]).split(',')[1]}" r="4"/></svg>`;
-    return box;
-  };
+  return (word) => pitchLine(PITCH[word][by]);
 }
 
 export const compare = (set, word) => (ctx) => {

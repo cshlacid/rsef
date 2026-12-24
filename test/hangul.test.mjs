@@ -8,6 +8,7 @@ import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '.
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
+import { compareStarts, contour, linesOf, pitchPairs, startOf, wordIn } from '../js/voice.js';
 import { FORMS, formLink } from '../js/feedback.js';
 import { speakers, sourcePage } from '../js/credits.js';
 
@@ -103,6 +104,37 @@ test('every word comes out right when typed key by key', () => {
     assert.ok(keysFor(word).every((k) => keys.has(k)), word);
     assert.equal(typed(keysFor(word)), word);
   }
+});
+
+/** A voice-like buzz between two silences: [seconds, Hz] parts, at 48 kHz. */
+function buzz(...parts) {
+  const rate = 48000, out = new Float32Array(rate * (1 + parts.reduce((t, [s]) => t + s, 0)));
+  let i = rate / 2, phase = 0;
+  for (const [seconds, hz] of parts)
+    for (const end = i + seconds * rate; i < end; i++) {
+      phase += (2 * Math.PI * hz) / rate;
+      out[i] = 0.1 * (Math.sin(phase) + 0.6 * Math.sin(2 * phase) + 0.4 * Math.sin(3 * phase));
+    }
+  return [out, rate];
+}
+
+test('the start of a voice is measured, for low and high voices', () => {
+  for (const hz of [90, 130, 180, 240, 320]) assert.ok(Math.abs(startOf(contour(...buzz([0.3, hz]))) / hz - 1) < 0.02, `${hz}`);
+  const [low, high] = [150, 180].map((hz) => contour(...buzz([0.15, hz], [0.2, 130])));
+  assert.equal(compareStarts(low, high), 'higher');
+  assert.equal(compareStarts(high, low), 'lower');
+  assert.equal(compareStarts(low, low), 'same');
+  const [a, b] = linesOf([low, high]);
+  assert.ok(a.flat(2).every(Number.isFinite) && b[0][0][1] - a[0][0][1] > 2);
+  assert.deepEqual(contour(new Float32Array(48000), 48000), []);
+});
+
+test('a recording is cut down to the word, without clicks or silence', () => {
+  const [x, rate] = buzz([0.4, 150]);
+  for (let i = 2000; i < 2400; i++) x[i] = i % 2 ? 0.4 : -0.4; // a tap on the screen
+  const [from, to] = wordIn(x, rate);
+  assert.ok(from > 0.35 * rate && from < 0.5 * rate && to > 0.9 * rate && to < 1.1 * rate, `${from / rate} ${to / rate}`);
+  assert.equal(wordIn(new Float32Array(48000), 48000), null);
 });
 
 test('letter names follow the pattern the Letters page explains, except the three it mentions', () => {
@@ -274,6 +306,12 @@ for (const [lang, course] of Object.entries(COURSES)) {
       assert.equal(LESSONS.filter((x) => comingBack(x, LESSONS).includes(j)).length, 1, j);
     assert.deepEqual(againPlan([['pick', '나', 1]], 1), [['build', '나', 1]]);
     assert.ok(!stillValid(['compare', ['나', '없는말'], '나'], WORDS));
+  });
+
+  test(`${lang}: the Korean voice starts the second word of every spoken pair higher`, () => {
+    const pairs = pitchPairs(CONTRASTS);
+    assert.ok(pairs.length >= 6, `${pairs.length}`);
+    for (const { words: [low, high], by } of pairs) assert.ok(PITCH[high][by][0][0][1] - PITCH[low][by][0][0][1] >= 1.5, `${low} ${high}`);
   });
 
   test(`${lang}: every keyboard step has words to type`, () => {

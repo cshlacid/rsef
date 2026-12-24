@@ -886,32 +886,37 @@ export const RECORDINGS = {
  ],
  "폴란드": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%8F%B4%EB%9E%80%EB%93%9C.wav",
-   "by": "호로조"
+   "url": "audio/d3f4-b780-b4dc.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/a6/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%8F%B4%EB%9E%80%EB%93%9C.wav"
   }
  ],
  "파키스탄": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q9176_%28kor%29-CHK2605-%ED%8C%8C%ED%82%A4%EC%8A%A4%ED%83%84.wav",
-   "by": "CHK2605"
+   "url": "audio/d30c-d0a4-c2a4-d0c4.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q9176_%28kor%29-CHK2605-%ED%8C%8C%ED%82%A4%EC%8A%A4%ED%83%84.wav"
   }
  ],
  "캄보디아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/LL-Q9176_%28kor%29-CHK2605-%EC%BA%84%EB%B3%B4%EB%94%94%EC%95%84.wav",
-   "by": "CHK2605"
+   "url": "audio/ce84-bcf4-b514-c544.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e3/LL-Q9176_%28kor%29-CHK2605-%EC%BA%84%EB%B3%B4%EB%94%94%EC%95%84.wav"
   }
  ],
  "안도라": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/LL-Q9176_%28kor%29-CHK2605-%EC%95%88%EB%8F%84%EB%9D%BC.wav",
-   "by": "CHK2605"
+   "url": "audio/c548-b3c4-b77c.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/08/LL-Q9176_%28kor%29-CHK2605-%EC%95%88%EB%8F%84%EB%9D%BC.wav"
   }
  ],
  "바레인": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EB%A0%88%EC%9D%B8.wav",
-   "by": "CHK2605"
+   "url": "audio/bc14-b808-c778.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q9176_%28kor%29-CHK2605-%EB%B0%94%EB%A0%88%EC%9D%B8.wav"
   }
  ]
 };

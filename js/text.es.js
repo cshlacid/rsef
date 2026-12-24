@@ -12,6 +12,7 @@ export const T = {
     home: 'rsef – Aprende a leer hangul', step: (name) => `${name} – Hangul`, how: 'Cómo funciona el hangul', letters: 'Letras – Hangul',
     practice: 'Práctica – Hangul', signs: 'Letreros – Hangul', voices: 'Voces – Hangul',
     keyboard: 'Teclado coreano – Hangul',
+    speak: 'Dilo en voz alta – Hangul',
   },
 
   audio: {
@@ -149,6 +150,30 @@ export const T = {
       'Cuando un nombre o una palabra se escribe en hangul, algunos sonidos distintos acaban en la misma letra. Si un préstamo no te dice nada, prueba con el otro sonido.',
       'Esto es solo ortografía. Al hablar coreano, usa el sonido coreano: ㅍ es una p con aire, nunca una f.',
     ],
+  },
+
+  // ---------- Hablar ----------
+  speak: {
+    title: 'Dilo en voz alta', link: 'Grabar mi voz', after: 'Decir las palabras en voz alta',
+    teaser: 'Graba una palabra y escucha seguidas la voz coreana y la tuya.',
+    tabs: ['Palabras', 'Empezar grave o agudo'],
+    intros: ['Escucha y luego graba. Al terminar oirás la voz coreana y después la tuya. ¿En qué se diferencian?',
+      'Graba las dos palabras. La primera empieza grave y la segunda, aguda. Medimos con qué altura empieza tu voz.'],
+    record: 'Grabar', again: 'Grabar otra vez', stop: 'Parar', now: 'Dilo ahora.', silent: 'No se ha oído ninguna palabra. Acércate al micrófono e inténtalo de nuevo.',
+    mine: 'Mi voz', both: 'Coreano y luego yo', korean: 'Voz coreana', you: 'Tú',
+    next: 'Otra palabra', nextPair: 'Otra pareja',
+    higher: (a, b) => ['Bien: empiezas ', b, ' más agudo que ', a, ', como la voz coreana.'],
+    same: (a, b) => ['Empiezas las dos casi a la misma altura. Empieza ', a, ' más grave, y ', b, ' como si llamaras a alguien.'],
+    lower: (a, b) => ['Empiezas ', a, ' más agudo que ', b, '. Tiene que ser al revés: ', a, ' grave, ', b, ' agudo.'],
+    unmeasured: (w) => ['No hemos podido medir cómo empieza ', w, '. Dilo un poco más despacio y más fuerte.'],
+    onlyStart: 'Aquí solo se mide a qué altura empieza cada palabra. Si el aire o la tensión están bien, tiene que juzgarlo tu oído.',
+    privacy: 'Tus grabaciones se quedan en este dispositivo. No se envían a ningún sitio y desaparecen al salir de esta página.',
+    problems: {
+      denied: 'El navegador no tiene permiso para usar el micrófono. Permítelo en los ajustes del navegador para este sitio e inténtalo de nuevo.',
+      none: 'No se ha encontrado ningún micrófono. Conecta uno e inténtalo de nuevo.',
+      failed: 'La grabación no ha funcionado. Inténtalo de nuevo.',
+      old: 'Este navegador no puede grabar. Prueba con la última versión de Chrome, Safari, Edge o Firefox.',
+    },
   },
 
   // ---------- Teclado ----------

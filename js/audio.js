@@ -29,6 +29,9 @@ export function preload(words) {
       }
 }
 
+/** The address of a recording: by a given speaker, or the first one. */
+export const urlOf = (word, by) => new URL(RECORDINGS[word].find((t) => !by || t.by === by).url, site).href;
+
 /** Speakers who recorded every one of these words. */
 export const sharedVoices = (words) =>
   [...new Set(RECORDINGS[words[0]].map((t) => t.by))].filter((by) => words.every((w) => RECORDINGS[w].some((t) => t.by === by)));
