@@ -375,7 +375,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
       const { want, got } = firstDifference(a, b);
       return want + got;
     }))));
-    for (const pair of ['ㅓㅗ', 'ㅡㅜ', 'ㅂㅍ', 'ㄱㄲ', 'ㅋㄲ', ...(['en', 'es'].includes(lang) ? ['ㅍㅃ', 'ㅌㄸ'] : [])]) assert.ok(met.has(pair), pair);
+    for (const pair of ['ㅓㅗ', 'ㅡㅜ', 'ㅂㅍ', 'ㄱㄲ', 'ㅋㄲ', 'ㅍㅃ', 'ㅌㄸ']) assert.ok(met.has(pair), pair);
   });
 
   test(`${lang}: every practice kind has a name, and lesson sets use only letters already taught`, () => {
