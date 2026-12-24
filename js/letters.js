@@ -71,7 +71,7 @@ export function lettersPage() {
   show(
     h('h1', {}, T.letters.title),
     h('p', {}, T.letters.intro),
-    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart)),
+    h('p', {}, h('a', { href: 'chart/' }, T.letters.chart), h('br'), h('a', { href: 'write/' }, T.letters.sheets)),
     letterRows(CHART).reduce((box, row) => (box.append(row), box), h('div')),
     h('section', { className: 'rule' },
       h('h2', {}, T.letters.names),

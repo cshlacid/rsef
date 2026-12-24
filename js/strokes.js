@@ -59,14 +59,18 @@ const svg = (tag, props, ...kids) => {
 };
 
 /** The number sits just before the point where the stroke starts, or beside it where that would cover another stroke. */
-function label(stroke, n) {
+export function numberAt(stroke) {
   const points = stroke.split(' ').map((p) => p.split(',').map(Number));
   const [[x, y], [x2, y2]] = points;
-  if (points.length > 20) return svg('text', { x, y: y + 14 }, String(n)); // a circle: just inside the top
-  if (x2 > x && y2 > y) return svg('text', { x: x + 13, y: y - 4 }, String(n)); // the right leg of ㅅ and ㅈ
+  if (points.length > 20) return [x, y + 14]; // a circle: just inside the top
+  if (x2 > x && y2 > y) return [x + 13, y - 4]; // the right leg of ㅅ and ㅈ
   const length = Math.hypot(x2 - x, y2 - y);
-  return svg('text', { x: x - ((x2 - x) / length) * 10, y: y - ((y2 - y) / length) * 10 }, String(n));
+  return [x - ((x2 - x) / length) * 10, y - ((y2 - y) / length) * 10];
 }
+const label = (stroke, n) => {
+  const [x, y] = numberAt(stroke);
+  return svg('text', { x, y }, String(n));
+};
 
 /** A button showing one letter with numbered strokes. It plays when made and again on every tap. */
 export function strokeOrder(j, autoplay = false) {

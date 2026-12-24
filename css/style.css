@@ -271,6 +271,37 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
   .letters button { border: 0; padding: 0; min-height: 0; text-align: left; }
 }
 
+/* Writing sheets: always black on white, like paper */
+.shapes { position: absolute; }
+.sheet { background: #fff; color: #000; border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin: 1.25rem 0; }
+.sheet .head { display: flex; gap: 1rem; justify-content: space-between; align-items: start; margin-bottom: .75rem; }
+.sheet .head button { background: #fff; border-color: #cbd6d2; flex: none; }
+.line { display: block; width: 100%; margin-bottom: .5rem; }
+/* Shapes are drawn through <use>, where only selectors without ancestors apply. */
+.box { fill: none; stroke: #8a9793; stroke-width: 1.5; }
+.guide { fill: none; stroke: #d5dcda; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.letter-shape { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; transform: translate(10px, 10px) scale(.8); }
+.line .trace { color: #c9d0ce; fill: #c9d0ce; }
+.line text { font: 500 74px var(--ko); text-anchor: middle; dominant-baseline: central; }
+.number { font: 700 20px system-ui, sans-serif; fill: #c23a26; paint-order: stroke; stroke: #fff; stroke-width: 5px; transform: translate(10px, 10px) scale(.8); text-anchor: middle; dominant-baseline: central; }
+.say { margin: 0 0 .25rem; }
+.say button { border: 0; background: none; padding: 0; min-height: 32px; text-align: left; text-decoration: underline; text-decoration-color: #cbd6d2; text-underline-offset: .25em; }
+.sheet .muted { color: #53645f; }
+.foot { margin: .75rem 0 0; font-size: .9rem; }
+.foot .site { display: none; }
+@page { margin: 12mm; }
+@media print {
+  .write > :not(.sheet, .shapes), .sheet.skip, .sheet .head button { display: none; }
+  .sheet { border: 0; padding: 0; margin: 0 auto; max-width: 140mm; break-after: page; break-inside: avoid; }
+  .sheet:last-of-type { break-after: auto; }
+  .sheet .head { margin-bottom: 4mm; }
+  .line { margin-bottom: 2mm; break-inside: avoid; }
+  .say { break-after: avoid; font-size: 10pt; line-height: 1.3; margin: 0; }
+  .say button { min-height: 0; text-decoration: none; }
+  .foot { display: flex; justify-content: space-between; font-size: 9pt; margin-top: 3mm; }
+  .foot .site { display: inline; }
+}
+
 /* Reading faster */
 .speed { scroll-margin-top: 6.5rem; }
 .speed .wide { width: 100%; min-height: 4.5rem; font-size: 1.1rem; }

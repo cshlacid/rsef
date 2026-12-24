@@ -32,10 +32,10 @@
 <header><a id="brand" href="../" aria-label="rsef、ホーム"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
 <nav id="menu" aria-label="メインメニュー"><a href="../#lessons">レッスン</a><a href="../#how">しくみ</a><a href="../#letters" aria-current="true">文字</a><a href="../#practice">練習</a><a href="../#signs">看板</a></nav>
 <details id="languages"><summary aria-label="言語: 日本語">日本語</summary><div><a href="../../chart/" lang="en" hreflang="en">English</a><a href="../../es/chart/" lang="es" hreflang="es">Español</a><a href="../../ja/chart/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../../zh/chart/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
-<main id="app" class="chart">
+<main id="app" class="chart" data-page="chart">
 <h1>ハングル一覧表</h1>
 <p>ハングルの全40文字の名前と読み方です。単語を押すと、韓国語話者の音声が流れます。</p>
-<div class="row"><a class="button primary" href="../#lesson-1">レッスンで順に覚える</a><button id="print" hidden>表を印刷する</button></div>
+<div class="row"><a class="button primary" href="../#lesson-1">レッスンで順に覚える</a><button data-print hidden>表を印刷する</button></div>
 <p class="muted note" id="note" role="status"></p>
 <section>
 <h2>ア・イ・エに当たる母音</h2>
@@ -213,9 +213,10 @@
 </tbody></table>
 </section>
 <p>一覧表は、確かめるためのものです。表を見ずに読めるようになるには、レッスンから始めましょう。数文字ずつ、いつも実際の単語の中で覚えます。</p>
+<p><a href="../write/">書き取り練習シート（レッスンごとに1ページ）</a></p>
 <p><a class="button primary" href="../#lesson-1">レッスン1を始める</a></p>
 <footer><p>rsef.net · <a href="../#credits">出典とライセンス</a></p></footer>
 </main>
-<script type="module" src="../../js/chart.js"></script>
+<script type="module" src="../../js/paper.js"></script>
 </body>
 </html>

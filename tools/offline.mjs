@@ -23,7 +23,7 @@ export function sizes() {
 
 /** sw.js with the present files, { 'path as served': 'fingerprint' }. `sizesText` is what js/sizes.js will hold. */
 export function worker(sizesText) {
-  const paths = ['', 'es/', 'ja/', 'zh/', 'chart/', 'es/chart/', 'ja/chart/', 'zh/chart/', ...list('css/', '.css'), ...list('fonts/', '.woff2'), ...list('js/', '.js')];
+  const paths = ['', 'es/', 'ja/', 'zh/', 'chart/', 'es/chart/', 'ja/chart/', 'zh/chart/', 'write/', 'es/write/', 'ja/write/', 'zh/write/', ...list('css/', '.css'), ...list('fonts/', '.woff2'), ...list('js/', '.js')];
   const lines = paths.map((path) => {
     const file = path === '' || path.endsWith('/') ? `${path}index.html` : path;
     const read = () => fs.readFileSync(new URL(file, root));

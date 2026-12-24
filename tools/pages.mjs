@@ -1,18 +1,27 @@
 // Writes the parts of the site that must be readable without running any code, for search engines and printing:
-// the letter chart of each edition (chart/index.html) and the first look of the start page (inside each index.html).
+// the letter chart (chart/index.html) and writing sheets (write/index.html) of each edition, and the first look of the start page (inside each index.html).
 // Everything comes from the lessons and texts the site itself uses. Run after changing those: npm run pages
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { RECORDINGS, UNCLEAR_START } from '../js/audio.js';
-import { join } from '../js/hangul.js';
+import { join, letters } from '../js/hangul.js';
+import { numberAt, STROKES } from '../js/strokes.js';
 import { nameOf } from '../js/typing.js';
 
 const root = new URL('../', import.meta.url), SITE = 'https://rsef.net/';
 export const EDITIONS = { en: ['', 'English', 'en'], es: ['es/', 'Español', 'es'], ja: ['ja/', '日本語', 'ja'], zh: ['zh/', '简体中文', 'zh-Hans'] };
 
-/** Texts found only on the chart page. */
+/** Texts found only on the chart and the writing sheets. */
 const TEXT = {
   en: {
+    write: {
+      title: 'Hangul writing practice sheets to print, with stroke order', h1: 'Writing practice sheets',
+      description: 'Free printable sheets for writing Hangul by hand: every letter with numbered strokes, tracing boxes and real Korean words. One page for each lesson.',
+      intro: 'One page for each lesson. Follow the numbered strokes, trace the grey ones, then fill the empty boxes. Say the sound every time you write.',
+      last: 'For the last two boxes, cover the row and write from memory.',
+      why: 'Why by hand?', whyText: 'In a study with 42 adults learning the Arabic alphabet, those who wrote the letters on paper learned them faster than those who typed or watched videos, and were better at reading and spelling words they hadn’t seen before. Nobody has tested this with Hangul as far as we know.', source: 'About the study',
+      all: 'Print all', one: 'Print', from: 'Writing practice sheets, one page per lesson',
+    },
     title: 'Hangul chart: all 40 Korean letters with sound', h1: 'Hangul chart',
     description: 'Every letter of the Korean alphabet on one page: name, sound and a word recorded by a Korean speaker. Free to print, with a table of syllable blocks.',
     intro: 'All 40 letters of the Korean alphabet, with their names and sounds. Tap a word to hear a Korean speaker say it.',
@@ -21,6 +30,14 @@ const TEXT = {
     next: 'A chart is for looking things up. To read without one, start with the lessons: a few letters at a time, always in real words.',
   },
   es: {
+    write: {
+      title: 'Hojas para practicar la escritura del hangul, con el orden de los trazos', h1: 'Hojas de escritura',
+      description: 'Hojas gratis para imprimir y escribir hangul a mano: todas las letras con los trazos numerados, casillas para repasar y palabras coreanas reales. Una página por lección.',
+      intro: 'Una página por lección. Sigue los trazos numerados, repasa los grises y rellena las casillas vacías. Di el sonido cada vez que escribas.',
+      last: 'En las dos últimas casillas, tapa la fila y escribe de memoria.',
+      why: '¿Por qué a mano?', whyText: 'En un estudio con 42 adultos que aprendían el alfabeto árabe, quienes escribieron las letras en papel las aprendieron antes que quienes las teclearon o vieron vídeos, y leyeron y deletrearon mejor palabras que no conocían. Que sepamos, nadie lo ha comprobado con el hangul.', source: 'Sobre el estudio (en inglés)',
+      all: 'Imprimir todas', one: 'Imprimir', from: 'Hojas de escritura, una por lección',
+    },
     title: 'Tabla del hangul: las 40 letras del alfabeto coreano con sonido', h1: 'Tabla del hangul',
     description: 'Todas las letras del alfabeto coreano en una página: nombre, sonido y una palabra grabada por un hablante coreano. Gratis para imprimir, con la tabla de sílabas.',
     intro: 'Las 40 letras del alfabeto coreano, con su nombre y su sonido. Toca una palabra para oírla en voz de un hablante coreano.',
@@ -29,6 +46,14 @@ const TEXT = {
     next: 'Una tabla sirve para consultar. Para leer sin ella, empieza por las lecciones: unas pocas letras cada vez, siempre en palabras reales.',
   },
   ja: {
+    write: {
+      title: 'ハングルの書き取り練習シート（書き順つき・無料印刷）', h1: '書き取り練習シート',
+      description: 'ハングルを手で書いて覚えるための無料の印刷用シート。全文字の書き順、なぞり書き、実際の韓国語の単語。レッスンごとに1ページです。',
+      intro: 'レッスンごとに1ページです。番号の順に書き方を確かめ、灰色の文字をなぞってから、空いたマスに書きましょう。書くたびに声に出してください。',
+      last: '最後の二マスは、左側を隠して、思い出しながら書きましょう。',
+      why: 'なぜ手で書くのか', whyText: 'アラビア文字を学ぶ大人42人の研究では、紙に書いて覚えた人のほうが、キーボードで打った人や動画を見た人より早く文字を覚え、初めて見る単語の読み書きもよくできました。ハングルで確かめた研究は、私たちの知るかぎりまだありません。', source: '研究について（英語）',
+      all: 'すべて印刷', one: '印刷', from: '書き取り練習シート（レッスンごとに1ページ）',
+    },
     title: 'ハングル一覧表 – 全40文字の読み方と音声', h1: 'ハングル一覧表',
     description: 'ハングル全40文字の名前、読み方、韓国語話者が読む単語の音声を1ページにまとめました。母音と子音の組み合わせ表つき。無料で印刷できます。',
     intro: 'ハングルの全40文字の名前と読み方です。単語を押すと、韓国語話者の音声が流れます。',
@@ -37,6 +62,14 @@ const TEXT = {
     next: '一覧表は、確かめるためのものです。表を見ずに読めるようになるには、レッスンから始めましょう。数文字ずつ、いつも実際の単語の中で覚えます。',
   },
   zh: {
+    write: {
+      title: '韩文字母书写练习纸（带笔顺，可免费打印）', h1: '书写练习纸',
+      description: '免费打印的韩文字母手写练习纸：全部字母的笔顺编号、描红格和真实的韩语单词。每课一页。',
+      intro: '每课一页。先按编号看笔顺，再描灰色的字，然后写满空格。每写一次，都把读音念出来。',
+      last: '最后两格，把左边遮住，凭记忆写。',
+      why: '为什么要用手写？', whyText: '一项研究让42名成年人学习阿拉伯字母。用纸笔书写的人，比用键盘打字或看视频的人学得更快，读写没见过的单词也更好。据我们所知，还没有人用韩文字母做过同样的研究。', source: '了解这项研究（英文）',
+      all: '全部打印', one: '打印', from: '书写练习纸（每课一页）',
+    },
     title: '韩文字母表 – 40个字母的发音和录音', h1: '韩文字母表',
     description: '一页看完全部40个韩文字母：名称、发音，以及韩语母语者朗读的单词录音。附辅音和元音组合表，可免费打印。',
     intro: '全部40个韩文字母的名称和发音。点单词，听韩语母语者的录音。',
@@ -57,30 +90,25 @@ const CONSONANTS = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', VOWELS = 'ㅏ�
 /** A recorded word that shows the letter well: it starts with it if possible, and sounds the way it is written. */
 export const exampleOf = (j, wordsWith) => wordsWith(j).find((w) => !w.said && RECORDINGS[w.ko]?.length && !UNCLEAR_START.has(w.ko));
 
-function chart(lang, course, T) {
-  const [dir, , tag] = EDITIONS[lang], up = dir ? '../../' : '../', my = TEXT[lang], url = (l) => `${SITE}${EDITIONS[l][0]}chart/`;
-  const row = (j) => {
-    const w = exampleOf(j, course.wordsWith);
-    return `<tr><th scope="row"><b lang="ko">${j}</b> <span lang="ko">${nameOf(j)}</span></th>
-<td>${text(course.LETTERS[j])}${course.BOTTOM[j] ? `<br><span class="muted">${text(course.BOTTOM[j])}</span>` : ''}</td>
-<td><button data-word="${w.ko}" aria-label="${esc(`${my.hear}: ${w.ko}, ${w.means}`)}"><span lang="ko">${w.ko}</span> <span class="muted">${esc(w.means)}</span></button></td></tr>`;
-  };
+/** A whole page around the content of <main>. `page` is its folder. */
+function frame(lang, T, page, { title, description }, main) {
+  const [dir, , tag] = EDITIONS[lang], up = dir ? '../../' : '../', url = (l) => `${SITE}${EDITIONS[l][0]}${page}/`;
   return `<!DOCTYPE html>
 <!-- Written by npm run pages. Change tools/pages.mjs or the lessons instead. -->
 <html lang="${tag}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(my.title)}</title>
-<meta name="description" content="${esc(my.description)}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url(lang)}">
 ${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${url('en')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rsef">
 <meta property="og:url" content="${url(lang)}">
-<meta property="og:title" content="${esc(my.title)}">
-<meta property="og:description" content="${esc(my.description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}images/share${lang === 'en' ? '' : `-${lang}`}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,11 +123,28 @@ ${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="
 <body>
 <header><a id="brand" href="../" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
 <nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([page, label]) => `<a href="../#${page}"${page === 'letters' ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
-<details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}">${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${up}${path}chart/" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>
-<main id="app" class="chart">
-<h1>${esc(my.h1)}</h1>
+<details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}">${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${up}${path}${page}/" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>
+<main id="app" class="${page}" data-page="${page}">
+${main}
+<footer><p>rsef.net · <a href="../#credits">${esc(T.lessons.sources)}</a></p></footer>
+</main>
+<script type="module" src="${up}js/paper.js"></script>
+</body>
+</html>
+`;
+}
+
+function chart(lang, course, T) {
+  const my = TEXT[lang];
+  const row = (j) => {
+    const w = exampleOf(j, course.wordsWith);
+    return `<tr><th scope="row"><b lang="ko">${j}</b> <span lang="ko">${nameOf(j)}</span></th>
+<td>${text(course.LETTERS[j])}${course.BOTTOM[j] ? `<br><span class="muted">${text(course.BOTTOM[j])}</span>` : ''}</td>
+<td><button data-word="${w.ko}" aria-label="${esc(`${my.hear}: ${w.ko}, ${w.means}`)}"><span lang="ko">${w.ko}</span> <span class="muted">${esc(w.means)}</span></button></td></tr>`;
+  };
+  return frame(lang, T, 'chart', my, `<h1>${esc(my.h1)}</h1>
 <p>${esc(my.intro)}</p>
-<div class="row"><a class="button primary" href="../#lesson-1">${esc(my.learn)}</a><button id="print" hidden>${esc(my.print)}</button></div>
+<div class="row"><a class="button primary" href="../#lesson-1">${esc(my.learn)}</a><button data-print hidden>${esc(my.print)}</button></div>
 <p class="muted note" id="note" role="status"></p>
 ${course.CHART.map(({ name, letters }) => `<section>
 <h2>${text(name)}</h2>
@@ -115,13 +160,63 @@ ${[...CONSONANTS].map((c) => `<tr><th scope="row">${c}</th>${[...VOWELS].map((v)
 </tbody></table>
 </section>
 <p>${esc(my.next)}</p>
-<p><a class="button primary" href="../#lesson-1">${esc(T.lessons.jumpIn)}</a></p>
-<footer><p>rsef.net · <a href="../#credits">${esc(T.lessons.sources)}</a></p></footer>
-</main>
-<script type="module" src="${up}js/chart.js"></script>
-</body>
-</html>
-`;
+<p><a href="../write/">${esc(my.write.from)}</a></p>
+<p><a class="button primary" href="../#lesson-1">${esc(T.lessons.jumpIn)}</a></p>`);
+}
+
+// ---------- writing sheets ----------
+const COLUMNS = 8;
+
+/** Up to four short words of a lesson that together use as many of its new letters as possible. */
+export function wordsToWrite(lesson) {
+  const left = new Set([...lesson.fresh, ...lesson.bottom]), out = [];
+  const upTo = (n) => lesson.words.filter((w) => w.ko.length <= n);
+  const pool = upTo(2).length >= 3 ? upTo(2) : upTo(3);
+  while (out.length < 4 && pool.length) {
+    const score = (w) => letters(w.ko).filter((j) => left.has(j)).length;
+    const [best] = pool.splice(pool.indexOf(pool.reduce((a, b) => (score(b) > score(a) ? b : a))), 1);
+    out.push(best);
+    letters(best.ko).forEach((j) => left.delete(j));
+  }
+  return out.sort((a, b) => a.ko.length - b.ko.length);
+}
+
+const line = (label, inside) => `<svg class="line" viewBox="-1 -1 ${COLUMNS * 100 + 2} 102" role="img" aria-label="${esc(label)}"><use href="#grid"/>${inside}</svg>`;
+/** The letter with numbered strokes, twice in grey, then empty boxes. */
+const letterLine = (j) => line(`${j} ${nameOf(j)}`, `<use href="#n${j}"/>${[1, 2].map((i) => `<use href="#s${j}" x="${i * 100}" class="trace"/>`).join('')}`);
+/** The word, once more in grey, then empty boxes. A long word only once, in grey, to leave room for writing it. */
+const wordLine = (ko) => line(ko, (ko.length > 2 ? [...ko] : [...ko, ...ko]).map((s, i) => `<text x="${i * 100 + 50}" y="51"${i < ko.length && ko.length <= 2 ? '' : ' class="trace"'}>${s}</text>`).join(''));
+
+function shapes(all) {
+  const strokes = (j) => STROKES[j].map((points) => `<polyline points="${points}"/>`).join('');
+  const cell = Array.from({ length: COLUMNS }, (_, i) => `<path class="guide" d="M${i * 100 + 50} 0v100"/><path class="box" d="M${i * 100} 0v100"/>`).join('');
+  return `<svg width="0" height="0" class="shapes" aria-hidden="true">
+<g id="grid"><path class="guide" d="M0 50h${COLUMNS * 100}"/>${cell}<path class="box" d="M0 0h${COLUMNS * 100}v100H0"/></g>
+${all.map((j) => `<g id="s${j}" class="letter-shape">${strokes(j)}</g>
+<g id="n${j}">${`<use href="#s${j}"/>`}${STROKES[j].map((p, i) => { const [x, y] = numberAt(p); return `<text class="number" x="${+x.toFixed(1)}" y="${+y.toFixed(1)}">${i + 1}</text>`; }).join('')}</g>`).join('\n')}
+</svg>`;
+}
+
+function write(lang, course, T) {
+  const my = TEXT[lang].write;
+  const fresh = (l) => [...(l.fresh.includes('ㅖ') ? `${l.fresh}ㅒ` : l.fresh)]; // no lesson introduces the rare ㅒ
+  const sheet = (l) => `<section class="sheet" id="lesson-${l.id}">
+<div class="head"><h2>${l.id}. ${text(l.title)}</h2><button data-print hidden aria-label="${esc(`${my.one}: ${T.lesson.name(l.id)}`)}">${esc(my.one)}</button></div>
+${fresh(l).map(letterLine).join('\n')}
+${wordsToWrite(l).map((w) => `<p class="say"><button data-word="${w.ko}" aria-label="${esc(`${TEXT[lang].hear}: ${w.ko}, ${w.means}`)}"><span lang="ko">${w.ko}</span> <span class="muted">${esc(w.means)}</span></button></p>
+${wordLine(w.ko)}`).join('\n')}
+<p class="foot muted">${esc(my.last)} <span class="site">rsef.net</span></p>
+</section>`;
+  return frame(lang, T, 'write', my, `${shapes([...new Set(course.LESSONS.flatMap(fresh))])}
+<h1>${esc(my.h1)}</h1>
+<p>${esc(my.intro)}</p>
+<div class="row"><button data-print hidden>${esc(my.all)}</button><a class="button" href="../chart/">${esc(TEXT[lang].h1)}</a></div>
+<p class="muted note" id="note" role="status"></p>
+${course.LESSONS.map(sheet).join('\n')}
+<section class="why">
+<h2>${esc(my.why)}</h2>
+<p>${esc(my.whyText)} <a href="https://www.psychologicalscience.org/news/2021-july-handwriting-learning-to-read.html">${esc(my.source)}</a></p>
+</section>`);
 }
 
 /** What stands in <main> until the site's code takes over: the same as a newcomer then sees. */
@@ -140,7 +235,7 @@ try {
 <ol class="lessons">
 ${course.LESSONS.map((l) => `<li><a href="#lesson-${l.id}"${l.id === 1 ? ' class="next"' : ''}><b>${l.id}. ${text(l.title)}</b><span class="state"></span><span lang="ko" class="ko">${l.sample ?? [...(l.fresh || l.bottom)].join(' ')}</span></a></li>`).join('\n')}
 </ol>
-<p><a href="chart/">${esc(T.letters.chart)}</a></p>
+<p><a href="chart/">${esc(T.letters.chart)}</a><br><a href="write/">${esc(T.letters.sheets)}</a></p>
 </div>
 <!-- to here -->`;
 }
@@ -151,6 +246,7 @@ export async function pages() {
   for (const [lang, [dir]] of Object.entries(EDITIONS)) {
     const course = await import(`../js/lessons.${lang}.js`), { T } = await import(`../js/text.${lang}.js`);
     out[`${dir}chart/index.html`] = chart(lang, course, T);
+    out[`${dir}write/index.html`] = write(lang, course, T);
     const html = fs.readFileSync(new URL(`${dir}index.html`, root), 'utf8').replaceAll('\r\n', '\n');
     out[`${dir}index.html`] = html.replace(/(<main id="app"[^>]*>)(?:<!-- from here[\s\S]*?<!-- to here -->)?/, (_, main) => main + start(lang, course, T));
   }

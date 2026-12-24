@@ -143,6 +143,7 @@ export const T = {
   // ---------- 字母表 ----------
   letters: {
     chart: '一页看完40个字母（可打印）',
+    sheets: '书写练习纸（可打印）',
     title: '全部字母', intro: '点一个字母，看笔顺和发音，听真实的单词。',
     more: (n) => `还有${n}个`, hear: (word, means) => `听${word}（${means}）`, practise: (id) => `在第${id}课练习`,
     name: '名称：', names: '字母的名称',

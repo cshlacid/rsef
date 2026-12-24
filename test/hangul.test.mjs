@@ -7,7 +7,7 @@ import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } fr
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
 import { renumber } from '../js/store.js';
 import { sizes, worker } from '../tools/offline.mjs';
-import { EDITIONS, exampleOf, pages } from '../tools/pages.mjs';
+import { EDITIONS, exampleOf, pages, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
@@ -217,12 +217,26 @@ test('the letter charts and the first look of the start pages are up to date (np
   for (const [file, content] of Object.entries(await pages())) {
     assert.ok(fs.readFileSync(new URL(file, site), 'utf8').replaceAll('\r\n', '\n') === content, file);
     assert.ok(map.includes(`<loc>https://rsef.net/${file.replace('index.html', '')}</loc>`), `${file} in the sitemap`);
-    for (const [, link] of content.matchAll(/(?:href|src)="(\.\.\/[^"#]*|chart\/)["#]/g)) {
+    for (const [, link] of content.matchAll(/(?:href|src)="(\.\.\/[^"#]*|chart\/|write\/)["#]/g)) {
       const at = new URL(link, new URL(file, site));
       assert.ok(fs.existsSync(at.href.endsWith('/') ? new URL('index.html', at) : at), `${file}: ${link}`);
     }
   }
 });
+
+for (const [lang, [dir]] of Object.entries(EDITIONS))
+  test(`${lang}: the writing sheets cover all 40 letters, with words made of letters taught so far`, () => {
+    const { LESSONS } = COURSES[lang];
+    const html = fs.readFileSync(new URL(`../${dir}write/index.html`, import.meta.url), 'utf8');
+    assert.equal(new Set(html.match(/href="#n[ㄱ-ㅣ]"/g)).size, 40);
+    assert.equal(html.match(/class="sheet"/g).length, LESSONS.length);
+    assert.ok(!/undefined|NaN|\[object/.test(html));
+    for (const l of LESSONS) {
+      const words = wordsToWrite(l);
+      assert.ok(words.length >= 3, `lesson ${l.id}`);
+      assert.ok(l.fresh.length + l.fresh.includes('ㅖ') + words.length <= 11, `lesson ${l.id} fits on one page`);
+    }
+  });
 
 for (const [lang, [dir]] of Object.entries(EDITIONS))
   test(`${lang}: the chart has all 40 letters, each with a word that can be heard`, () => {

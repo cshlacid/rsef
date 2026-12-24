@@ -32,10 +32,10 @@
 <header><a id="brand" href="../" aria-label="rsef, inicio"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
 <nav id="menu" aria-label="Principal"><a href="../#lessons">Lecciones</a><a href="../#how">Reglas</a><a href="../#letters" aria-current="true">Letras</a><a href="../#practice">Práctica</a><a href="../#signs">Letreros</a></nav>
 <details id="languages"><summary aria-label="Idiomas: Español">Español</summary><div><a href="../../chart/" lang="en" hreflang="en">English</a><a href="../../es/chart/" lang="es" hreflang="es" aria-current="true">Español</a><a href="../../ja/chart/" lang="ja" hreflang="ja">日本語</a><a href="../../zh/chart/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
-<main id="app" class="chart">
+<main id="app" class="chart" data-page="chart">
 <h1>Tabla del hangul</h1>
 <p>Las 40 letras del alfabeto coreano, con su nombre y su sonido. Toca una palabra para oírla en voz de un hablante coreano.</p>
-<div class="row"><a class="button primary" href="../#lesson-1">Aprenderlas paso a paso</a><button id="print" hidden>Imprimir la tabla</button></div>
+<div class="row"><a class="button primary" href="../#lesson-1">Aprenderlas paso a paso</a><button data-print hidden>Imprimir la tabla</button></div>
 <p class="muted note" id="note" role="status"></p>
 <section>
 <h2>Tus cinco vocales</h2>
@@ -213,9 +213,10 @@
 </tbody></table>
 </section>
 <p>Una tabla sirve para consultar. Para leer sin ella, empieza por las lecciones: unas pocas letras cada vez, siempre en palabras reales.</p>
+<p><a href="../write/">Hojas de escritura, una por lección</a></p>
 <p><a class="button primary" href="../#lesson-1">Ir a la lección 1</a></p>
 <footer><p>rsef.net · <a href="../#credits">Fuentes y licencias</a></p></footer>
 </main>
-<script type="module" src="../../js/chart.js"></script>
+<script type="module" src="../../js/paper.js"></script>
 </body>
 </html>
