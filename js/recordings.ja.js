@@ -291,23 +291,26 @@ export const RECORDINGS = {
  ],
  "견": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Ko-%EA%B2%AC.ogg/Ko-%EA%B2%AC.ogg.mp3",
+   "url": "audio/acac.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/Ko-%EA%B2%AC.ogg/Ko-%EA%B2%AC.ogg.mp3"
   }
  ],
  "겸": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Ko-%EA%B2%B8.ogg/Ko-%EA%B2%B8.ogg.mp3",
+   "url": "audio/acb8.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Ko-%EA%B2%B8.ogg/Ko-%EA%B2%B8.ogg.mp3"
   }
  ],
  "경": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/Ko-%EA%B2%BD.ogg/Ko-%EA%B2%BD.ogg.mp3",
+   "url": "audio/acbd.mp3",
    "by": "HappyMidnight",
-   "license": "CC BY-SA 4.0"
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/Ko-%EA%B2%BD.ogg/Ko-%EA%B2%BD.ogg.mp3"
   }
  ],
  "나이지리아": [

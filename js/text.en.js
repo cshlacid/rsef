@@ -26,7 +26,7 @@ export const T = {
     seeHow: 'See how it works first', jumpIn: 'Jump into lesson 1',
     stillOpen: (name) => `${name} is still open.`,
     due: (n) => (n === 1 ? '1 word is ready to review.' : `${n} words are ready to review.`),
-    reviewNow: 'Review now', next: 'Next',
+    startOver: 'Start it over', reviewNow: 'Review now', next: 'Next',
     scope: 'This course teaches reading and writing the alphabet, not Korean grammar. Your progress is saved in this browser only.',
     voices: (names) => `Voices: volunteers ${names}, on Wikimedia Commons. `, sources: 'Sources and licences',
   },
@@ -36,6 +36,9 @@ export const T = {
     result: (percent) => `${percent}% right first time`,
     another: 'Worth another look: ', comeBack: '. Today’s words come back for review tomorrow.',
     noMistakes: 'No mistakes. Today’s words come back for review, starting tomorrow.',
+    missed: (n) => (n === 1 ? 'Practise the one you missed' : `Practise the ${n} you missed`),
+    shaky: 'Some of this hasn’t settled yet. Going over the questions you missed will make the rest easier.',
+    last: 'That was the last lesson. Now try your reading on real signs and menus.',
     nextUp: (title) => `Next: ${title}`, again: 'Do it again', all: 'All lessons', start: 'Start',
   },
 

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
+import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
+import { lessonPlan, oldWords, comingBack, againPlan, stillValid } from '../js/plan.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
@@ -180,6 +181,49 @@ for (const [lang, course] of Object.entries(COURSES)) {
     assert.ok(misses.includes('고'));
     assert.ok(samePlace(firstDifference('코', '고')));
     assert.ok(!samePlace(firstDifference('코', '카')));
+  });
+
+  test(`${lang}: the right answer can't be found by looking for what the answers have in common`, () => {
+    let guessed = 0, asked = 0;
+    for (const { ko, lesson, said } of Object.values(WORDS)) {
+      if (lesson === Infinity || said) continue;
+      for (let i = 0; i < 5; i++) {
+        const all = choicesFor(ko, knownAt(lesson), bottomsAt(lesson));
+        assert.ok(all.includes(ko) && new Set(all.map(soundKey)).size === all.length && all.length >= 3, `${ko}: ${all}`);
+        const far = all.map((a) => all.reduce((sum, b) => sum + distance(a, b), 0));
+        const closest = all.filter((_, k) => far[k] === Math.min(...far));
+        asked++;
+        if (closest.includes(ko)) guessed += 1 / closest.length;
+      }
+    }
+    assert.ok(guessed / asked < 0.3, `${Math.round((100 * guessed) / asked)}% without listening`);
+  });
+
+  for (const l of LESSONS)
+    test(`${lang}: lesson ${l.id} asks nothing it has just shown, and brings earlier letters back`, () => {
+      const WORD = ['meet', 'meetLink', 'pick', 'link', 'build', 'read'];
+      for (let i = 0; i < 20; i++) {
+        const plan = lessonPlan(l, course);
+        assert.deepEqual(JSON.parse(JSON.stringify(plan)), plan, 'can be saved');
+        assert.ok(plan.length >= 12 && plan.length <= 40, `${plan.length} steps`);
+        for (const step of plan) assert.ok(stillValid(step, WORDS), step.join(' '));
+        plan.forEach(([kind, w], k) => {
+          const before = plan[k - 1];
+          if (before && WORD.includes(kind) && WORD.includes(before[0])) assert.notEqual(before[1], w, `${before} then ${kind}`);
+        });
+        for (const f of l.fresh) assert.ok(plan.some(([k, w]) => k === 'pick' && letters(w).includes(f)), f);
+        const old = oldWords(l, course), seen = old.flatMap((w) => [...w].flatMap((s) => split(s).map((j, k) => (k === 2 ? '_' + j : j))));
+        for (const j of comingBack(l, LESSONS)) assert.ok(seen.includes(j), `${j} comes back (${old})`);
+        for (const w of old) assert.ok(WORDS[w].lesson < l.id && !WORDS[w].said, w);
+        assert.ok(l.id === 1 || old.length >= 3);
+      }
+    });
+
+  test(`${lang}: whatever a lesson teaches returns within three lessons`, () => {
+    for (const l of LESSONS.slice(0, -1)) for (const j of [...l.fresh, ...[...l.bottom].map((c) => '_' + c)])
+      assert.equal(LESSONS.filter((x) => comingBack(x, LESSONS).includes(j)).length, 1, j);
+    assert.deepEqual(againPlan([['pick', '나', 1]], 1), [['build', '나', 1]]);
+    assert.ok(!stillValid(['compare', ['나', '없는말'], '나'], WORDS));
   });
 
   test(`${lang}: the chart shows all 40 letters once, each with a hint`, () => {

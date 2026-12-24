@@ -12,7 +12,8 @@
 - 언어별 파일: `js/lessons.*.js` 레슨 순서와 설명, `js/words.*.js` 레슨 밖의 추가 단어와 듣기 전용 단어, `js/text.*.js` 화면 문구(모든 언어의 항목이 같아야 하고, 테스트가 확인한다)
 - 언어를 추가할 때: 위 세 파일과 `<언어>/index.html`, `<언어>/site.webmanifest`를 만들고, `js/languages.js`의 `EDITIONS`, 각 페이지의 `hreflang`, `sitemap.xml`, `tools/fetch-fonts.mjs`, 테스트의 언어 목록에 넣는다. 언어별 근거와 계획은 `research/languages.md`에 있다.
 - `js/make-course.js` 레슨 목록을 단어 사전으로 바꾸는 공통 코드
-- `js/app.js` 메뉴, 페이지 이동, 진행 중인 레슨 이어하기
+- `js/app.js` 메뉴, 페이지 이동, 진행 중인 레슨 이어하기. 레슨, 복습, 연습은 한 문제마다 저장되어 브라우저를 닫아도 7일 안에는 이어서 할 수 있다.
+- `js/plan.js` 레슨에서 무엇을 어떤 순서로 물을지 정한다. 방금 보여준 단어는 바로 묻지 않고, 배운 글자는 다음 세 레슨 안에 반드시 다시 나온다(테스트가 확인한다). 정답률이 70%보다 낮으면 다음 레슨보다 틀린 문제 연습을 먼저 권한다.
 - `js/steps.js` 문제 유형(보고 읽기, 듣고 고르기, 비슷한 소리 비교, 연음, 조합하기, 쓰기, 외래어 읽기)
 - `js/signs.js` 간판·메뉴판 읽기와 글꼴 비교, `js/faces.js` 글꼴
 - `fonts/` 간판용 글꼴 6종(SIL OFL, 라이선스 문서 포함). 사이트에 나오는 글자만 들어 있어, 단어나 간판을 추가하면 `npm run fetch-fonts`를 다시 실행한다. `css/fonts.css`도 이 도구가 만든다.
@@ -23,7 +24,7 @@
 - `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보낸다(`#letters` → `/letters`). 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
 - `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy, soundfile 필요)가 `audio/`의 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
-- `js/hangul.js` 글자 조합·분해, 오답 만들기
+- `js/hangul.js` 글자 조합·분해, 오답 만들기. 보기 네 개는 고·코·거·커처럼 서로 엇갈리게 만들어, 듣지 않고 모양만 보고는 정답을 고를 수 없게 한다.
 - `js/recordings.js`, `js/recordings.extra.js`, `js/recordings.{es,ja,zh}.js`(다른 목록에 없는 각 언어판 단어) 원어민 녹음 목록 (Wikimedia Commons). 대부분 CC0이고, `license`가 적힌 것은 CC BY-SA 4.0이라 출처 표시가 필요하다. `js/credits.js`가 출처 페이지(`#credits`)를 만든다.
 - `images/` 공유 미리보기 그림과 아이콘. `npm start`를 켠 채 `npm run make-images`로 다시 만든다(원본은 `tools/images.html`).
 - `tools/fetch-audio.mjs` 목록에 있는 녹음을 `audio/`로 내려받는다. `npm run fetch-audio`, 중단 후 다시 실행해도 이어서 받는다.

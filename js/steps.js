@@ -1,6 +1,6 @@
 // The exercises. Each one is a function of its content that returns a step: step(ctx) -> { el, start }.
 import { LESSONS, LETTERS, BOTTOM, WORDS, LOAN_HINTS, CUES, knownAt, bottomsAt, T } from './course.js';
-import { split, letters, compose, soundKey, nearMisses, firstDifference, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
+import { split, letters, compose, soundKey, choicesFor, firstDifference, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
 import { h, ko, shuffle, listenButtons, mark } from './ui.js';
 import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
 import { PITCH } from './pitch.js';
@@ -68,13 +68,10 @@ const feedbackBox = () => h('div', { className: 'feedback', 'aria-live': 'polite
 // ---------- step: hear it, pick the spelling ----------
 export const pick = (word, lessonId) => (ctx) => {
   const audio = listenButtons(word);
-  const misses = shuffle(nearMisses(word, knownAt(lessonId), bottomsAt(lessonId))
-    .filter((w) => !unfair(word, w) && !(LESSONS[lessonId - 1].middle && rivalStart(word, w))));
-  // Always offer a plain/puffed/tight rival (고 for 코) when there is one: it's the hardest contrast.
-  const rival = misses.find((w) => samePlace(firstDifference(word, w)));
-  const wrong = [...new Set([rival, ...misses])].filter(Boolean).slice(0, 3);
+  const middle = LESSONS[lessonId - 1].middle;
+  const fair = (w) => !unfair(word, w) && !(middle && rivalStart(word, w));
   const fb = feedbackBox();
-  const buttons = shuffle([word, ...wrong]).map((w) => h('button', { lang: 'ko', onclick: () => {
+  const buttons = choicesFor(word, knownAt(lessonId), bottomsAt(lessonId), fair).map((w) => h('button', { lang: 'ko', onclick: () => {
     const ok = w === word;
     mark(buttons, word, w);
     ctx.answer(word, ok);
@@ -142,8 +139,7 @@ export const typeface = (word, lessonId) => (ctx) => {
   const face = shuffle(Object.keys(FACES))[0];
   const audio = listenButtons(word);
   const fb = feedbackBox();
-  const wrong = shuffle(nearMisses(word, knownAt(lessonId), bottomsAt(lessonId))).slice(0, 3);
-  const buttons = shuffle([word, ...wrong]).map((w) => h('button', { lang: 'ko', onclick: () => {
+  const buttons = choicesFor(word, knownAt(lessonId), bottomsAt(lessonId)).map((w) => h('button', { lang: 'ko', onclick: () => {
     const ok = w === word;
     mark(buttons, word, w);
     ctx.answer(word, ok);
@@ -390,19 +386,3 @@ export const decode = (word) => (ctx) => {
       hints.map(([j, text]) => h('p', {}, ko(j), ` ${text}.`))),
     h('div', { className: 'choices text' }, buttons), fb);
 };
-
-// ---------- putting a lesson together ----------
-/** The shortest words that between them introduce everything new in the lesson. */
-export function firstMeetings(l) {
-  const left = new Set([...l.fresh, ...[...l.bottom].map((c) => '_' + c)]);
-  const chosen = [];
-  for (const { ko: w } of [...l.words].sort((a, b) => a.ko.length - b.ko.length)) {
-    const news = [...w].flatMap((s) => {
-      const [o, v, c] = split(s);
-      return [o, v, '_' + c];
-    }).filter((x) => left.has(x));
-    if (news.length) chosen.push(w);
-    news.forEach((x) => left.delete(x));
-  }
-  return chosen;
-}

@@ -1,10 +1,10 @@
 // Pages, menu and the running of lessons. Pages live in the address (#how, #lesson-3),
 // so the browser's back button works and learners can move around freely.
 import { LANG, LESSONS, WORDS, CONTRASTS, RANGES, T } from './course.js';
-import { split } from './hangul.js';
 import { preload } from './audio.js';
 import { h, ko, shuffle, show } from './ui.js';
-import { tip, meet, pick, read, typeface, compare, meetLink, link, build, write, decode, firstMeetings } from './steps.js';
+import { tip, meet, pick, read, typeface, compare, meetLink, link, build, write, decode } from './steps.js';
+import { lessonPlan, againPlan, twoPasses, stillValid } from './plan.js';
 import { letterRows, lettersPage } from './letters.js';
 import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
@@ -16,127 +16,149 @@ import { feedbackCard, feedbackNote } from './feedback.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
-let session = null; // survives moving to another page, so it can be continued
+/** How to show each kind of step. A session keeps its steps as plain data, so it can be saved half-way. */
+const SHOW = {
+  tip: (id) => tip(LESSONS[id - 1]),
+  meet: (w, id) => meet(w, new Set(LESSONS[id - 1].fresh), new Set(LESSONS[id - 1].bottom)),
+  pick, read, build, write, decode, compare, meetLink, link, faces: typeface,
+};
+/** What follows when a session of each type is finished. */
+const FINISH = { lesson: lessonDone, again: againDone, review: reviewDone, practice: practiceDone };
+const nameOf = ({ type, id }) => (id ? T.lesson.name(id) : T[type].name);
+const hashOf = ({ type, id }) => (type === 'lesson' ? `#lesson-${id}` : '#session');
+const KEEP = 7 * 86400000;
 
-function begin(hash, name, steps, onEnd) {
-  let i = 0, asked = 0, right = 0, answered = false;
-  const missed = new Set(), seen = new Set(), retries = new Set();
-  const bar = h('progress', { 'aria-label': T.progress });
-  const top = h('div', { className: 'top' }, h('span', { className: 'muted' }, name), bar);
+let session = restore(); // survives moving to another page and closing the browser
 
-  function next() {
-    i++;
-    answered = false;
-    if (i < steps.length) return draw();
-    session = null;
-    onEnd({ asked, percent: asked ? Math.round((right / asked) * 100) : 100, missed: [...missed], seen: [...seen] });
-  }
-  const ctx = {
-    next,
-    // Only first attempts count towards the score. A missed question returns once, a few steps
-    // later; after that it waits for tomorrow's review, so nobody gets stuck on one sound.
-    answer(word, ok) {
-      const step = steps[i];
-      answered = true;
-      seen.add(word);
-      if (!ok) missed.add(word);
-      if (retries.has(step)) return;
-      asked++;
-      if (ok) right++;
-      else {
-        const retry = (c) => step(c);
-        retries.add(retry);
-        steps.splice(i + 4, 0, retry);
-      }
-    },
-  };
-  function draw() {
-    document.title = T.title.step(name);
-    bar.max = steps.length;
-    bar.value = i;
-    const body = steps[i](ctx);
-    show(top, body.el ?? body);
-    body.start?.();
-  }
-  session = {
-    hash, name,
-    // Coming back after answering moves on, so the same question isn't counted twice.
-    resume: () => (answered ? next() : draw()),
-  };
-  if (location.hash === hash) draw();
-  else location.hash = hash; // the router resumes it
+function restore() {
+  const s = store.openSession();
+  try {
+    const usable = Date.now() - s.at < KEEP && s.step < s.steps.length && FINISH[s.type]
+      && s.steps.every(({ show: x }) => SHOW[x[0]] && stillValid(x, WORDS)) && (!s.id || LESSONS[s.id - 1]);
+    if (!usable) return null;
+    preload(s.steps.slice(s.step, s.step + 12).flatMap(({ show: [, w] }) => w).filter((w) => WORDS[w]));
+    return s;
+  } catch { return null; }
 }
+const keep = () => store.keepSession(Object.assign(session, { at: Date.now() }));
+
+function begin(type, plan, more = {}) {
+  session = { type, ...more, steps: plan.map((x) => ({ show: x })), step: 0, asked: 0, right: 0, answered: false, missed: [], wrong: [], seen: [] };
+  if (location.hash === hashOf(session)) draw();
+  else location.hash = hashOf(session); // the router resumes it
+}
+
+function next() {
+  session.step++;
+  session.answered = false;
+  if (session.step < session.steps.length) return draw();
+  const s = session;
+  session = null;
+  store.keepSession(null);
+  FINISH[s.type]({ ...s, percent: s.asked ? Math.round((s.right / s.asked) * 100) : 100 });
+}
+
+// Only first attempts count towards the score. A missed question returns once, a few steps
+// later; after that it waits for tomorrow's review, so nobody gets stuck on one sound.
+function answer(word, ok) {
+  const s = session, now = s.steps[s.step];
+  s.answered = true;
+  if (!s.seen.includes(word)) s.seen.push(word);
+  if (!ok && !s.missed.includes(word)) s.missed.push(word);
+  if (!now.retry) {
+    s.asked++;
+    if (ok) s.right++;
+    else {
+      s.wrong.push(now.show);
+      s.steps.splice(s.step + 4, 0, { show: now.show, retry: true });
+    }
+  }
+  keep();
+}
+
+function draw() {
+  const name = nameOf(session), [kind, ...args] = session.steps[session.step].show;
+  document.title = T.title.step(name);
+  const bar = h('progress', { 'aria-label': T.progress });
+  bar.max = session.steps.length;
+  bar.value = session.step;
+  const body = SHOW[kind](...args)({ next, answer });
+  show(h('div', { className: 'top' }, h('span', { className: 'muted' }, name), bar), body.el ?? body);
+  body.start?.();
+  if (session.step) keep(); // opening a lesson and leaving again is not worth remembering
+}
+
+// Coming back after answering moves on, so the same question isn't counted twice.
+const resume = () => (session.answered ? next() : draw());
 
 const recordAnswers = ({ seen, missed }) => seen.forEach((w) => store.grade(w, !missed.includes(w)));
 
-/** Two passes over the sets, so most contrasts come up with either word as the answer. */
-const twoPasses = (sets) => [...shuffle(sets), ...shuffle(sets)];
-
 function lesson(l) {
-  preload(l.words.map((w) => w.ko));
-  const fresh = new Set(l.fresh), bottoms = new Set(l.bottom);
-  const meets = firstMeetings(l);
-  const plain = l.words.filter((w) => !w.loan).map((w) => w.ko);
-  const loans = l.words.filter((w) => w.loan).map((w) => w.ko);
+  preload([...l.words.map((w) => w.ko), ...(l.sets ?? []).flat()]);
+  begin('lesson', lessonPlan(l, { LESSONS, WORDS }), { id: l.id });
+}
 
-  const steps = [tip(l)];
-  if (l.linking || l.clusters) {
-    const some = shuffle(plain);
-    some.slice(0, 3).forEach((w) => steps.push(meetLink(w), link(w)));
-    some.slice(3, 8).forEach((w) => steps.push(link(w)));
-    some.slice(8).forEach((w) => steps.push(read(w)));
-  } else {
-    for (const w of meets) steps.push(meet(w, fresh, bottoms), pick(w, l.id));
-    if (l.sets) {
-      preload(l.sets.flat());
-      twoPasses(l.sets).slice(0, 6).forEach((set) => steps.push(compare(set, shuffle(set)[0])));
-    }
-    shuffle(plain).slice(0, 8).forEach((w, i) => steps.push([build, pick, read][i % 3](w, i % 3 < 2 && l.id)));
-    // Words from outside the course show whether the letters were learned, not just the words.
-    shuffle(Object.values(WORDS).filter((w) => w.extra && !w.loan && w.lesson === l.id)).slice(0, 2).forEach((w) => steps.push(read(w.ko, true)));
-  }
-  const blocks = new Map();
-  for (const w of meets)
-    for (const s of w) {
-      const [o, v, c] = split(s);
-      if (fresh.has(o) || fresh.has(v) || bottoms.has(c)) blocks.set(s, w);
-    }
-  shuffle([...blocks]).slice(0, 2).forEach(([s, w]) => steps.push(write(s, w)));
-  shuffle(loans).slice(0, 3).forEach((w) => steps.push(decode(w)));
+const ENOUGH = 70; // below this, the missed questions are suggested before the next lesson
 
-  begin(`#lesson-${l.id}`, T.lesson.name(l.id), steps, (result) => {
-    recordAnswers(result);
-    store.finishLesson(l.id, result.percent);
-    count('lesson_complete', { language: LANG, lesson: l.id, percent: result.percent });
-    const next = LESSONS[l.id];
-    show(
-      h('h1', {}, T.lesson.result(result.percent)),
-      result.missed.length
-        ? h('p', {}, T.lesson.another, ko(result.missed.join(', ')), T.lesson.comeBack)
-        : h('p', {}, T.lesson.noMistakes),
-      h('div', { className: 'row' },
-        next && h('a', { className: 'button primary', href: `#lesson-${next.id}` }, T.lesson.nextUp(next.title)),
-        h('button', { onclick: () => lesson(l) }, T.lesson.again),
-        h('a', { className: 'button', href: '#lessons' }, T.lesson.all)),
-      feedbackCard());
-  });
+/** Where to go after a lesson: the next one or, after the last, real signs. */
+const onward = (id, main) => {
+  const l = LESSONS[id];
+  return l ? h('a', { className: `button${main}`, href: `#lesson-${l.id}` }, T.lesson.nextUp(l.title))
+    : h('a', { className: `button${main}`, href: '#signs' }, T.signs.title);
+};
+
+function lessonDone(result) {
+  const { id, percent, missed, wrong } = result, l = LESSONS[id - 1], shaky = percent < ENOUGH;
+  recordAnswers(result);
+  store.finishLesson(id, percent);
+  count('lesson_complete', { language: LANG, lesson: id, percent });
+  const again = wrong.length > 0 && h('button', { className: shaky ? 'primary' : '', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length));
+  const on = onward(id, shaky ? '' : ' primary');
+  show(
+    h('h1', {}, T.lesson.result(percent)),
+    missed.length
+      ? h('p', {}, T.lesson.another, ko(missed.join(', ')), T.lesson.comeBack)
+      : h('p', {}, T.lesson.noMistakes),
+    shaky && h('p', {}, T.lesson.shaky),
+    !LESSONS[id] && h('p', {}, T.lesson.last),
+    h('div', { className: 'row' },
+      shaky ? [again, on] : [on, again],
+      h('button', { onclick: () => lesson(l) }, T.lesson.again),
+      h('a', { className: 'button', href: '#lessons' }, T.lesson.all)),
+    feedbackCard());
+}
+
+function againDone(result) {
+  const { id, percent, missed } = result;
+  recordAnswers(result);
+  show(
+    h('h1', {}, T.lesson.result(percent)),
+    missed.length > 0 && h('p', {}, T.lesson.another, ko(missed.join(', ')), T.lesson.comeBack),
+    h('div', { className: 'row' },
+      onward(id, ' primary'),
+      h('button', { onclick: () => lesson(LESSONS[id - 1]) }, T.lesson.again),
+      h('a', { className: 'button', href: '#lessons' }, T.lesson.all)));
 }
 
 function review(words) {
   preload(words);
-  begin('#session', T.review.name, shuffle(words).map((w, i) => (WORDS[w].said ? link(w) : i % 3 === 2 ? read(w) : (i % 3 ? build : pick)(w, WORDS[w].lesson))), (result) => {
-    recordAnswers(result);
-    show(
-      h('h1', {}, T.review.result(result.percent)),
-      h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
-      h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#lessons' }, T.lesson.all)));
-  });
+  begin('review', shuffle(words).map((w, i) => (WORDS[w].said ? ['link', w] : i % 3 === 2 ? ['read', w] : [i % 3 ? 'build' : 'pick', w, WORDS[w].lesson])));
+}
+
+function reviewDone(result) {
+  recordAnswers(result);
+  show(
+    h('h1', {}, T.review.result(result.percent)),
+    h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
+    h('div', { className: 'row' }, h('a', { className: 'button primary', href: '#lessons' }, T.lesson.all)));
 }
 
 // ---------- pages ----------
 const resumeBox = () => session && h('section', { className: 'notice' },
-  h('p', {}, T.lessons.stillOpen(session.name)),
-  h('a', { className: 'button primary', href: session.hash }, T.continue));
+  h('p', {}, T.lessons.stillOpen(nameOf(session))),
+  h('div', { className: 'row' },
+    h('a', { className: 'button primary', href: hashOf(session) }, T.continue),
+    session.type === 'lesson' && h('button', { onclick: () => lesson(LESSONS[session.id - 1]) }, T.lessons.startOver)));
 
 function lessonsPage() {
   document.title = T.title.home;
@@ -178,36 +200,40 @@ function practice() {
   const words = shuffle(inRange.filter((w) => !w.said || ['mix', 'read', 'faces', 'decode'].includes(choice.kind)).map((w) => w.ko));
   const loans = words.filter((w) => WORDS[w].loan);
   const make = {
-    read: (w) => read(w),
-    faces: (w) => typeface(w, WORDS[w].lesson),
-    pick: (w) => pick(w, WORDS[w].lesson),
-    build: (w) => build(w, WORDS[w].lesson),
-    write: (w) => write(shuffle([...w])[0], w),
-    decode: (w) => decode(w),
+    read: (w) => ['read', w],
+    faces: (w) => ['faces', w, WORDS[w].lesson],
+    pick: (w) => ['pick', w, WORDS[w].lesson],
+    build: (w) => ['build', w, WORDS[w].lesson],
+    write: (w) => ['write', shuffle([...w])[0], w],
+    decode: (w) => ['decode', w],
+    link: (w) => ['link', w],
   };
   let steps;
   if (CONTRASTS[choice.kind]) {
     const sets = CONTRASTS[choice.kind];
-    steps = twoPasses(sets).slice(0, ROUND).map((set) => compare(set, shuffle(set)[0]));
+    steps = twoPasses(sets).slice(0, ROUND).map((set) => ['compare', set, shuffle(set)[0]]);
     preload(sets.flat());
   } else if (choice.kind === 'decode') steps = loans.slice(0, ROUND).map(make.decode);
   else if (choice.kind === 'mix')
-    steps = words.slice(0, ROUND).map((w, i) => (WORDS[w].loan ? make.decode : WORDS[w].said ? link : [make.pick, make.build, make.read, make.write, make.read][i % 5])(w));
+    steps = words.slice(0, ROUND).map((w, i) => (WORDS[w].loan ? make.decode : WORDS[w].said ? make.link : [make.pick, make.build, make.read, make.write, make.read][i % 5])(w));
   else steps = words.slice(0, ROUND).map(make[choice.kind]);
 
   if (!steps.length) return practicePage(T.practice.none);
   if (!CONTRASTS[choice.kind]) preload(words.slice(0, ROUND));
-  begin('#session', T.practice.name, steps, (result) => {
-    // Words from lessons not yet taken stay out of the review pile.
-    recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
-    show(
-      h('h1', {}, result.asked ? T.lesson.result(result.percent) : T.practice.finished),
-      result.missed.length > 0 && h('p', {}, T.lesson.another, ko(result.missed.join(', ')), T.stop),
-      h('div', { className: 'row' },
-        h('button', { className: 'primary', onclick: practice }, T.practice.another),
-        h('a', { className: 'button', href: '#practice' }, T.practice.change),
-        h('a', { className: 'button', href: '#letters' }, T.practice.lookUp)));
-  });
+  begin('practice', steps, { choice: { ...choice } });
+}
+
+function practiceDone(result) {
+  Object.assign(choice, result.choice); // the page may have been reloaded since
+  // Words from lessons not yet taken stay out of the review pile.
+  recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
+  show(
+    h('h1', {}, result.asked ? T.lesson.result(result.percent) : T.practice.finished),
+    result.missed.length > 0 && h('p', {}, T.lesson.another, ko(result.missed.join(', ')), T.stop),
+    h('div', { className: 'row' },
+      h('button', { className: 'primary', onclick: practice }, T.practice.another),
+      h('a', { className: 'button', href: '#practice' }, T.practice.change),
+      h('a', { className: 'button', href: '#letters' }, T.practice.lookUp)));
 }
 
 function practicePage(problem) {
@@ -252,13 +278,14 @@ document.getElementById('menu').after(languages.menu);
 function route() {
   const hash = location.hash || '#lessons';
   const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
-  const known = l || PAGES[hash] || hash === '#credits' || session?.hash === hash;
+  const open = session && hashOf(session) === hash;
+  const known = l || PAGES[hash] || hash === '#credits' || open;
   const here = PAGES[hash] ? hash : l ? '#lessons' : '';
   document.getElementById('menu').replaceChildren(...Object.entries(PAGES).map(([href, [label]]) =>
     h('a', { href, ...(href === here && { 'aria-current': PAGES[hash] ? 'page' : 'true' }) }, label)));
   // The pages exist in every language; the lessons differ, so from a lesson you land on the other list.
   languages.keep(PAGES[hash] && hash !== '#lessons' || hash === '#credits' ? hash : '');
-  if (session?.hash === hash) session.resume();
+  if (open) resume();
   else if (l) lesson(l);
   else if (PAGES[hash]) PAGES[hash][1]();
   else if (hash === '#credits') creditsPage();

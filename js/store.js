@@ -23,6 +23,14 @@ export const scoreOf = (id) => state.done[id];
 export const finished = () => Object.keys(state.done).map(Number).sort((a, b) => a - b);
 export const started = () => Object.keys(state.done).length > 0;
 
+/** The lesson, review or practice round that is still open, or nothing. */
+export const openSession = () => state.open ?? null;
+export function keepSession(session) {
+  if (session) state.open = session;
+  else delete state.open;
+  save();
+}
+
 export function finishLesson(id, percent) {
   state.done[id] = Math.max(percent, state.done[id] ?? 0);
   save();

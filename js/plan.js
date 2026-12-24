@@ -1,0 +1,106 @@
+// What a lesson asks, and in which order. A step is plain data, [kind, ...arguments], so that a lesson
+// can be saved half-way and picked up again. app.js turns each step into an exercise.
+import { split } from './hangul.js';
+import { shuffle } from './shuffle.js';
+
+/** The letters of a word by place: 산 -> ㅅ ㅏ _ㄴ. The same letter at the bottom is a separate thing to learn. */
+const places = (word) => [...word].flatMap((s) => {
+  const [o, v, c] = split(s);
+  return c ? [o, v, '_' + c] : [o, v];
+});
+const taughtIn = (l) => [...l.fresh, ...[...l.bottom].map((c) => '_' + c)];
+
+/** The shortest words that between them introduce everything new in the lesson. */
+export function firstMeetings(l) {
+  const left = new Set(taughtIn(l));
+  const chosen = [];
+  for (const { ko: w } of [...l.words].sort((a, b) => a.ko.length - b.ko.length)) {
+    const news = places(w).filter((x) => left.has(x));
+    if (news.length) chosen.push(w);
+    news.forEach((x) => left.delete(x));
+  }
+  return chosen;
+}
+
+/** Letters whose turn it is to come back: what a lesson teaches is spread over the three lessons after it. */
+export const comingBack = (l, LESSONS) =>
+  LESSONS.filter((x) => x.id < l.id && x.id >= l.id - 3).flatMap((x) =>
+    taughtIn(x).filter((_, i) => x.id + 1 + (i % Math.min(3, LESSONS.length - x.id)) === l.id));
+
+/** Three to six words from earlier lessons that between them bring those letters back. */
+export function oldWords(l, { LESSONS, WORDS }) {
+  const left = new Set(comingBack(l, LESSONS));
+  const own = new Set(l.words.map((w) => w.ko));
+  const pool = shuffle(Object.values(WORDS).filter((w) => w.lesson < l.id && !w.said && !own.has(w.ko)).map((w) => w.ko));
+  const chosen = [];
+  while (pool.length && (chosen.length < 3 || (left.size && chosen.length < 6))) {
+    const gain = (w) => new Set(places(w).filter((x) => left.has(x))).size;
+    const best = pool.reduce((a, b) => (gain(b) > gain(a) ? b : a));
+    chosen.push(best);
+    pool.splice(pool.indexOf(best), 1);
+    places(best).forEach((x) => left.delete(x));
+  }
+  return chosen;
+}
+
+/** Show the words one by one, and ask for each only after something else has come in between. */
+function spaced(words, showIt, askIt, filler) {
+  const steps = words.flatMap((w, i) => (i ? [showIt(w), askIt(words[i - 1])] : [showIt(w)]));
+  if (words.length === 1 && filler) steps.push(filler);
+  if (words.length) steps.push(askIt(words.at(-1)));
+  return steps;
+}
+
+/** Two passes over the sets, so most contrasts come up with either word as the answer. */
+export const twoPasses = (sets) => [...shuffle(sets), ...shuffle(sets)];
+
+const ASK = ['build', 'pick', 'read'];
+const ask = (w, i, id) => (ASK[i % 3] === 'read' ? ['read', w] : [ASK[i % 3], w, id]);
+
+export function lessonPlan(l, course) {
+  const { WORDS } = course;
+  const meets = firstMeetings(l), heavy = meets.length >= 6;
+  const plain = l.words.filter((w) => !w.loan).map((w) => w.ko);
+  const loans = l.words.filter((w) => w.loan).map((w) => w.ko);
+  const old = oldWords(l, course);
+  const steps = [['tip', l.id]];
+
+  if (l.linking || l.clusters) {
+    const some = shuffle(plain);
+    steps.push(...spaced(some.slice(0, 3), (w) => ['meetLink', w], (w) => ['link', w]));
+    steps.push(...shuffle([
+      ...some.slice(3, 8).map((w) => ['link', w]),
+      ...some.slice(8).map((w) => ['read', w]),
+      ...old.map((w, i) => ask(w, i, l.id)),
+    ]));
+    return steps;
+  }
+
+  const filler = meets.length === 1 && old.length ? ['pick', old.shift(), l.id] : null;
+  steps.push(...spaced(meets, (w) => ['meet', w, l.id], (w) => ['pick', w, l.id], filler));
+  if (l.sets) steps.push(...twoPasses(l.sets).slice(0, heavy ? 4 : 6).map((set) => ['compare', set, shuffle(set)[0]]));
+  // Words not met yet come first, so the lesson isn't the same few words again and again.
+  const own = [...shuffle(plain.filter((w) => !meets.includes(w))), ...shuffle(plain.filter((w) => meets.includes(w)))].slice(0, heavy ? 3 : 5);
+  const mixed = shuffle([...own, ...old]);
+  if (mixed[0] === meets.at(-1)) mixed.push(mixed.shift());
+  steps.push(...mixed.map((w, i) => ask(w, i, l.id)));
+  // Words from outside the course show whether the letters were learned, not just the words.
+  steps.push(...shuffle(Object.values(WORDS).filter((w) => w.extra && !w.loan && w.lesson === l.id)).slice(0, 2).map((w) => ['read', w.ko, true]));
+
+  const news = new Set(taughtIn(l)), blocks = new Map();
+  for (const w of meets) for (const s of w) if (places(s).some((x) => news.has(x))) blocks.set(s, w);
+  steps.push(...shuffle([...blocks]).slice(0, 2).map(([s, w]) => ['write', s, w]));
+  steps.push(...shuffle(loans).slice(0, 3).map((w) => ['decode', w]));
+  return steps;
+}
+
+/** The questions that went wrong, asked in another way where there is one. */
+export const againPlan = (wrong, id) =>
+  shuffle(wrong).map((step) => {
+    const [kind, w] = step;
+    return kind === 'pick' ? ['build', w, id] : kind === 'build' ? ['read', w] : kind === 'read' ? ['pick', w, id] : step;
+  });
+
+/** Can this step still be shown? A lesson saved before an update may name words that are gone. */
+export const stillValid = ([kind, ...args], WORDS) =>
+  (kind === 'write' ? args.slice(1) : args).flat().filter((x) => typeof x === 'string').every((w) => WORDS[w]);

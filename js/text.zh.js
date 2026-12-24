@@ -24,7 +24,7 @@ export const T = {
     seeHow: '先看原理', jumpIn: '直接上第1课',
     stillOpen: (name) => `“${name}”还没有学完。`,
     due: (n) => `有${n}个词该复习了。`,
-    reviewNow: '现在复习', next: '下一课',
+    startOver: '从头开始', reviewNow: '现在复习', next: '下一课',
     scope: '这里只教字母的读写，不教韩语语法。学习进度只保存在这个浏览器里。',
     voices: (names) => `录音：${names}，由志愿者录制，发布在 Wikimedia Commons。`, sources: '来源和许可',
   },
@@ -34,6 +34,9 @@ export const T = {
     result: (percent) => `一次答对 ${percent}%`,
     another: '值得再看一遍的词：', comeBack: '。今天的词明天会再出现，供你复习。',
     noMistakes: '全部答对。今天的词从明天起会再出现，供你复习。',
+    missed: (n) => `练习答错的${n}题`,
+    shaky: '有些内容还不太熟。先把答错的题再练一遍，后面会更轻松。',
+    last: '这是最后一课。接下来试着读读真实的招牌和菜单吧。',
     nextUp: (title) => `下一课：${title}`, again: '再来一遍', all: '全部课程', start: '开始',
   },
 

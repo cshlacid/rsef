@@ -1,4 +1,6 @@
 // Hangul syllable arithmetic, plus "do these two spellings sound the same?".
+import { shuffle } from './shuffle.js';
+
 export const ONSETS = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
 export const VOWELS = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'];
 export const CODAS = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
@@ -127,6 +129,35 @@ export function linked(word, { keep = false, drop = false } = {}) {
     if (!drop) parts[at + 1][0] = letter;
   }
   return parts.map((p) => join(...p)).join('');
+}
+
+/** Both changes at once: 고 with 코 and 거 gives 커. Null if they change the same letter. */
+function bothChanges(word, x, y) {
+  const [w, a, b] = [word, x, y].map((t) => [...t].map(split));
+  let clash = false;
+  const out = w.map((block, i) => join(...block.map((letter, k) => {
+    const inX = a[i][k] !== letter, inY = b[i][k] !== letter;
+    if (inX && inY) clash = true;
+    return inX ? a[i][k] : b[i][k];
+  })));
+  return clash ? null : out.join('');
+}
+
+/**
+ * The word and three wrong answers. They form a square, 고 코 거 커: every answer is as close to the others
+ * as the right one, so it can't be found by looking for what the answers have in common.
+ * A plain/puffed/tight rival (고 for 코) comes first when there is one: it's the hardest contrast.
+ */
+export function choicesFor(word, known, bottoms, fair = () => true) {
+  const near = shuffle(nearMisses(word, known, bottoms).filter(fair));
+  near.sort((a, b) => samePlace(firstDifference(word, b)) - samePlace(firstDifference(word, a)));
+  for (const x of near)
+    for (const y of near) {
+      const both = x !== y && bothChanges(word, x, y);
+      const all = [word, x, y, both];
+      if (both && fair(both) && new Set(all.map(soundKey)).size === 4) return shuffle(all);
+    }
+  return shuffle([word, ...near.slice(0, 3)]);
 }
 
 /** How many letters must change to turn one word into another. */

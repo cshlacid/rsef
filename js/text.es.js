@@ -25,7 +25,7 @@ export const T = {
     seeHow: 'Ver primero cómo funciona', jumpIn: 'Ir a la lección 1',
     stillOpen: (name) => `${name}: la tienes a medias.`,
     due: (n) => (n === 1 ? 'Hay 1 palabra lista para repasar.' : `Hay ${n} palabras listas para repasar.`),
-    reviewNow: 'Repasar ahora', next: 'Siguiente',
+    startOver: 'Empezar de nuevo', reviewNow: 'Repasar ahora', next: 'Siguiente',
     scope: 'Este curso enseña a leer y escribir el alfabeto, no la gramática coreana. Tu progreso se guarda solo en este navegador.',
     voices: (names) => `Voces: ${names}, que las grabaron como voluntarios para Wikimedia Commons. `, sources: 'Fuentes y licencias',
   },
@@ -35,6 +35,9 @@ export const T = {
     result: (percent) => `${percent} % a la primera`,
     another: 'Vale la pena repasar: ', comeBack: '. Las palabras de hoy vuelven mañana para repasarlas.',
     noMistakes: 'Sin errores. Las palabras de hoy vuelven para repasarlas a partir de mañana.',
+    missed: (n) => (n === 1 ? 'Practicar la que fallaste' : `Practicar las ${n} que fallaste`),
+    shaky: 'Todavía hay cosas que no están firmes. Si repasas las preguntas que fallaste, lo que viene te costará menos.',
+    last: 'Era la última lección. Ahora prueba a leer letreros y cartas de verdad.',
     nextUp: (title) => `Siguiente: ${title}`, again: 'Repetir', all: 'Todas las lecciones', start: 'Empezar',
   },
 

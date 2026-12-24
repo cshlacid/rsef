@@ -24,7 +24,7 @@ export const T = {
     seeHow: 'まず、しくみを見る', jumpIn: 'レッスン1を始める',
     stillOpen: (name) => `「${name}」が途中です。`,
     due: (n) => `復習する単語が${n}個あります。`,
-    reviewNow: '復習する', next: '次はここ',
+    startOver: '最初からやり直す', reviewNow: '復習する', next: '次はここ',
     scope: '学ぶのは文字の読み書きで、韓国語の文法は扱いません。進みぐあいは、このブラウザーだけに保存されます。',
     voices: (names) => `声：${names}（Wikimedia Commonsに録音を提供したボランティア）。`, sources: '出典とライセンス',
   },
@@ -34,6 +34,9 @@ export const T = {
     result: (percent) => `一回で正解：${percent}%`,
     another: 'もう一度見ておきたい単語：', comeBack: '。今日の単語は、明日また復習に出ます。',
     noMistakes: '間違いなし。今日の単語は、明日から復習に出ます。',
+    missed: (n) => `間違えた${n}問を練習する`,
+    shaky: 'まだあやふやなところがあります。間違えた問題をもう一度練習しておくと、次が楽になります。',
+    last: 'これが最後のレッスンでした。今度は、本物の看板やメニューを読んでみましょう。',
     nextUp: (title) => `次へ：${title}`, again: 'もう一度', all: 'レッスン一覧', start: '始める',
   },
 

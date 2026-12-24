@@ -1,6 +1,7 @@
 // Small building blocks shared by every page.
 import { play } from './audio.js';
 import { T } from './course.js';
+export { shuffle } from './shuffle.js';
 
 /** Make an element: h('p', { className: 'muted' }, 'text', child, [more]) */
 export function h(tag, props = {}, ...kids) {
@@ -15,15 +16,6 @@ export function h(tag, props = {}, ...kids) {
 }
 
 export const ko = (text, cls = '') => h('span', { lang: 'ko', className: cls }, text);
-
-export function shuffle(list) {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /** Replace the page content and move focus to it. */
 export function show(...nodes) {
