@@ -12,6 +12,7 @@ export const T = {
   title: {
     home: 'rsef – Learn to read Hangul', step: (name) => `${name} – Hangul`, how: 'How Hangul works', letters: 'Letters – Hangul',
     practice: 'Practice – Hangul', signs: 'Signs – Hangul', voices: 'Voices – Hangul',
+    keyboard: 'Korean keyboard – Hangul',
   },
 
   audio: {
@@ -136,6 +137,11 @@ export const T = {
   letters: {
     title: 'All the letters', intro: 'Tap a letter to see how it’s written and said, and hear it in real words.',
     more: (n) => `${n} more`, hear: (word, means) => `Hear ${word}, ${means}`, practise: (id) => `Practise it in lesson ${id}`,
+    name: 'Its name: ', names: 'What the letters are called',
+    namesText: [
+      'You need the names when someone spells a word out for you. A consonant’s name is built from the letter itself: first with ㅣ, then at the bottom of 으. So ㄴ is 니은 and ㅁ is 미음. Three have a different second block: 기역 (not 기윽), 디귿 and 시옷. Doubled letters put 쌍, “twin”, in front.',
+      'A vowel’s name is just its sound: ㅏ is 아. There is no recording of the names yet, but you can already read them. Say them aloud. At the end, ㅅ ㅈ ㅊ ㅌ ㅎ all become the same caught “t”.',
+    ],
     same: 'Differences you can stop listening for', sameText: 'Some letters are written differently but sound the same in everyday Korean. If you can’t hear a difference, neither can most Koreans. Learn the spelling with the word. The quizzes here never ask you to tell these apart by ear.',
     double: 'Two letters at the bottom', doubleText: 'Eleven pairs can share the bottom of a block. Only one letter of the pair is said, unless a vowel follows. ㄳ and ㄽ also exist, but you will rarely meet them.', doubleTry: 'Practise them',
     different: 'Differences worth the effort', differentText: 'These may sound alike to you at first, but Koreans hear them as different sounds. Mixing them up can change the word.',
@@ -143,6 +149,33 @@ export const T = {
     sharedText: [
       'When English words and names are written in Hangul, some different English sounds land on the same letter. If a borrowed word makes no sense at first, try the other sound.',
       'This is only about spelling. When you speak Korean, use the Korean sound: ㅍ is a puffed p, never an f.',
+    ],
+  },
+
+  // ---------- Keyboard ----------
+  keyboard: {
+    title: 'Type in Korean', link: 'Practise the Korean keyboard', label: 'Korean keyboard', which: 'Which keys',
+    teaser: 'Learn where the letters sit, so you can write messages and look words up. You don’t need a Korean keyboard for this.',
+    intro: 'Type the word you see, with the keys below or on your own keyboard.',
+    levels: ['Middle row', 'Add the top row', 'Add the bottom row', 'With Shift'],
+    hint: 'Show me the next key',
+    wrong: (got, want) => ['That was ', got, '. Look for ', want, '.'],
+    done: (n, slips) => `${n} words typed, ${slips === 0 ? 'without a slip' : slips === 1 ? 'with 1 slip' : `with ${slips} slips`}`,
+    next: (level) => `Next: ${level}`, again: 'Another round',
+    rules: 'How it works',
+    ruleList: [
+      'Consonants are on the left, vowels on the right.',
+      'Type the letters in the order you write them, and the blocks build themselves. On the way to 나비 you will see 납 for a moment, until ㅣ pulls the ㅂ into the next block.',
+      'Shift gives the doubled letters: Shift + ㄱ is ㄲ. It also gives ㅒ and ㅖ.',
+      'Combined vowels take two keys: ㅗ then ㅏ makes ㅘ. So do two letters at the bottom: ㄹ then ㄱ makes ㄺ.',
+      'The keys r, s, e, f type ㄱ, ㄴ, ㄷ, ㄹ. That is where the name of this site comes from.',
+    ],
+    own: 'Set it up on your own device', ownText: 'On this page your keys already work as Korean ones. To type Korean elsewhere, add Korean as a keyboard language and choose the “2-Set” or “Standard” layout. The names of the menus may differ a little on your device.',
+    ownSteps: [
+      ['Windows', 'Settings › Time & language › Language & region › Add a language › Korean. Switch with Windows key + Space, then press the right Alt key to go between Korean and Latin letters.'],
+      ['Mac', 'System Settings › Keyboard › Input Sources › Edit › + › Korean › 2-Set Korean. Switch with Control + Space or the globe key.'],
+      ['iPhone, iPad', 'Settings › General › Keyboard › Keyboards › Add New Keyboard › Korean › Standard. Switch with the globe key.'],
+      ['Android (Gboard)', 'Gboard settings › Languages › Add keyboard › Korean › 2-Bulsik. Switch with the globe key or by holding the space bar.'],
     ],
   },
 

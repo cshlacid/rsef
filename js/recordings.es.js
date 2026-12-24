@@ -865,20 +865,23 @@ export const RECORDINGS = {
  ],
  "인도네시아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84.wav",
-   "by": "호로조"
+   "url": "audio/c778-b3c4-b124-c2dc-c544.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/93/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84.wav"
   }
  ],
  "에스토니아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%90%EC%8A%A4%ED%86%A0%EB%8B%88%EC%95%84.wav",
-   "by": "호로조"
+   "url": "audio/c5d0-c2a4-d1a0-b2c8-c544.wav",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%97%90%EC%8A%A4%ED%86%A0%EB%8B%88%EC%95%84.wav"
   }
  ],
  "불가리아": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LL-Q9176_%28kor%29-CHK2605-%EB%B6%88%EA%B0%80%EB%A6%AC%EC%95%84.wav",
-   "by": "CHK2605"
+   "url": "audio/bd88-ac00-b9ac-c544.wav",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LL-Q9176_%28kor%29-CHK2605-%EB%B6%88%EA%B0%80%EB%A6%AC%EC%95%84.wav"
   }
  ],
  "폴란드": [

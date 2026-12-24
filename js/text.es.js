@@ -11,6 +11,7 @@ export const T = {
   title: {
     home: 'rsef – Aprende a leer hangul', step: (name) => `${name} – Hangul`, how: 'Cómo funciona el hangul', letters: 'Letras – Hangul',
     practice: 'Práctica – Hangul', signs: 'Letreros – Hangul', voices: 'Voces – Hangul',
+    keyboard: 'Teclado coreano – Hangul',
   },
 
   audio: {
@@ -135,6 +136,11 @@ export const T = {
   letters: {
     title: 'Todas las letras', intro: 'Toca una letra para ver cómo se escribe y cómo suena, y para oírla en palabras reales.',
     more: (n) => `${n} más`, hear: (word, means) => `Oír ${word}, ${means}`, practise: (id) => `Practícala en la lección ${id}`,
+    name: 'Se llama: ', names: 'Cómo se llaman las letras',
+    namesText: [
+      'Los nombres hacen falta cuando alguien te deletrea una palabra. El nombre de una consonante se forma con la propia letra: primero con ㅣ y luego debajo de 으. Así, ㄴ es 니은 y ㅁ es 미음. Tres tienen distinto el segundo bloque: 기역 (no 기윽), 디귿 y 시옷. Las dobles llevan delante 쌍, «par».',
+      'El nombre de una vocal es su propio sonido: ㅏ es 아. Todavía no hay grabaciones de los nombres, pero ya puedes leerlos. Dilos en voz alta. Al final, ㅅ ㅈ ㅊ ㅌ ㅎ suenan todas como la misma t cortada.',
+    ],
     same: 'Diferencias que puedes dejar de buscar', sameText: 'Algunas letras se escriben distinto pero suenan igual en el coreano de cada día. Si no oyes la diferencia, la mayoría de los coreanos tampoco. Aprende la escritura con cada palabra. Los ejercicios nunca te piden distinguirlas de oído.',
     double: 'Dos letras debajo', doubleText: 'Once parejas pueden compartir la parte de abajo de un bloque. Solo se dice una de las dos, salvo que después venga una vocal. También existen ㄳ y ㄽ, pero casi no las verás.', doubleTry: 'Practicarlas',
     different: 'Diferencias que merecen el esfuerzo', differentText: 'Al principio pueden sonarte iguales, pero para los coreanos son sonidos distintos. Confundirlos puede cambiar la palabra.',
@@ -142,6 +148,33 @@ export const T = {
     sharedText: [
       'Cuando un nombre o una palabra se escribe en hangul, algunos sonidos distintos acaban en la misma letra. Si un préstamo no te dice nada, prueba con el otro sonido.',
       'Esto es solo ortografía. Al hablar coreano, usa el sonido coreano: ㅍ es una p con aire, nunca una f.',
+    ],
+  },
+
+  // ---------- Teclado ----------
+  keyboard: {
+    title: 'Escribe con el teclado coreano', link: 'Practicar con el teclado coreano', label: 'Teclado coreano', which: 'Qué teclas',
+    teaser: 'Aprende dónde está cada letra para escribir mensajes y buscar palabras. No te hace falta un teclado coreano.',
+    intro: 'Escribe la palabra que ves, con las teclas de abajo o con tu propio teclado.',
+    levels: ['Fila central', 'Añadir la fila de arriba', 'Añadir la fila de abajo', 'Con Mayús'],
+    hint: 'Mostrar la tecla siguiente',
+    wrong: (got, want) => ['Esa era ', got, '. Busca ', want, '.'],
+    done: (n, slips) => `${n} palabras escritas, ${slips === 0 ? 'sin ningún error' : slips === 1 ? 'con 1 error' : `con ${slips} errores`}`,
+    next: (level) => `Siguiente: ${level}`, again: 'Otra ronda',
+    rules: 'Cómo funciona',
+    ruleList: [
+      'Las consonantes están a la izquierda y las vocales a la derecha.',
+      'Escribe las letras en el mismo orden que a mano y los bloques se forman solos. Camino de 나비 verás 납 por un momento, hasta que ㅣ se lleva la ㅂ al bloque siguiente.',
+      'Con Mayús (Shift) salen las letras dobles: Mayús + ㄱ es ㄲ. También ㅒ y ㅖ.',
+      'Las vocales combinadas llevan dos teclas: ㅗ y luego ㅏ dan ㅘ. Lo mismo pasa con dos letras debajo: ㄹ y luego ㄱ dan ㄺ.',
+      'Las teclas r, s, e, f escriben ㄱ, ㄴ, ㄷ, ㄹ. De ahí viene el nombre de este sitio.',
+    ],
+    own: 'Ponlo en tu dispositivo', ownText: 'En esta página tus teclas ya funcionan como las coreanas. Para escribir en coreano en otros sitios, añade el coreano como idioma de teclado y elige la disposición «2-Set» o «Estándar». Los nombres de los menús pueden cambiar un poco según el dispositivo.',
+    ownSteps: [
+      ['Windows', 'Configuración › Hora e idioma › Idioma y región › Agregar un idioma › Coreano. Cambia con la tecla Windows + Espacio y pulsa la tecla Alt derecha para pasar de letras coreanas a latinas.'],
+      ['Mac', 'Ajustes del Sistema › Teclado › Fuentes de entrada › Editar › + › Coreano › 2-Set. Cambia con Control + Espacio o con la tecla del globo.'],
+      ['iPhone, iPad', 'Ajustes › General › Teclado › Teclados › Añadir nuevo teclado › Coreano › Estándar. Cambia con la tecla del globo.'],
+      ['Android (Gboard)', 'Ajustes de Gboard › Idiomas › Añadir teclado › Coreano › 2-Bulsik. Cambia con la tecla del globo o manteniendo pulsada la barra espaciadora.'],
     ],
   },
 

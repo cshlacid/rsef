@@ -24,6 +24,7 @@
 - `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#` 뒤의 페이지를 경로로 바꿔 보낸다(`#letters` → `/letters`). 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다.
 - `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy, soundfile 필요)가 `audio/`의 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
+- `js/typing.js` 두벌식 자판 배열, 눌린 글자를 블록으로 조합하기, 글자 이름(기역, 니은…). `js/keyboard.js` 자판 연습 화면(`#keyboard`). 연습 메뉴와 글자 표에서 들어간다. 실제 키보드는 키의 위치로 읽으므로 한글 입력기를 켜지 않아도 된다.
 - 헷갈린 소리 연습: 틀릴 때마다 어떤 소리를 어떤 소리로 들었는지(ㅓ/ㅗ, 받침 ㄱ/ㅂ 등) `js/store.js`가 세고, 두 번 넘게 헷갈린 소리가 있으면 첫 화면과 연습 메뉴에 그 소리만 모은 연습이 나온다(`js/plan.js`의 `mixUpPlan`).
 - `js/hangul.js` 글자 조합·분해, 오답 만들기. 보기 네 개는 고·코·거·커처럼 서로 엇갈리게 만들어, 듣지 않고 모양만 보고는 정답을 고를 수 없게 한다.
 - `js/recordings.js`, `js/recordings.extra.js`, `js/recordings.{es,ja,zh}.js`(다른 목록에 없는 각 언어판 단어) 원어민 녹음 목록 (Wikimedia Commons). 대부분 CC0이고, `license`가 적힌 것은 CC BY-SA 4.0이라 출처 표시가 필요하다. `js/credits.js`가 출처 페이지(`#credits`)를 만든다.

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } from '../js/plan.js';
+import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
 import { PITCH } from '../js/pitch.js';
@@ -90,6 +91,29 @@ test('every edition has its own feedback form, with the finished lessons filled 
   assert.equal(url.pathname, `/forms/d/e/${FORMS.ja}/viewform`);
   assert.ok([...url.searchParams.values()].includes('1, 2, 5 / 16'));
   assert.ok(formLink('en', [], 14).includes('0+%2F+14'));
+});
+
+test('every word comes out right when typed key by key', () => {
+  assert.deepEqual(['ㄴ', 'ㄴㅏ', 'ㄴㅏㅂ', 'ㄴㅏㅂㅣ'].map((x) => typed([...x])), ['ㄴ', '나', '납', '나비']);
+  assert.deepEqual(['ㄷㅏㄹㄱ', 'ㄷㅏㄹㄱㅑ', 'ㄱㅗㅏ', 'ㅂㅅ'].map((x) => typed([...x])), ['닭', '달갸', '과', 'ㅂㅅ']);
+  const keys = new Set([...ROWS.flat().map(([, j]) => j), ...Object.values(SHIFTED)]);
+  assert.equal(keys.size, 33);
+  assert.deepEqual([...'rsef'].map((k) => ROWS.flat().find(([latin]) => latin === k)[1]), [...'ㄱㄴㄷㄹ']);
+  for (const word of new Set(Object.values(COURSES).flatMap(({ WORDS }) => Object.keys(WORDS)))) {
+    assert.ok(keysFor(word).every((k) => keys.has(k)), word);
+    assert.equal(typed(keysFor(word)), word);
+  }
+});
+
+test('letter names follow the pattern the Letters page explains, except the three it mentions', () => {
+  assert.equal(NAMED.length, 19);
+  for (const j of NAMED) {
+    const name = nameOf(j).replace('쌍', ''), plain = { ㄲ: 'ㄱ', ㄸ: 'ㄷ', ㅃ: 'ㅂ', ㅆ: 'ㅅ', ㅉ: 'ㅈ' }[j] ?? j;
+    assert.equal(split(name[0])[0], plain, name);
+    assert.equal(split(name[1])[2], plain, name);
+    if (!'ㄱㄷㅅ'.includes(plain)) assert.equal(name, join(plain, 'ㅣ') + join('ㅇ', 'ㅡ', plain));
+  }
+  assert.deepEqual([nameOf('ㄱ'), nameOf('ㄷ'), nameOf('ㅅ'), nameOf('ㅏ'), nameOf('ㅢ')], ['기역', '디귿', '시옷', '아', '의']);
 });
 
 test('stroke counts match the standard order', () => {
@@ -250,6 +274,11 @@ for (const [lang, course] of Object.entries(COURSES)) {
       assert.equal(LESSONS.filter((x) => comingBack(x, LESSONS).includes(j)).length, 1, j);
     assert.deepEqual(againPlan([['pick', '나', 1]], 1), [['build', '나', 1]]);
     assert.ok(!stillValid(['compare', ['나', '없는말'], '나'], WORDS));
+  });
+
+  test(`${lang}: every keyboard step has words to type`, () => {
+    LEVELS.forEach((_, i) => assert.ok(wordsAt(i, WORDS).length >= 10, `step ${i}: ${wordsAt(i, WORDS).length}`));
+    assert.equal(T.keyboard.levels.length, LEVELS.length);
   });
 
   test(`${lang}: the chart shows all 40 letters once, each with a hint`, () => {

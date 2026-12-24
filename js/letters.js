@@ -2,6 +2,7 @@
 import { LESSONS, LETTERS, BOTTOM, WORDS, CHART, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, DOUBLE_BOTTOMS, wordsWith, LANG, T } from './course.js';
 import { play } from './audio.js';
 import { strokeOrder } from './strokes.js';
+import { NAMED, nameOf } from './typing.js';
 import { h, ko, show } from './ui.js';
 
 const FIRST = 4, MOST = 16;
@@ -29,6 +30,7 @@ export function letterCard(j) {
   return h('div', { className: 'stage card' },
     strokeOrder(j, true),
     h('div', {},
+      h('p', { className: 'muted' }, T.letters.name, ko(nameOf(j))),
       h('p', {}, LETTERS[j]),
       BOTTOM[j] && h('p', {}, BOTTOM[j]),
       examples.length > 0 && wordButtons(examples),
@@ -70,6 +72,11 @@ export function lettersPage() {
     h('h1', {}, T.letters.title),
     h('p', {}, T.letters.intro),
     letterRows(CHART).reduce((box, row) => (box.append(row), box), h('div')),
+    h('section', { className: 'rule' },
+      h('h2', {}, T.letters.names),
+      T.letters.namesText.map((t) => h('p', {}, t)),
+      h('ul', { className: 'names' }, NAMED.map((j) => h('li', { lang: 'ko' }, h('b', {}, j), nameOf(j)))),
+      h('p', {}, h('a', { href: '#keyboard' }, T.keyboard.link))),
     h('section', { className: 'rule' },
       h('h2', {}, T.letters.same),
       h('p', {}, T.letters.sameText),

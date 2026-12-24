@@ -14,6 +14,7 @@ import { brandLink } from './brand.js';
 import { languageMenu } from './languages.js';
 import { startAnalytics, countPage, count, analyticsNote } from './analytics.js';
 import { feedbackCard, feedbackNote } from './feedback.js';
+import { keyboardPage } from './keyboard.js';
 import * as store from './store.js';
 
 // ---------- sessions: a lesson, a review or a practice round in progress ----------
@@ -285,12 +286,18 @@ function practicePage(problem) {
     problem && h('p', { role: 'alert' }, problem),
     h('button', { className: 'primary', onclick: practice }, T.practice.start),
     h('section', { className: 'rule' },
+      h('h2', {}, T.keyboard.title),
+      h('p', {}, T.keyboard.teaser),
+      h('a', { className: 'button', href: '#keyboard' }, T.keyboard.link)),
+    h('section', { className: 'rule' },
       h('h2', {}, T.practice.lab),
       h('p', {}, T.practice.labText),
       blockLab()));
 }
 
 // ---------- menu and routing ----------
+/** Pages that aren't in the menu, with the menu entry they belong to. */
+const MORE = { '#keyboard': ['#practice', keyboardPage], '#credits': ['', creditsPage] };
 const PAGES = {
   '#lessons': [T.menu.lessons, lessonsPage],
   '#how': [T.menu.how, () => howPage(letterRows)],
@@ -309,16 +316,16 @@ function route() {
   const hash = location.hash || '#lessons';
   const l = LESSONS.find((x) => `#lesson-${x.id}` === hash);
   const open = session && hashOf(session) === hash;
-  const known = l || PAGES[hash] || hash === '#credits' || open;
-  const here = PAGES[hash] ? hash : l ? '#lessons' : '';
+  const known = l || PAGES[hash] || MORE[hash] || open;
+  const here = PAGES[hash] ? hash : l ? '#lessons' : MORE[hash]?.[0] ?? '';
   document.getElementById('menu').replaceChildren(...Object.entries(PAGES).map(([href, [label]]) =>
     h('a', { href, ...(href === here && { 'aria-current': PAGES[hash] ? 'page' : 'true' }) }, label)));
   // The pages exist in every language; the lessons differ, so from a lesson you land on the other list.
-  languages.keep(PAGES[hash] && hash !== '#lessons' || hash === '#credits' ? hash : '');
+  languages.keep((PAGES[hash] && hash !== '#lessons') || MORE[hash] ? hash : '');
   if (open) resume();
   else if (l) lesson(l);
   else if (PAGES[hash]) PAGES[hash][1]();
-  else if (hash === '#credits') creditsPage();
+  else if (MORE[hash]) MORE[hash][1]();
   else if (hash === '#practice-faces') {
     choice.kind = 'faces';
     location.replace('#practice');

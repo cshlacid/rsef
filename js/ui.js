@@ -20,7 +20,7 @@ export const ko = (text, cls = '') => h('span', { lang: 'ko', className: cls }, 
 /** Replace the page content and move focus to it. */
 export function show(...nodes) {
   const app = document.getElementById('app');
-  app.replaceChildren(...nodes.filter(Boolean));
+  app.replaceChildren(...nodes.flat().filter(Boolean));
   window.scrollTo(0, 0);
   app.focus({ preventScroll: true });
 }
