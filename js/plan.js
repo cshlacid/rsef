@@ -134,7 +134,9 @@ export function checkPlan({ LESSONS, WORDS }) {
 }
 
 /** What a word gives practice in: its letters and, where the sound differs from the spelling, the reason why. */
-const practises = (w) => [...new Set([...places(w), ...changes(w).map((c) => c.rule), ...(slides(w).length ? ['slide'] : []), ...([...w].some((s) => CLUSTERS[split(s)[2]]) ? ['two'] : [])])];
+const practisesOf = (w) => [...new Set([...places(w), ...changes(w).map((c) => c.rule), ...(slides(w).length ? ['slide'] : []), ...([...w].some((s) => CLUSTERS[split(s)[2]]) ? ['two'] : [])])];
+const known = new Map(); // choosing a round asks this thousands of times
+const practises = (w) => known.get(w) ?? known.set(w, practisesOf(w)).get(w);
 
 /** How many of the words give practice in each thing. */
 const tally = (words) => {

@@ -237,6 +237,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 .feedback-card { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 .feedback-card p { margin: 0 0 .5rem; }
 .feedback-card .row { align-items: center; }
+.feedback-card button.link { min-height: 44px; }
 button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text-decoration: underline; }
 @media (max-width: 42rem) { #consent { margin-inline: 1rem; } }
 
@@ -458,6 +459,22 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
   .examples button { flex-wrap: wrap; gap: 0 .5rem; max-width: 100%; overflow-wrap: anywhere; }
   .sheet .head { flex-wrap: wrap; }
   .by-letter { grid-template-columns: minmax(0, 1fr); }
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .board button { font-size: 1.6rem; max-width: 100%; }
+  .abc table:not(.grid) :is(tbody, th, td) { display: block; }
+  .abc table:not(.grid) thead { display: none; }
+  .abc table:not(.grid) :is(th, td) { border: 0; }
+  .abc table:not(.grid) tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+  .abc table:not(.grid) td:last-child { flex-basis: 100%; }
+  .abc table:not(.grid) td:empty { display: none; }
+  .abc .grid :is(span, [lang=ko]) { font-size: .8rem; white-space: normal; overflow-wrap: anywhere; }
+  .lines { overflow-wrap: anywhere; }
+  .lines .line { font-size: 1.4rem; word-break: normal; }
+  .pairs li { flex-wrap: wrap; }
+  .pairs li > div { flex-basis: 100%; }
+  .pairs button { overflow-wrap: anywhere; }
+  .line-parts li { grid-template-columns: minmax(0, 1fr); padding: .6rem 0; }
+  a.button { max-width: 100%; overflow-wrap: anywhere; }
   .kbd button { font-size: 20px; }
   .kbd small { font-size: 12px; }
 }
