@@ -96,5 +96,6 @@ export function lettersPage() {
     h('section', { className: 'rule' },
       h('h2', {}, T.letters.shared),
       T.letters.sharedText.map((t) => h('p', {}, t)),
-      h('ul', { className: 'groups' }, SHARED_LETTER.map(soundGroup))));
+      h('ul', { className: 'groups' }, SHARED_LETTER.map(soundGroup)),
+      h('p', {}, h('a', { href: to('abc') }, T.letters.abc))));
 }

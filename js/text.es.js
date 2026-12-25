@@ -193,7 +193,7 @@ export const T = {
 
   // ---------- Letras ----------
   letters: {
-    chart: 'Las 40 letras en una página, para imprimir', compare: 'Oír los sonidos que se confunden, uno al lado del otro',
+    abc: 'El abecedario español en hangul', chart: 'Las 40 letras en una página, para imprimir', compare: 'Oír los sonidos que se confunden, uno al lado del otro',
     compareTitle: 'Sonidos fáciles de confundir', compareTeaser: 'Dos palabras que cambian en una sola letra, en la misma voz. Escúchalas las veces que quieras y luego pon a prueba tu oído.',
     sheets: 'Hojas de escritura para imprimir',
     title: 'Todas las letras', intro: 'Toca una letra para ver cómo se escribe y cómo suena, y para oírla en palabras reales.',

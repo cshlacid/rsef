@@ -256,7 +256,7 @@ function lessonsPage() {
         h('span', { className: 'state' }, score != null ? `${score}%` : l === next && !fresh ? T.lessons.next : ''),
         ko(l.sample ?? [...(l.fresh || l.bottom)].join(' '), 'ko')));
     })),
-    h('p', {}, h('a', { href: to('chart') }, T.letters.chart), h('br'), h('a', { href: to('write') }, T.letters.sheets), h('br'), h('a', { href: to('name') }, T.name.title)),
+    h('p', {}, h('a', { href: to('chart') }, T.letters.chart), h('br'), h('a', { href: to('write') }, T.letters.sheets), h('br'), h('a', { href: to('name') }, T.name.title), h('br'), h('a', { href: to('abc') }, T.letters.abc)),
     carryBox(),
     installBox(),
     offlineBox(),

@@ -292,6 +292,29 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .pairs button .muted { font-size: .85rem; overflow-wrap: anywhere; }
 .quiz .note { min-height: 1.6em; }
 
+/* The visitor's own alphabet in Hangul */
+.abc section { margin: 2.5rem 0; }
+.abc table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); }
+.abc :is(th, td) { border: 1px solid var(--line); text-align: left; padding: .4rem .6rem; font-weight: 400; }
+.abc thead { font-size: .9rem; color: var(--muted); }
+.abc :is(table, .tiles, .reveal) [lang=ko] { color: var(--teal); font-weight: 600; font-size: 1.2rem; }
+.abc td button { width: 100%; padding: .4rem; }
+.abc td [lang=ko] { white-space: nowrap; }
+.abc td > span { display: block; }
+.abc .grid { table-layout: fixed; }
+.abc .grid td { text-align: center; padding: .4rem 0; }
+.abc .grid :is(span, b) { display: block; line-height: 1.35; }
+.abc .grid span { color: var(--muted); font-size: .95rem; }
+@media (max-width: 24rem) { .abc :is(th, td) { padding-inline: .4rem; } }
+.tiles, .reveal { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .4rem; }
+.tiles li { display: grid; justify-items: center; padding: .35rem .2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; line-height: 1.35; text-align: center; }
+.tiles .muted { font-size: .85rem; }
+.reveal { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr)); align-items: start; }
+.reveal details { padding: 0 .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.abc section > details > summary { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.reveal summary { padding: .5rem 0; white-space: nowrap; }
+.reveal [open] { padding-bottom: .5rem; }
+
 /* Writing sheets: always black on white, like paper */
 .shapes { position: absolute; }
 .sheet { background: #fff; color: #000; border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin: 1.25rem 0; }

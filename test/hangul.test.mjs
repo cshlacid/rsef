@@ -11,9 +11,10 @@ import { sizes, worker } from '../tools/offline.mjs';
 import { COMMON } from '../tools/common-names.mjs';
 import { squareSize } from '../js/name-picture.js';
 import { EDITIONS, exampleOf, modulesOf, pages, soundGroups, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
+import { bySound, kana, KANA, LETTER_NAMES, spelled, toRead, zhuyin } from '../tools/abc.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { recordedIn } from '../js/lines.js';
-import { chinese, english, japanese, listFrom, readingsFrom, spanish } from '../js/names.js';
+import { chinese, english, japanese, listFrom, readingsFrom, spanish, syllable } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
 import { READINGS } from '../js/pinyin.js';
 import { READINGS as TRADITIONAL } from '../js/pinyin.tw.js';
@@ -791,3 +792,28 @@ for (const [lang, course] of Object.entries(COURSES)) {
       }
   });
 }
+
+test('abc: kana, bopomofo and letter names are written as in the official tables', () => {
+  const said = (rows) => rows.map((row) => row.filter(Boolean).map((k) => kana(k).join('/')).join(' '));
+  assert.deepEqual(said(KANA.plain), ['아 이 우 에 오', '가/카 기/키 구/쿠 게/케 고/코', '사 시 스 세 소', '다/타 지/치 쓰 데/테 도/토', '나 니 누 네 노', '하 히 후 헤 호', '마 미 무 메 모', '야 유 요', '라 리 루 레 로', '와 오']);
+  assert.deepEqual(said(KANA.voiced), ['가 기 구 게 고', '자 지 즈 제 조', '다 지 즈 데 도', '바 비 부 베 보', '파 피 푸 페 포']);
+  assert.deepEqual(said(KANA.small).slice(0, 3), ['갸/캬 규/큐 교/쿄', '샤 슈 쇼', '자/차 주/추 조/초']);
+  for (const [pinyin, zhuyins] of Object.entries({ xiong: 'ㄒㄩㄥ', shi: 'ㄕ', ju: 'ㄐㄩ', lüe: 'ㄌㄩㄝ', yuan: 'ㄩㄢ', er: 'ㄦ', gui: 'ㄍㄨㄟ', ba: 'ㄅㄚ', yo: 'ㄧㄛ', dong: 'ㄉㄨㄥ' })) assert.equal(zhuyin(pinyin), zhuyins);
+  assert.deepEqual([Object.keys(LETTER_NAMES).join(''), spelled('KTX')], ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', '케이티엑스']);
+});
+
+for (const list of [readings, traditional])
+  test('abc: every syllable of Chinese is in the table, once', () => {
+    const all = new Set([...list.values()].filter(syllable)), shown = [...bySound(all).values()].flat();
+    assert.equal(shown.length, all.size);
+    assert.equal(new Set(shown.map(zhuyin)).size, all.size);
+  });
+
+for (const [lang, [dir]] of Object.entries(EDITIONS))
+  test(`${lang}: the page with the visitor's own alphabet has something to read, and only recorded words`, () => {
+    const html = fs.readFileSync(new URL(`../${dir}abc/index.html`, import.meta.url), 'utf8');
+    assert.ok(!/undefined|null|NaN/.test(html.match(/<main[\s\S]*<\/main>/)[0]));
+    assert.equal(toRead(lang).length, 12);
+    for (const [hangul] of toRead(lang)) assert.match(hangul, /^[가-힣]+$/);
+    for (const [, w] of html.matchAll(/data-word="([^"]+)"/g)) assert.ok(RECORDINGS[w]?.length, w);
+  });

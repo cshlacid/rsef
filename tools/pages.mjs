@@ -1,5 +1,6 @@
 // Writes the parts of the site that must be readable without running any code, for search engines and printing:
-//  - pages of their own: the letter chart (chart/), writing sheets (write/), names (name/) and sounds side by side (compare/) of each edition
+//  - pages of their own: the letter chart (chart/), writing sheets (write/), names (name/), sounds side by side (compare/) and
+//    the visitor's own alphabet in Hangul (abc/, tools/abc.mjs) of each edition
 //  - a file for every address of the site itself (how/, lesson-3/ …), holding what a newcomer sees there (tools/render.mjs)
 //  - the header, the list of files and the first look of each start page, inside its index.html
 //  - sitemap.xml
@@ -18,6 +19,7 @@ import { READINGS } from '../js/pinyin.js';
 import { READINGS as TRADITIONAL } from '../js/pinyin.tw.js';
 import { globe } from '../js/languages.js';
 import { nameOf } from '../js/typing.js';
+import { abc } from './abc.mjs';
 import { COMMON } from './common-names.mjs';
 
 const root = new URL('../', import.meta.url), SITE = 'https://rsef.net/';
@@ -299,7 +301,7 @@ ${[...CONSONANTS].map((c) => `<tr><th scope="row">${c}</th>${[...VOWELS].map((v)
 </tbody></table>
 </section>
 <p>${esc(my.next)}</p>
-<p><a href="../write/">${esc(my.write.from)}</a><br><a href="../compare/">${esc(T.letters.compare)}</a></p>
+<p><a href="../write/">${esc(my.write.from)}</a><br><a href="../compare/">${esc(T.letters.compare)}</a><br><a href="../abc/">${esc(T.letters.abc)}</a></p>
 <p><a class="button primary" href="../lesson-1/">${esc(T.lessons.jumpIn)}</a></p>`);
 }
 
@@ -460,6 +462,7 @@ ${lists.map(([title, list]) => `<h3>${esc(title)}</h3>\n${nameList(lang, list)}`
 <section>
 <h2>${esc(my.sound)}</h2>
 <p>${text(my.soundText)}</p>
+<p><a href="../abc/">${esc(T.letters.abc)}</a></p>
 </section>
 <section>
 <h2>${esc(my.learn)}</h2>
@@ -467,6 +470,13 @@ ${lists.map(([title, list]) => `<h3>${esc(title)}</h3>\n${nameList(lang, list)}`
 <div class="row"><a class="button primary" href="../lesson-1/">${esc(T.lessons.jumpIn)}</a><a class="button" href="../chart/">${esc(TEXT[lang].h1)}</a></div>
 </section>`, 'practice');
 }
+
+// ---------- the visitor's own alphabet ----------
+const alphabet = (lang, course, T) => {
+  const readings = { zh: READINGS, tw: TRADITIONAL }[lang];
+  const { title, description, main } = abc(lang, { WORDS: course.WORDS, readings: readings && readingsFrom(readings).values(), text, esc, hear: TEXT[lang].hear });
+  return frame(lang, T, 'abc', { title, description }, main);
+};
 
 /** What stands in <main> until the site's code takes over: the same as a newcomer then sees. */
 function start(lang, course, T) {
@@ -484,7 +494,7 @@ try {
 <ol class="lessons">
 ${course.LESSONS.map((l) => `<li><a href="lesson-${l.id}/"${l.id === 1 ? ' class="next"' : ''}><b>${l.id}. ${text(l.title)}</b><span class="state"></span><span lang="ko" class="ko">${l.sample ?? [...(l.fresh || l.bottom)].join(' ')}</span></a></li>`).join('\n')}
 </ol>
-<p><a href="chart/">${esc(T.letters.chart)}</a><br><a href="write/">${esc(T.letters.sheets)}</a><br><a href="name/">${esc(T.name.title)}</a></p>
+<p><a href="chart/">${esc(T.letters.chart)}</a><br><a href="write/">${esc(T.letters.sheets)}</a><br><a href="name/">${esc(T.name.title)}</a><br><a href="abc/">${esc(T.letters.abc)}</a></p>
 </div>
 <!-- to here -->`;
 }
@@ -529,6 +539,7 @@ export async function pages() {
     out[`${dir}write/index.html`] = write(lang, course, T);
     out[`${dir}name/index.html`] = names(lang, course, T);
     out[`${dir}compare/index.html`] = compare(lang, course, T);
+    out[`${dir}abc/index.html`] = alphabet(lang, course, T);
     const html = fs.readFileSync(new URL(`${dir}index.html`, root), 'utf8').replaceAll('\r\n', '\n');
     const up = dir ? '../' : '';
     out[`${dir}index.html`] = html

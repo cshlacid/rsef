@@ -194,7 +194,7 @@ export const T = {
 
   // ---------- Letters ----------
   letters: {
-    chart: 'All 40 letters on one page, to print', compare: 'Hear easily confused sounds side by side',
+    abc: 'The ABC in Hangul', chart: 'All 40 letters on one page, to print', compare: 'Hear easily confused sounds side by side',
     compareTitle: 'Sounds that are easy to confuse', compareTeaser: 'Two words, one letter apart, in the same voice. Listen as often as you like, then test your ears.',
     sheets: 'Writing practice sheets to print',
     title: 'All the letters', intro: 'Tap a letter to see how it’s written and said, and hear it in real words.',
