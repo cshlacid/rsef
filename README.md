@@ -10,7 +10,7 @@
 ## 구조
 - `index.html`(영어), `es/index.html`(스페인어), `ja/index.html`(일본어), `zh/index.html`(중국어 간체), `tw/index.html`(번체). `<html lang>`이 언어를 정하고(`zh-Hant`는 `tw`), `js/course.js`가 그 언어의 레슨과 문구를 불러온다.
 - 언어별 파일: `js/lessons.*.js` 레슨 순서와 설명, `js/words.*.js` 레슨 밖의 추가 단어와 듣기 전용 단어, `js/text.*.js` 화면 문구(모든 언어의 항목이 같아야 하고, 테스트가 확인한다)
-- 언어를 추가할 때: 위 세 파일과 `<언어>/index.html`, `<언어>/site.webmanifest`를 만들고, `js/languages.js`의 `EDITIONS`, 각 `index.html`의 `hreflang`, `js/address.js`, `js/feedback.js`, `js/name.js`, `js/pack.js`, `js/store.js`, `sw.js`의 `INSIDE`, `tools/`의 `pages.mjs`·`offline.mjs`·`fetch-fonts.mjs`·`common-names.mjs`·`images.html`·`make-images.mjs`, `404.html`, 테스트의 언어 목록에 넣는다. 언어별 근거와 계획은 `research/languages.md`에 있다.
+- 언어를 추가할 때: 위 세 파일과 `<언어>/index.html`, `<언어>/site.webmanifest`를 만들고, `js/languages.js`의 `EDITIONS`, 각 `index.html`의 `hreflang`, `js/address.js`, `js/feedback.js`, `js/name.js`, `js/pack.js`, `js/store.js`, `sw.js`의 `INSIDE`, `tools/`의 `pages.mjs`·`offline.mjs`·`fetch-fonts.mjs`·`common-names.mjs`·`images.html`·`make-images.mjs`, `404.html`, 테스트의 언어 목록에 넣는다. 언어별 근거와 계획은 `research/languages.md`에 있다. 앞으로 만들 한국어 공부 섹션의 조사와 계획은 `research/korean-course.md`에 있다.
 - `js/make-course.js` 레슨 목록을 단어 사전으로 바꾸는 공통 코드
 - `js/app.js` 메뉴, 페이지 이동, 진행 중인 레슨 이어하기. 레슨, 복습, 연습은 한 문제마다 저장되어 브라우저를 닫아도 7일 안에는 이어서 할 수 있다.
 - `js/plan.js` 레슨에서 무엇을 어떤 순서로 물을지 정한다. 방금 보여준 단어는 바로 묻지 않고, 배운 글자는 다음 세 레슨 안에 반드시 다시 나온다(테스트가 확인한다). 단어가 적은 글자(ㅉ, ㅠ, ㅙ 등)는 그 뒤에도 차례를 정해 레슨마다 한두 개씩 돌아온다. `checkPlan`은 모든 글자를 한 번씩 묻는 확인으로, 마지막 레슨 뒤와 연습 메뉴에 있다. 정답률이 70%보다 낮으면 다음 레슨보다 틀린 문제 연습을 먼저 권한다.
