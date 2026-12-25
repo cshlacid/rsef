@@ -166,6 +166,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
 @media (max-width: 420px) { #menu { justify-content: space-between; gap: 0; } #menu a { padding-inline: .45rem; font-size: .93rem; } }
 
 .hint { margin: 0 0 1rem; }
+.onward { margin: 0 0 1.25rem; }
 .inside { margin-top: 1.5rem; }
 .inside .examples { margin-top: 1rem; }
 .hint summary, .inside summary { cursor: pointer; color: var(--teal); font-weight: 600; padding: .4rem 0; }

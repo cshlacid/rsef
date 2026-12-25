@@ -27,19 +27,40 @@ export const comingBack = (l, LESSONS) =>
   LESSONS.filter((x) => x.id < l.id && x.id >= l.id - 3).flatMap((x) =>
     taughtIn(x).filter((_, i) => x.id + 1 + (i % Math.min(3, LESSONS.length - x.id)) === l.id));
 
-/** Three to six words from earlier lessons that between them bring those letters back. */
-export function oldWords(l, { LESSONS, WORDS }) {
-  const left = new Set(comingBack(l, LESSONS));
+const SELDOM = 12; // a letter in fewer words than this hardly comes up by chance
+const extra = (l) => (l.linking || l.clusters ? 2 : 1); // the last lessons teach no letters and have more room
+/** Such letters from longer ago take turns, one or two a lesson: whichever has had the fewest turns so far. */
+export function seldomTurn(l, { LESSONS, WORDS }) {
+  const count = {}, turns = {};
+  for (const w of Object.values(WORDS)) if (w.lesson !== Infinity && !w.said) for (const x of new Set(places(w.ko))) count[x] = (count[x] ?? 0) + 1;
+  for (const at of LESSONS) {
+    const now = LESSONS.filter((x) => x.id < at.id - 3).flatMap(taughtIn).filter((x) => count[x] < SELDOM)
+      .sort((a, b) => (turns[a] ?? 0) - (turns[b] ?? 0) || count[a] - count[b]).slice(0, extra(at));
+    if (at.id === l.id) return now;
+    for (const x of now) turns[x] = (turns[x] ?? 0) + 1;
+  }
+}
+
+/**
+ * Three to six words from earlier lessons that between them bring those letters back, the recent ones first of all,
+ * and one or two more for the seldom ones.
+ */
+export function oldWords(l, course) {
+  const { LESSONS, WORDS } = course;
+  const left = new Set(comingBack(l, LESSONS)), seldom = new Set(seldomTurn(l, course));
   const own = new Set(l.words.map((w) => w.ko));
   const pool = shuffle(Object.values(WORDS).filter((w) => w.lesson < l.id && !w.said && !own.has(w.ko)).map((w) => w.ko));
   const chosen = [];
-  while (pool.length && (chosen.length < 3 || (left.size && chosen.length < 6))) {
-    const gain = (w) => new Set(places(w).filter((x) => left.has(x))).size;
+  const gain = (w) => [...new Set(places(w))].reduce((sum, x) => sum + (left.has(x) ? 10 : seldom.has(x) ? 1 : 0), 0);
+  const take = () => {
     const best = pool.reduce((a, b) => (gain(b) > gain(a) ? b : a));
     chosen.push(best);
     pool.splice(pool.indexOf(best), 1);
-    places(best).forEach((x) => left.delete(x));
-  }
+    places(best).forEach((x) => { left.delete(x); seldom.delete(x); });
+  };
+  while (pool.length && (chosen.length < 3 || (left.size && chosen.length < 6))) take();
+  const most = chosen.length + extra(l);
+  while (pool.length && seldom.size && chosen.length < most) take();
   return chosen;
 }
 
@@ -92,6 +113,19 @@ export function lessonPlan(l, course) {
   steps.push(...shuffle([...blocks]).slice(0, 2).map(([s, w]) => ['write', s, w]));
   steps.push(...shuffle(loans).slice(0, 3).map((w) => ['decode', w]));
   return steps;
+}
+
+/** A check of everything the course teaches: few words that between them hold every letter, at the bottom too. */
+export function checkPlan({ LESSONS, WORDS }) {
+  const pool = shuffle(Object.values(WORDS).filter((w) => w.lesson !== Infinity && !w.said).map((w) => w.ko));
+  const left = new Set(LESSONS.flatMap(taughtIn).filter((x) => pool.some((w) => places(w).includes(x)))), chosen = [];
+  while (left.size) {
+    const gain = (w) => new Set(places(w).filter((x) => left.has(x))).size / (w.length + 1); // short words first
+    const best = pool.reduce((a, b) => (gain(b) > gain(a) ? b : a));
+    chosen.push(best);
+    places(best).forEach((x) => left.delete(x));
+  }
+  return shuffle(chosen).map((w, i) => ask(w, i, LESSONS.length));
 }
 
 /** The questions that went wrong, asked in another way where there is one. */

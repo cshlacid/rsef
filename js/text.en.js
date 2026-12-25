@@ -89,6 +89,12 @@ export const T = {
     missed: 'Missed words come back tomorrow. The others wait longer.', allRight: 'These words now wait longer before they return.',
   },
 
+  check: {
+    name: 'Every letter once', start: 'Check every letter',
+    text: 'About 20 short questions that between them use every letter of the course, at the bottom of a block too. Take it after the last lesson, or first of all if you can read some Hangul already: it shows which lessons you need.',
+    perfect: 'Every letter right. You can read Hangul!', where: 'The missed words belong to these lessons:',
+  },
+
   practice: {
     name: 'Practice', title: 'Practice', finished: 'Round finished',
     kinds: {

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
-import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid } from '../js/plan.js';
+import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid, checkPlan, seldomTurn } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
 import { combine, renumber } from '../js/store.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
@@ -400,6 +400,20 @@ test('rsef.net/ opens the language used last, or the one the browser prefers', (
   assert.equal(goes({ stored: { 'rsef.language': 'ja' }, referrer: 'https://rsef.net/ja/' }), null);
   assert.deepEqual(arrive({ prefers: ['ja'], referrer: 'https://www.google.com/', search: '?utm_source=x' }), ['ja/?utm_source=x', 'https://www.google.com/']);
 });
+
+for (const [lang, course] of Object.entries(COURSES))
+  test(`${lang}: the check has every letter that is taught, and seldom letters come back in later lessons`, () => {
+    const { LESSONS, WORDS } = course, asked = (steps) => steps.map((x) => x[1]).join('');
+    const steps = checkPlan(course), used = new Set(letters(asked(steps)));
+    assert.ok(steps.length >= 12 && steps.length <= 26, `${steps.length} questions`);
+    for (const j of LESSONS.flatMap((l) => [...l.fresh])) assert.ok(used.has(j), j);
+    const bottoms = new Set([...asked(steps)].map((s) => split(s)[2]));
+    for (const j of LESSONS.flatMap((l) => [...l.bottom])) assert.ok(bottoms.has(j), `${j} at the bottom`);
+    for (const l of LESSONS) for (const x of seldomTurn(l, course)) {
+      const back = oldWords(l, course).flatMap((w) => [...w].flatMap((s) => split(s).map((j, k) => (k === 2 ? '_' + j : j))));
+      assert.ok(back.includes(x), `${x} in lesson ${l.id}: ${back}`);
+    }
+  });
 
 // ---------- each language edition ----------
 for (const [lang, course] of Object.entries(COURSES)) {

@@ -88,6 +88,12 @@ export const T = {
     missed: 'Las que fallaste vuelven mañana. Las demás tardarán más.', allRight: 'Estas palabras tardarán más en volver.',
   },
 
+  check: {
+    name: 'Todas las letras una vez', start: 'Comprobar todas las letras',
+    text: 'Unas 20 preguntas cortas que juntas usan todas las letras del curso, también al final de la sílaba. Hazlo después de la última lección, o antes de empezar si ya lees algo de hangul: te dirá qué lecciones necesitas.',
+    perfect: 'Todas las letras bien. ¡Ya lees hangul!', where: 'Las palabras que fallaste son de estas lecciones:',
+  },
+
   practice: {
     name: 'Práctica', title: 'Práctica', finished: 'Ronda terminada',
     kinds: {

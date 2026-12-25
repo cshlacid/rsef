@@ -6,7 +6,7 @@ import { join, mixUps } from './hangul.js';
 import { preload } from './audio.js';
 import { h, ko, shuffle, show } from './ui.js';
 import { tip, meet, pick, read, typeface, compare, meetLink, link, build, write, decode } from './steps.js';
-import { lessonPlan, againPlan, mixUpPlan, twoPasses, stillValid } from './plan.js';
+import { lessonPlan, againPlan, checkPlan, mixUpPlan, twoPasses, stillValid } from './plan.js';
 import { letterRows, lettersPage } from './letters.js';
 import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
@@ -30,8 +30,8 @@ const SHOW = {
   pick, read, build, write, decode, compare, meetLink, link, faces: typeface,
 };
 /** What follows when a session of each type is finished. */
-const FINISH = { lesson: lessonDone, again: againDone, review: reviewDone, practice: practiceDone };
-const nameOf = ({ type, id }) => (id ? T.lesson.name(id) : T[type].name);
+const FINISH = { lesson: lessonDone, again: againDone, review: reviewDone, practice: practiceDone, check: checkDone };
+const nameOf = ({ type, id }) => (type !== 'check' && id ? T.lesson.name(id) : T[type].name);
 const pageOf = ({ type, id }) => (type === 'lesson' ? `lesson-${id}` : 'session');
 const KEEP = 7 * 86400000;
 
@@ -127,7 +127,7 @@ function lessonDone(result) {
   store.finishLesson(id, percent);
   count('lesson_complete', { language: LANG, lesson: id, percent });
   const again = wrong.length > 0 && h('button', { className: shaky ? 'primary' : '', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length));
-  const on = onward(id, shaky ? '' : ' primary');
+  const on = onward(id, shaky || !LESSONS[id] ? '' : ' primary');
   show(
     h('h1', {}, T.lesson.result(percent)),
     missed.length
@@ -136,7 +136,9 @@ function lessonDone(result) {
     shaky && h('p', {}, T.lesson.shaky),
     !LESSONS[id] && h('p', {}, T.lesson.last),
     h('div', { className: 'row' },
-      shaky ? [again, on] : [on, again],
+      shaky && again,
+      !LESSONS[id] && h('button', { className: shaky ? '' : 'primary', onclick: check }, T.check.start),
+      on, !shaky && again,
       h('a', { className: 'button', href: to('speak') }, T.speak.after),
       !LESSONS[id] && h('a', { className: 'button', href: to('speed') }, T.speed.link),
       h('button', { onclick: () => lesson(l) }, T.lesson.again),
@@ -161,12 +163,49 @@ function review(words) {
   begin('review', shuffle(words).map((w, i) => (WORDS[w].said ? ['link', w] : i % 3 === 2 ? ['read', w] : [i % 3 ? 'build' : 'pick', w, WORDS[w].lesson])));
 }
 
+/** The lesson to take now, as a link. After the last one: the check of every letter. */
+const nextLesson = (main) => {
+  const l = LESSONS.find((x) => store.scoreOf(x.id) == null);
+  return l ? h('a', { className: `button${main}`, href: to(`lesson-${l.id}`) }, T.lesson.nextUp(`${l.id}. ${l.title}`))
+    : h('button', { className: main.trim(), onclick: check }, T.check.start);
+};
+const dueNow = () => store.dueWords().filter((w) => WORDS[w]);
+const reviewButton = (due) => h('button', { className: 'primary', onclick: () => review(due.slice(0, 12)) }, T.lessons.reviewNow);
+
+/** Every letter once, for the end of the course or for someone who can read some Hangul already. */
+function check() {
+  const steps = checkPlan({ LESSONS, WORDS });
+  preload(steps.map(([, w]) => w));
+  begin('check', steps, { id: LESSONS.length });
+}
+
+function checkDone(result) {
+  const { percent, missed, wrong, id } = result;
+  recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
+  const lessons = LESSONS.filter((l) => missed.some((w) => WORDS[w].lesson === l.id));
+  count('check_complete', { language: LANG, percent });
+  show(
+    h('h1', {}, T.lesson.result(percent)),
+    missed.length ? h('p', {}, T.lesson.another, ko(missed.join(', ')), T.stop) : h('p', {}, T.check.perfect),
+    lessons.length > 0 && h('p', {}, T.check.where),
+    lessons.length > 0 && h('ul', {}, lessons.map((l) => h('li', {}, h('a', { href: to(`lesson-${l.id}`) }, `${l.id}. ${l.title}`)))),
+    h('div', { className: 'row' },
+      wrong.length > 0 && h('button', { className: 'primary', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length)),
+      h('a', { className: `button${wrong.length ? '' : ' primary'}`, href: to('signs') }, T.signs.title),
+      h('a', { className: 'button', href: to('lessons') }, T.lesson.all)));
+}
+
 function reviewDone(result) {
   recordAnswers(result);
+  const due = dueNow();
   show(
     h('h1', {}, T.review.result(result.percent)),
     h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
-    h('div', { className: 'row' }, h('a', { className: 'button primary', href: to('lessons') }, T.lesson.all)));
+    due.length > 0 && h('p', {}, T.lessons.due(due.length)),
+    h('div', { className: 'row' },
+      due.length > 0 && reviewButton(due),
+      nextLesson(due.length ? '' : ' primary'),
+      h('a', { className: 'button', href: to('lessons') }, T.lesson.all)));
 }
 
 // ---------- pages ----------
@@ -180,7 +219,7 @@ function lessonsPage() {
   document.title = T.title.home;
   const fresh = !store.started();
   const next = LESSONS.find((l) => store.scoreOf(l.id) == null);
-  const due = store.dueWords().filter((w) => WORDS[w]);
+  const due = dueNow();
   show(
     h('h1', {}, fresh ? T.lessons.firstTitle : T.lessons.title),
     fresh && !session && h('div', {},
@@ -191,8 +230,9 @@ function lessonsPage() {
     resumeBox(),
     due.length > 0 && h('section', { className: 'notice' },
       h('p', {}, T.lessons.due(due.length)),
-      h('button', { className: 'primary', onclick: () => review(due.slice(0, 12)) }, T.lessons.reviewNow)),
+      reviewButton(due)),
     !due.length && mixUpBox(),
+    !fresh && h('div', { className: 'row onward' }, nextLesson(due.length || session ? '' : ' primary')),
     h('ol', { className: 'lessons' }, LESSONS.map((l) => {
       const score = store.scoreOf(l.id);
       return h('li', {}, h('a', { className: l === next ? 'next' : '', href: to(`lesson-${l.id}`) },
@@ -296,6 +336,10 @@ function practicePage(problem) {
     h('p', { className: 'muted' }, T.practice.fixed),
     problem && h('p', { role: 'alert' }, problem),
     h('button', { className: 'primary', onclick: practice }, T.practice.start),
+    h('section', { className: 'rule' },
+      h('h2', {}, T.check.name),
+      h('p', {}, T.check.text),
+      h('button', { onclick: check }, T.check.start)),
     h('section', { className: 'rule' },
       h('h2', {}, T.name.title),
       h('p', {}, T.name.teaser),
