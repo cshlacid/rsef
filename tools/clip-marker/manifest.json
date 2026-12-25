@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "한국어 구간 표시",
+  "version": "1.0",
+  "description": "열어 둔 유튜브 영상의 자막에서 배울 표현을 찾아가고, 레슨에 쓸 구간을 표시해 모읍니다.",
+  "icons": { "192": "icon.png" },
+  "action": { "default_title": "구간 표시 열기/닫기" },
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["https://www.youtube.com/*"], "js": ["clips.js", "panel.js"] }]
+}

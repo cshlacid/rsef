@@ -14,6 +14,7 @@ import { squareSize } from '../js/name-picture.js';
 import { EDITIONS, exampleOf, modulesOf, pages, soundGroups, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
 import { bySound, kana, KANA, LETTER_NAMES, spelled, toRead, zhuyin } from '../tools/abc.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
+import '../tools/clip-marker/clips.js'; // a plain script for a browser extension
 import { recordedIn } from '../js/lines.js';
 import { chinese, english, japanese, listFrom, readingsFrom, spanish, syllable } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
@@ -891,4 +892,36 @@ test('the pages people pass on have a picture of their own, showing what the sit
   const write = { en: (n) => english(n, ENGLISH)[0], es: spanish, ja: japanese, zh: (n) => chinese(n, readings).text, tw: (n) => chinese(n, traditional).text };
   assert.equal(Object.keys(name).length, 5);
   for (const [lang, [from, to]] of Object.entries(name)) assert.equal([write[lang](from)].flat()[0], to);
+});
+
+test('the clip marker finds the expressions as captions write them', () => {
+  const { EXPRESSIONS, search, typed } = globalThis.rsefClips;
+  const named = (text) => EXPRESSIONS.filter(({ find }) => search([{ time: 0, text }], find).length).map(({ name }) => name);
+  assert.deepEqual(named('이거 얼마에요?'), ['이거', '얼마예요?']);
+  assert.deepEqual(named('저는 학생이에요'), ['저는 ~예요', '~이에요/예요']);
+  assert.deepEqual(named('커피 한 잔 주세요'), ['~ 주세요']);
+  assert.deepEqual(named('화장실이 어디 있어요'), ['있어요', '어디예요?']);
+  assert.deepEqual(named('어제 밥을 먹었어요'), ['~았/었어요']);
+  assert.deepEqual(named('내일 갈 거예요'), ['~(으)ㄹ 거예요']);
+  assert.deepEqual(named('저도 가고싶어요'), ['~고 싶어요']);
+  assert.deepEqual(named('오늘은 안 가요'), ['가요', '안 ~']);
+  assert.deepEqual(named('동안 미안해요 아니에요'), []);
+  assert.deepEqual(named('안녕하세요'), ['안녕하세요']); // not 안 ~
+  assert.deepEqual(named('그건 안돼요'), ['안 ~']);
+  const rows = [{ time: 1, text: '이거 얼마' }, { time: 3, text: '예요 네' }, { time: 5, text: '천 원' }];
+  assert.deepEqual(search(rows, typed('얼마예요')).map(({ time }) => time), [1]); // cut in two by the line break
+  assert.equal(typed('  '), null);
+  assert.ok(typed('a.b(').test('A. b('));
+});
+
+test('the clip marker reads addresses and times, and keeps unfinished clips out', () => {
+  const { videoId, seconds, stamp, problem } = globalThis.rsefClips;
+  assert.equal(videoId('https://www.youtube.com/watch?t=3&v=jNQXAC9IVRw'), 'jNQXAC9IVRw');
+  assert.equal(videoId('https://www.youtube.com/shorts/jNQXAC9IVRw'), 'jNQXAC9IVRw');
+  assert.equal(videoId('https://www.youtube.com/results?search_query=a'), null);
+  assert.deepEqual(['0:07', '1:02:03', '7초', '1:75'].map(seconds), [7, 3723, null, null]);
+  assert.equal(stamp(63.25), '1:03.3');
+  const clip = { start: 1, end: 3, say: '안녕하세요' };
+  assert.equal(problem(clip), null);
+  for (const wrong of [{ start: undefined }, { end: undefined }, { end: .5 }, { end: 1.2 }, { end: 20 }, { say: 'hello' }]) assert.ok(problem({ ...clip, ...wrong }));
 });
