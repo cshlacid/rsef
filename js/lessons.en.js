@@ -278,7 +278,6 @@ export const LOOKS = [
   { letter: 'ㅁ', sample: '마', note: 'can lose its square corners in handwriting.' },
 ];
 
-/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 /** Whole lines to read: [where, line, question, answers (the right one first), meaning, its parts, what to know about the sound]. */
 export const LINES = [
   ['Café counter', '아이스 아메리카노 한 잔 주세요.', 'What does the customer order?', ['An iced americano', 'An iced café latte', 'A hot chocolate'], 'One iced americano, please.', [['아이스', 'iced'], ['아메리카노', 'americano'], ['한 잔', 'one cup'], ['주세요', 'please give me']]],
@@ -293,6 +292,7 @@ export const LINES = [
   ['Social media', '주말에 제주에서 테니스를 쳤어요.', 'What did they play in Jeju?', ['Tennis', 'Golf', 'Table tennis'], 'I played tennis in Jeju at the weekend.', [['주말에', 'at the weekend'], ['제주에서', 'in Jeju'], ['테니스를', 'tennis'], ['쳤어요', 'played']]],
 ];
 
+/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 export const SCENES = [
   { name: 'Street', thing: 'these signs', face: 'sign', intro: 'You are looking for a few places. Every sign is a word you know from English.',
     items: [['버스', 'bus'], ['택시', 'taxi'], ['호텔', 'hotel'], ['카페', 'café'], ['마트', 'mart'], ['피자', 'pizza']] },

@@ -298,12 +298,12 @@ export const T = {
   },
 
   feedback: {
-    label: '意见反馈', ask: '可以用 Google Analytics 统计你的访问和学习情况（答题结果、在哪里停下、哪些音容易混）吗？它会使用 Cookie，帮助我们了解哪些课需要改进。无论怎么选，课程内容都一样。', about: '只有四个简短的问题，无需登录，会打开 Google 表单。',
+    label: '意见反馈', ask: '课程对你有帮助吗？', about: '只有四个简短的问题，无需登录，会打开 Google 表单。',
     write: '写下你的意见', no: '不用了', footer: '有不明白的地方，或者发现了错误？',
   },
 
   analytics: {
-    label: '访问统计', ask: '可以用 Google Analytics 统计你的访问和答题结果吗？它会使用 Cookie，帮助我们了解哪些课需要改进。无论怎么选，课程内容都一样。',
+    label: '访问统计', ask: '可以用 Google Analytics 统计你的访问和学习情况（答题结果、在哪里停下、哪些音容易混）吗？它会使用 Cookie，帮助我们了解哪些课需要改进。无论怎么选，课程内容都一样。',
     allow: '允许', deny: '不允许',
     on: '我们用 Google Analytics（使用 Cookie）统计访问和学习情况（答题结果、在哪里停下、哪些音容易混），不记录姓名。', off: '目前没有统计你的访问。',
     turnOff: '关闭统计', turnOn: '允许统计',

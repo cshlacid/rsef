@@ -301,7 +301,6 @@ export const LOOKS = [
   { letter: 'ㅁ', sample: '마', note: '手写时棱角会消失，有时和ㅇ很像。' },
 ];
 
-/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 /** Whole lines to read: [where, line, question, answers (the right one first), meaning, its parts, what to know about the sound]. */
 export const LINES = [
   ['咖啡馆', '아이스 아메리카노 한 잔 주세요.', '客人点了什么？', ['冰美式', '冰拿铁', '热巧克力'], '请给我一杯冰美式。', [['아이스', '冰（ice）'], ['아메리카노', '美式咖啡'], ['한 잔', '一杯'], ['주세요', '请给我']]],
@@ -316,6 +315,7 @@ export const LINES = [
   ['朋友圈', '주말에 친구하고 등산을 가요.', '周末去做什么？', ['爬山', '游泳', '看电影'], '周末和朋友去爬山。', [['주말에', '周末'], ['친구하고', '和朋友（亲旧）'], ['등산을', '爬山（登山）'], ['가요', '去']]],
 ];
 
+/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 export const SCENES = [
   { name: '中国城市', thing: '这些城市', face: 'road', intro: '韩国人按普通话的读音写这些城市。读出声来，你马上就能认出来。',
     items: [['베이징', '北京'], ['상하이', '上海'], ['광저우', '广州'], ['선전', '深圳'], ['청두', '成都'], ['시안', '西安'], ['칭다오', '青岛'], ['난징', '南京']] },

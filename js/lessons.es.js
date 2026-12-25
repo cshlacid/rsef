@@ -298,7 +298,6 @@ export const LOOKS = [
   { letter: 'ㅁ', sample: '마', note: 'puede perder las esquinas al escribirse a mano.' },
 ];
 
-/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 /** Whole lines to read: [where, line, question, answers (the right one first), meaning, its parts, what to know about the sound]. */
 export const LINES = [
   ['En la cafetería', '카페라떼 두 잔 주세요.', '¿Qué pide el cliente?', ['Café con leche', 'Café americano', 'Limonada'], 'Dos cafés con leche, por favor.', [['카페라떼', 'café con leche (caffè latte)'], ['두 잔', 'dos tazas'], ['주세요', 'deme, por favor']]],
@@ -313,6 +312,7 @@ export const LINES = [
   ['Lista de música', '친구하고 페루 음악을 들어요.', '¿Qué música escuchan?', ['Música de Perú', 'Música de Cuba', 'Música de Panamá'], 'Escucho música peruana con un amigo.', [['친구하고', 'con un amigo'], ['페루', 'Perú'], ['음악을', 'música'], ['들어요', 'escucho']]],
 ];
 
+/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 export const SCENES = [
   { name: 'Calle', thing: 'estos letreros', face: 'sign', intro: 'Buscas unos cuantos sitios. Todos los letreros son palabras que ya conoces.',
     items: [['버스', 'bus'], ['택시', 'taxi'], ['호텔', 'hotel'], ['카페', 'café'], ['클럽', 'club'], ['피자', 'pizza']] },

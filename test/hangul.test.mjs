@@ -688,6 +688,12 @@ for (const [lang, course] of Object.entries(COURSES)) {
     }
   });
 
+  test(`${lang}: visitors are asked for the right thing in the right place`, () => {
+    for (const x of [T.analytics.ask, T.analytics.on]) assert.match(x, /Google\s?(Analytics|アナリティクス)/);
+    assert.ok(T.analytics.ask.length > 60);
+    for (const x of Object.values(T.feedback)) assert.doesNotMatch(x, /Analytics|アナリティクス|cookie/i);
+  });
+
   test(`${lang}: double bottoms: each quiz has three different answers, and the right one keeps the letter that is said`, () => {
     for (const { ko, said, wrongs } of LESSONS.find((l) => l.clusters).words) {
       assert.equal(new Set([said, ...wrongs].map(soundKey)).size, 3, ko);

@@ -298,7 +298,6 @@ export const LOOKS = [
   { letter: 'ㅁ', sample: '마', note: 'は手書きでは角が取れて、ㅇに似ることがあります。' },
 ];
 
-/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 /** Whole lines to read: [where, line, question, answers (the right one first), meaning, its parts, what to know about the sound]. */
 export const LINES = [
   ['カフェ', '아이스 커피 한 잔 주세요.', '何を注文していますか？', ['アイスコーヒー', 'アイスティー', 'ホットココア'], 'アイスコーヒーを一杯ください。', [['아이스', 'アイス'], ['커피', 'コーヒー'], ['한 잔', '一杯'], ['주세요', 'ください']]],
@@ -313,6 +312,7 @@ export const LINES = [
   ['SNS', '친구하고 야구를 봐요.', '何を見ていますか？', ['野球', 'サッカー', 'ドラマ'], '友だちと野球を見ています。', [['친구하고', '友だちと（親旧）'], ['야구를', '野球を'], ['봐요', '見ます']]],
 ];
 
+/** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
 export const SCENES = [
   { name: '日本の地名', thing: '日本の地名', face: 'road', intro: 'よく知っている地名ばかりです。のばす音は書かないので、東京は도쿄になります。',
     items: [['오사카', '大阪'], ['나고야', '名古屋'], ['도쿄', '東京'], ['교토', '京都'], ['고베', '神戸'], ['후쿠오카', '福岡'], ['삿포로', '札幌'], ['오키나와', '沖縄']] },
