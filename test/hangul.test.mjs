@@ -9,6 +9,7 @@ import { combine, renumber } from '../js/store.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
 import { COMMON } from '../tools/common-names.mjs';
+import { squareSize } from '../js/name-picture.js';
 import { EDITIONS, exampleOf, modulesOf, pages, soundGroups, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { recordedIn } from '../js/lines.js';
@@ -234,6 +235,13 @@ for (const [lang, [dir]] of Object.entries(EDITIONS))
     for (const other of Object.keys(EDITIONS).filter((l) => l !== lang)) assert.ok(!listed.includes(`lessons.${other}.js`), other);
     assert.deepEqual([...modulesOf('app.js', lang)], listed);
   });
+
+test('the picture of a name has room for long names and for several', () => {
+  for (const words of [['유'], ['크리스토퍼', '윌리엄스'], ['알렉산드리아나'], ['마리아', '구아달루페', '로드리게스', '산체스']]) {
+    const step = squareSize(words) + 16;
+    assert.ok(step > 60 && step * Math.max(...words.map((w) => w.length)) <= 940 && 560 - (words.length * step) / 2 >= 210 && 560 + (words.length * step) / 2 <= 930, `${words}: ${step}`);
+  }
+});
 
 test('no recording is left uncompressed (if one is: python tools/shrink.py)', () => {
   assert.deepEqual(Object.values(RECORDINGS).flat().map((t) => t.url).filter((u) => u.startsWith('audio/') && !u.endsWith('.mp3')), []);

@@ -1,7 +1,9 @@
 // The box on the name/ pages (tools/pages.mjs) that shows the visitor's own name, block by block.
-// Nothing typed here is stored or sent.
+// Nothing typed here is stored, or sent by the site.
 import { LANG, LESSONS, T } from './course.js';
-import { split } from './hangul.js';
+import { count } from './analytics.js';
+import { letters, split } from './hangul.js';
+import { strokeOrder } from './strokes.js';
 import { chinese, english, japanese, readingsFrom, spanish } from './names.js';
 import { finished } from './store.js';
 import { h, ko } from './ui.js';
@@ -42,6 +44,35 @@ export const lessonFor = (hangul, lessons = LESSONS) => Math.max(...[...hangul].
   return [...[onset, vowel === 'ㅒ' ? 'ㅖ' : vowel].map((j) => lessons.find((l) => l.fresh.includes(j)).id), bottom ? lessons.find((l) => l.bottom.includes(bottom)).id : 1];
 }));
 
+/** Phones and tablets have a menu for sending pictures. On a computer it is easier to save them. */
+const canSend = () => {
+  try { return matchMedia('(pointer: coarse)').matches && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }); } catch { return false; }
+};
+
+/** Things to do with the name: copy it, keep it as a picture, write it by hand. */
+function uses(name, words) {
+  const note = h('p', { className: 'muted note', role: 'status' }), send = canSend();
+  const copy = async () => {
+    note.textContent = await navigator.clipboard.writeText(words.join(' ')).then(() => T.name.copied, () => T.name.copyFailed);
+  };
+  const picture = async () => {
+    const { pictureOf } = await import('./name-picture.js'), file = await pictureOf(name, words, T.name.caption);
+    count('name_picture');
+    if (send) return navigator.share({ files: [file] }).catch(() => {}); // closed without choosing
+    const url = URL.createObjectURL(file);
+    h('a', { href: url, download: file.name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+  const strokes = h('div', { className: 'by-hand' });
+  return [
+    h('div', { className: 'row center' }, h('button', { onclick: copy }, T.name.copy), h('button', { onclick: picture }, send ? T.name.share : T.name.picture)),
+    note,
+    h('details', { className: 'inside', ontoggle: () => {
+      if (!strokes.childElementCount) strokes.append(...[...new Set(letters(words.join('')))].map((j) => strokeOrder(j)));
+    } }, h('summary', {}, T.name.hand), h('p', {}, T.name.handText), strokes),
+  ];
+}
+
 const card = (block) => h('li', {}, ko(block, 'big'), ko(split(block).filter(Boolean).join('\u2009+\u2009'), 'parts'));
 
 export async function startNames() {
@@ -58,7 +89,8 @@ export async function startNames() {
         hangul.map(([best]) => h('ul', { className: 'blocks-of' }, [...best].map(card))),
         others.length > 0 && h('p', {}, T.name.also, ko(others.join(', '))),
         h('p', {}, known ? T.name.known : T.name.after(lesson)),
-        !known && h('a', { className: 'button', href: `../#lesson-${next.id}` }, next.id > 1 ? T.lesson.nextUp(next.title) : T.name.go)),
+        !known && h('a', { className: 'button primary', href: `../lesson-${next.id}/` }, next.id > 1 ? T.lesson.nextUp(next.title) : T.name.go),
+        uses(input.value.trim(), hangul.map(([best]) => best))),
       missing.length > 0 && h('p', {}, T.name.missing(missing.join(', '))),
     ].filter(Boolean));
   };

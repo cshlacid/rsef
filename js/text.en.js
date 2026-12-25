@@ -42,6 +42,8 @@ export const T = {
     after: (n) => `After lesson ${n} you can read it yourself.`, go: 'Start learning the letters',
     missing: (names) => `Not on our list yet: ${names}. English spelling doesn’t say how a name sounds, so we keep a list of common ones. Try a short form or another spelling with the same sound.`,
     rules: 'The spelling that follows the official Korean rules comes first. People choose how to write their own names, so you may meet other versions.',
+    copy: 'Copy', copied: 'Copied.', copyFailed: 'Copying didn’t work. Select the blocks above and copy them.',
+    picture: 'Save as a picture', share: 'Share as a picture', caption: 'My name in Hangul', hand: 'Write it by hand', handText: 'These are its letters in order. Write each block from left to right, top to bottom.',
     private: 'What you type stays in this browser. It is neither saved nor sent.',
   },
 

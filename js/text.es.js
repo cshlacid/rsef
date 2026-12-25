@@ -41,6 +41,8 @@ export const T = {
     after: (n) => `Después de la lección ${n} podrás leerlo por tu cuenta.`, go: 'Empezar a aprender las letras',
     missing: (names) => `No sabemos leer esto: ${names}. Usa solo letras del alfabeto español.`,
     rules: 'Seguimos las reglas oficiales coreanas para el español. Los nombres de otros idiomas suenan distinto y se escriben de otra manera. Además, cada persona elige cómo escribir el suyo, así que puedes encontrar otras versiones.',
+    copy: 'Copiar', copied: 'Copiado.', copyFailed: 'No se ha podido copiar. Selecciona los bloques de arriba y cópialos.',
+    picture: 'Guardar como imagen', share: 'Compartir como imagen', caption: 'Mi nombre en hangul', hand: 'Escríbelo a mano', handText: 'Estas son sus letras, en orden. Escribe cada bloque de izquierda a derecha y de arriba abajo.',
     private: 'Lo que escribes se queda en este navegador. No se guarda ni se envía.',
   },
 

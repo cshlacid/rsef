@@ -388,7 +388,7 @@ function compare(lang, course, T) {
   const id = (list, bottom) => (bottom ? 'end-' : '') + list.map((j) => ROMAN[j]).join('-');
   const row = (set) => {
     const voices = sharedVoices(set), by = voices.find((v) => pitchLines(set, v)) ?? voices[0], drawn = pitchLines(set, by);
-    return `<li>${set.map((w) => `<div>${button(w, by)}${drawn ? `<div class="pitch">${drawn(w)}</div>` : ''}</div>`).join('')}</li>`;
+    return `<li${drawn ? ' class="drawn"' : ''}>${set.map((w) => `<div>${button(w, by)}${drawn ? `<div class="pitch">${drawn(w)}</div>` : ''}</div>`).join('')}</li>`;
   };
   const groups = soundGroups(course, lang).map((g) => ({ ...g, id: id(g.letters, g.bottom), title: (g.bottom ? my.bottom : my.head)(named(g.letters)) }));
   const same = SAME_SOUND.filter((g) => !g.bottom && Object.keys(g.words).length > 1).map((g) => ({ ...g, letters: Object.keys(g.words), id: id(Object.keys(g.words)), title: my.same(named(Object.keys(g.words))) }));
