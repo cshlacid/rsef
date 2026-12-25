@@ -2194,5 +2194,141 @@ export const RECORDINGS = {
    "license": "CC BY-SA 4.0",
    "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Ko-%EA%B2%B9.ogg/Ko-%EA%B2%B9.ogg.mp3"
   }
+ ],
+ "국민": [
+  {
+   "url": "audio/ad6d-bbfc.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cd/Ko-%EA%B5%AD%EB%AF%BC.ogg/Ko-%EA%B5%AD%EB%AF%BC.ogg.mp3"
+  }
+ ],
+ "학년": [
+  {
+   "url": "audio/d559-b144.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/Ko-%ED%95%99%EB%85%84.ogg/Ko-%ED%95%99%EB%85%84.ogg.mp3"
+  }
+ ],
+ "식물": [
+  {
+   "url": "audio/c2dd-bb3c.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/b1/LL-Q9176_%28kor%29-CHK2605-%EC%8B%9D%EB%AC%BC.wav"
+  }
+ ],
+ "낱말": [
+  {
+   "url": "audio/b0b1-b9d0.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/18/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%82%B1%EB%A7%90.wav"
+  }
+ ],
+ "업무": [
+  {
+   "url": "audio/c5c5-bb34.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/LL-Q9176_%28kor%29-HappyMidnight-%EC%97%85%EB%AC%B4.wav"
+  }
+ ],
+ "한국말": [
+  {
+   "url": "audio/d55c-ad6d-b9d0.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/a0/LL-Q9176_%28kor%29-CHK2605-%ED%95%9C%EA%B5%AD%EB%A7%90.wav"
+  }
+ ],
+ "박물관": [
+  {
+   "url": "audio/bc15-bb3c-ad00.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/4/4c/LL-Q9176_%28kor%29-CHK2605-%EB%B0%95%EB%AC%BC%EA%B4%80.wav"
+  }
+ ],
+ "끝나다": [
+  {
+   "url": "audio/b05d-b098-b2e4.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q9176_%28kor%29-HappyMidnight-%EB%81%9D%EB%82%98%EB%8B%A4.wav"
+  }
+ ],
+ "감사합니다": [
+  {
+   "url": "audio/ac10-c0ac-d569-b2c8-b2e4.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/f/f6/LL-Q9176_%28kor%29-CHK2605-%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.wav"
+  }
+ ],
+ "핀란드": [
+  {
+   "url": "audio/d540-b780-b4dc.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/b/bd/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%ED%95%80%EB%9E%80%EB%93%9C.wav"
+  }
+ ],
+ "관리하다": [
+  {
+   "url": "audio/ad00-b9ac-d558-b2e4.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/Ko-%EA%B4%80%EB%A6%AC%ED%95%98%EB%8B%A4.ogg/Ko-%EA%B4%80%EB%A6%AC%ED%95%98%EB%8B%A4.ogg.mp3"
+  }
+ ],
+ "공룡": [
+  {
+   "url": "audio/acf5-b8e1.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9f/LL-Q9176_%28kor%29-CHK2605-%EA%B3%B5%EB%A3%A1.wav"
+  }
+ ],
+ "능력": [
+  {
+   "url": "audio/b2a5-b825.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/Ko-%EB%8A%A5%EB%A0%A5.ogg/Ko-%EB%8A%A5%EB%A0%A5.ogg.mp3"
+  }
+ ],
+ "대통령": [
+  {
+   "url": "audio/b300-d1b5-b839.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/Ko-%EB%8C%80%ED%86%B5%EB%A0%B9.ogg/Ko-%EB%8C%80%ED%86%B5%EB%A0%B9.ogg.mp3"
+  }
+ ],
+ "정리하다": [
+  {
+   "url": "audio/c815-b9ac-d558-b2e4.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%A0%95%EB%A6%AC%ED%95%98%EB%8B%A4.wav"
+  }
+ ],
+ "북한": [
+  {
+   "url": "audio/bd81-d55c.mp3",
+   "by": "Galdrad",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/39/Ko-%EB%B6%81%ED%95%9C.ogg/Ko-%EB%B6%81%ED%95%9C.ogg.mp3"
+  }
+ ],
+ "특히": [
+  {
+   "url": "audio/d2b9-d788.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/Ko-%ED%8A%B9%ED%9E%88.ogg/Ko-%ED%8A%B9%ED%9E%88.ogg.mp3"
+  }
+ ],
+ "못하다": [
+  {
+   "url": "audio/babb-d558-b2e4.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Ko-%EB%AA%BB%ED%95%98%EB%8B%A4.ogg/Ko-%EB%AA%BB%ED%95%98%EB%8B%A4.ogg.mp3"
+  }
  ]
 };

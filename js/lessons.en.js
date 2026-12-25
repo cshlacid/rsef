@@ -162,6 +162,16 @@ const lessons = [
       ['싫어하다', 'to dislike', false, '시러하다', ['실허하다', '시허하다']],
     ],
   },
+  {
+    title: 'Said through the nose', fresh: '', changes: true, sample: '국민 → 궁민',
+    tip: 'ㄴ and ㅁ are said through the nose, and they pull the letter before them along. A caught ㄱ turns into ㅇ (ng), a caught ㅂ into ㅁ, and a caught “t” into ㄴ. Say 국민 quickly and it comes out as 궁민. English does something like it: “ten pounds” often sounds like “tem pounds”. The spelling doesn’t show it, so it is easy to miss. In one study, Chinese beginners did it 7% of the time, and Koreans always did.',
+    words: [['국민', 'the people of a country'], ['학년', 'school year, grade'], ['식물', 'plant'], ['낱말', 'word'], ['업무', 'work, duties'], ['한국말', 'Korean (the spoken language)'], ['박물관', 'museum'], ['끝나다', 'to end'], ['감사합니다', 'thank you']],
+  },
+  {
+    title: 'ㄹ and ㅎ change their neighbours', fresh: '', changes: true, sample: '북한 → 부칸',
+    tip: 'Three more rules, and you can say nearly any word you read. ㄴ next to ㄹ turns into ㄹ: 핀란드 is said 필란드. ㄹ after ㅁ or ㅇ turns into ㄴ: 대통령 is said 대통녕. And ㅎ melts into the caught letter before it, which gives a puffed one: 북한 is said 부칸. Say each word fast and you will feel why.',
+    words: [['핀란드', 'Finland'], ['관리하다', 'to manage'], ['공룡', 'dinosaur'], ['능력', 'ability'], ['대통령', 'president (of a country)'], ['정리하다', 'to tidy up'], ['북한', 'North Korea'], ['특히', 'especially'], ['못하다', 'to be unable to']],
+  },
 ];
 
 export const { LESSONS, WORDS, wordsWith, knownAt, bottomsAt } = makeCourse(lessons, EXTRA_WORDS, LISTEN_WORDS);

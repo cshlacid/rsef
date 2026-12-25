@@ -1,6 +1,6 @@
 // What a lesson asks, and in which order. A step is plain data, [kind, ...arguments], so that a lesson
 // can be saved half-way and picked up again. app.js turns each step into an exercise.
-import { mixUps, nearMisses, split } from './hangul.js';
+import { changes, mixUps, nearMisses, split } from './hangul.js';
 import { shuffle } from './shuffle.js';
 
 /** The letters of a word by place: 산 -> ㅅ ㅏ _ㄴ. The same letter at the bottom is a separate thing to learn. */
@@ -28,7 +28,7 @@ export const comingBack = (l, LESSONS) =>
     taughtIn(x).filter((_, i) => x.id + 1 + (i % Math.min(3, LESSONS.length - x.id)) === l.id));
 
 const SELDOM = 12; // a letter in fewer words than this hardly comes up by chance
-const extra = (l) => (l.linking || l.clusters ? 2 : 1); // the last lessons teach no letters and have more room
+const extra = (l) => (l.fresh || l.bottom || l.sets ? 1 : 2); // the last lessons teach no letters and have more room
 /** Such letters from longer ago take turns, one or two a lesson: whichever has had the fewest turns so far. */
 export function seldomTurn(l, { LESSONS, WORDS }) {
   const count = {}, turns = {};
@@ -86,8 +86,13 @@ export function lessonPlan(l, course) {
   const old = oldWords(l, course);
   const steps = [['tip', l.id]];
 
-  if (l.linking || l.clusters) {
-    const some = shuffle(plain);
+  if (l.linking || l.clusters || l.changes) {
+    let some = shuffle(plain);
+    if (l.changes) { // one word for each rule, or for each letter if there is one rule, is shown before the questions
+      const kinds = new Set(l.words.map((w) => changes(w.ko)[0].rule)), kind = (w) => changes(w)[0][kinds.size > 1 ? 'rule' : 'to'];
+      const first = some.filter((w, i) => some.findIndex((x) => kind(x) === kind(w)) === i);
+      some = [...first, ...some.filter((w) => !first.includes(w))];
+    }
     steps.push(...spaced(some.slice(0, 3), (w) => ['meetLink', w], (w) => ['link', w]));
     steps.push(...shuffle([
       ...some.slice(3, 8).map((w) => ['link', w]),

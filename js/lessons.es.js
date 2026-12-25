@@ -179,6 +179,16 @@ const lessons = [
       ['싫어하다', 'no gustar', false, '시러하다', ['실허하다', '시허하다']],
     ],
   },
+  {
+    title: 'Se dice por la nariz', fresh: '', changes: true, sample: '국민 → 궁민',
+    tip: 'ㄴ y ㅁ se dicen por la nariz y arrastran a la letra que tienen delante. La ㄱ cortada pasa a ㅇ (ng), la ㅂ cortada a ㅁ y la “t” cortada a ㄴ. Di 국민 deprisa y te saldrá 궁민. En español pasa algo parecido: «un beso» suena «um beso». Como no se ve en la escritura, es fácil pasarlo por alto. En un estudio, principiantes chinos lo hicieron el 7 % de las veces; los coreanos, siempre.',
+    words: [['국민', 'el pueblo, los ciudadanos'], ['학년', 'curso escolar'], ['식물', 'planta'], ['낱말', 'palabra'], ['업무', 'trabajo, tareas'], ['한국말', 'coreano (la lengua hablada)'], ['박물관', 'museo'], ['끝나다', 'terminar'], ['감사합니다', 'gracias']],
+  },
+  {
+    title: 'ㄹ y ㅎ cambian a sus vecinas', fresh: '', changes: true, sample: '북한 → 부칸',
+    tip: 'Tres reglas más y podrás decir casi cualquier palabra que leas. ㄴ junto a ㄹ pasa a ㄹ: 핀란드 se dice 필란드. ㄹ detrás de ㅁ o ㅇ pasa a ㄴ: 대통령 se dice 대통녕. Y ㅎ se funde con la letra cortada de delante y la vuelve aspirada: 북한 se dice 부칸. Di cada palabra deprisa y notarás por qué.',
+    words: [['핀란드', 'Finlandia'], ['관리하다', 'gestionar'], ['공룡', 'dinosaurio'], ['능력', 'capacidad'], ['대통령', 'presidente (de un país)'], ['정리하다', 'ordenar'], ['북한', 'Corea del Norte'], ['특히', 'sobre todo'], ['못하다', 'no poder, no saber hacer']],
+  },
 ];
 
 export const { LESSONS, WORDS, wordsWith, knownAt, bottomsAt } = makeCourse(lessons, EXTRA_WORDS, LISTEN_WORDS);

@@ -1,5 +1,5 @@
 // Turns the lesson and word lists of one language into the lookups the site uses.
-import { letters, linked, split } from './hangul.js';
+import { changed, letters, linked, split } from './hangul.js';
 
 /** Words are written as [Korean, meaning, can be recognised when read aloud, how it is said, wrong answers]. */
 export function makeCourse(lessons, extraWords, listenWords) {
@@ -10,6 +10,7 @@ export function makeCourse(lessons, extraWords, listenWords) {
     words: l.words.map(([ko, means, loan = false, said, wrongs]) => ({
       ko, means, loan,
       ...(l.linking && { said: linked(ko), wrongs: [linked(ko, { drop: true }), linked(ko, { keep: true })] }),
+      ...(l.changes && changed(ko)),
       ...(said && { said, wrongs }),
     })),
   }));

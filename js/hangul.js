@@ -195,3 +195,43 @@ export function distance(a, b) {
 export const CLUSTERS = Object.fromEntries(
   ['ㄳㄱㅅㄱ', 'ㄵㄴㅈㄴ', 'ㄶㄴㅎㄴ', 'ㄺㄹㄱㄱ', 'ㄻㄹㅁㅁ', 'ㄼㄹㅂㄹ', 'ㄽㄹㅅㄹ', 'ㄾㄹㅌㄹ', 'ㄿㄹㅍㅍ', 'ㅀㄹㅎㄹ', 'ㅄㅂㅅㅂ']
     .map(([cluster, first, second, said]) => [cluster, { first, second, said, silent: said === first ? second : first }]));
+
+/** How a consonant sounds at the bottom of a block: ㅅ is a caught t. */
+const caught = (j) => ['ㄱㄲㅋ', 'ㄷㅌㅅㅆㅈㅊ', 'ㅂㅍ', 'ㄴ', 'ㄹ', 'ㅁ', 'ㅇ'].find((same) => same.includes(j || '-'))?.[0];
+
+/**
+ * Where two neighbouring consonants change each other: [{ at, rule, bottom, next, to }]
+ *  - nose: 국민 -> 궁민, the bottom letter becomes `to`      - flow: 핀란드 -> 필란드, 칼날 -> 칼랄, both become ㄹ
+ *  - after: 대통령 -> 대통녕, the next letter becomes ㄴ     - puff: 북한 -> 부칸, both melt into `to`
+ */
+export const changes = (word) =>
+  [...word].map(split).flatMap(([, , bottom], at, all) => {
+    const said = caught(bottom), next = all[at + 1]?.[0], found = (rule, to) => [{ at, rule, bottom, next, to }];
+    if (!said || !next) return [];
+    if ('ㄱㄷㅂ'.includes(said) && 'ㄴㅁ'.includes(next)) return found('nose', { ㄱ: 'ㅇ', ㄷ: 'ㄴ', ㅂ: 'ㅁ' }[said]);
+    if (['ㄴㄹ', 'ㄹㄴ'].includes(said + next)) return found('flow', 'ㄹ');
+    if ('ㅁㅇ'.includes(said) && next === 'ㄹ') return found('after', 'ㄴ');
+    if ('ㄱㄷㅂ'.includes(said) && next === 'ㅎ') return found('puff', { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅂ: 'ㅍ' }[said]);
+    return [];
+  });
+
+/** The word written the way it is said after those changes, and two wrong answers: letter by letter, and half changed. */
+export function changed(word) {
+  const write = (how) => {
+    const parts = [...word].map(split);
+    for (const { at, rule, to } of changes(word)) how(rule, parts[at], parts[at + 1], to);
+    return parts.map((p) => join(...p)).join('');
+  };
+  return {
+    said: write((rule, here, next, to) => {
+      if (rule === 'puff') here[2] = '';
+      else if (rule !== 'after') here[2] = to;
+      if (rule !== 'nose') next[0] = to;
+    }),
+    wrongs: [word, write((rule, here, next) => {
+      if (rule === 'nose' || rule === 'puff') here[2] = '';
+      else if (rule === 'flow') here[2] = next[0] = 'ㄴ';
+      else here[2] = 'ㄹ';
+    })],
+  };
+}

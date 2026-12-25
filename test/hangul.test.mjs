@@ -1,7 +1,7 @@
 import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, distance, CLUSTERS } from '../js/hangul.js';
+import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, changed, changes, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid, checkPlan, seldomTurn } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
@@ -446,7 +446,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
         for (const j of letters(ko)) assert.ok(known.has(j) || (l.clusters && CLUSTERS[j]), `${ko}: ${j} is taught`);
         for (const s of ko) {
           const coda = split(s)[2];
-          if (coda) assert.ok(bottoms.has(coda) || (l.clusters && CLUSTERS[coda]), `${ko}: bottom ${coda} is taught`);
+          if (coda) assert.ok(bottoms.has(coda) || (l.clusters && CLUSTERS[coda]) || (l.changes && coda === 'ㅌ'), `${ko}: bottom ${coda} is taught`);
         }
         assert.ok(RECORDINGS[ko]?.length, `${ko} has a recording`);
         const wrong = nearMisses(ko, known, bottoms);
@@ -635,8 +635,22 @@ for (const [lang, course] of Object.entries(COURSES)) {
     }
   });
 
+  test(`${lang}: neighbouring consonants change each other by rule, and a lesson shows every rule before it asks`, () => {
+    const spoken = { 국민: '궁민', 끝나다: '끈나다', 감사합니다: '감사함니다', 박물관: '방물관', 핀란드: '필란드', 칼날: '칼랄', 대통령: '대통녕', 정리하다: '정니하다', 북한: '부칸', 못하다: '모타다', 입학: '이팍', 안녕: '안녕', 한국: '한국' };
+    for (const [w, said] of Object.entries(spoken)) assert.equal(changed(w).said, said);
+    for (const l of LESSONS.filter((x) => x.changes)) {
+      for (const { ko, said, wrongs } of l.words) {
+        assert.equal(changes(ko).length, 1, `${ko}: one thing at a time`);
+        assert.equal(new Set([said, ...wrongs].map(soundKey)).size, 3, `${ko}: ${said} ${wrongs}`);
+      }
+      const shown = lessonPlan(l, course).filter((x) => x[0] === 'meetLink').map((x) => changes(x[1])[0]);
+      const all = l.words.map((w) => changes(w.ko)[0]);
+      for (const part of ['rule', ...(new Set(all.map((x) => x.rule)).size > 1 ? [] : ['to'])]) assert.deepEqual(new Set(shown.map((x) => x[part])), new Set(all.map((x) => x[part])));
+    }
+  });
+
   test(`${lang}: words said differently from their spelling only appear where that is taught`, () => {
-    for (const w of Object.values(WORDS)) if (w.lesson !== Infinity) assert.equal(slides(w.ko).length > 0 || [...w.ko].some((s) => CLUSTERS[split(s)[2]]), !!w.said, w.ko);
+    for (const w of Object.values(WORDS)) if (w.lesson !== Infinity) assert.equal(slides(w.ko).length > 0 || [...w.ko].some((s) => CLUSTERS[split(s)[2]]) || changes(w.ko).length > 0, !!w.said, w.ko);
   });
 
   test(`${lang}: contrast sets differ in one letter with a cue, and one speaker recorded the whole set`, () => {

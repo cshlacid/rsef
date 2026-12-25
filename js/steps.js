@@ -1,6 +1,6 @@
 // The exercises. Each one is a function of its content that returns a step: step(ctx) -> { el, start }.
 import { LESSONS, LETTERS, BOTTOM, WORDS, LOAN_HINTS, CUES, knownAt, bottomsAt, T } from './course.js';
-import { split, letters, compose, soundKey, choicesFor, firstDifference, cueFor, samePlace, confusableWith, slides, distance, CLUSTERS } from './hangul.js';
+import { split, letters, compose, soundKey, choicesFor, firstDifference, cueFor, samePlace, confusableWith, slides, changes, distance, CLUSTERS } from './hangul.js';
 import { h, ko, shuffle, listenButtons, mark } from './ui.js';
 import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
 import { PITCH } from './pitch.js';
@@ -209,6 +209,11 @@ export const compare = (set, word) => (ctx) => {
 // ---------- steps: words said differently from their spelling ----------
 /** Why the word is said that way. */
 function reason(word) {
+  const turns = changes(word);
+  if (turns.length) return turns.map(({ rule, bottom, next, to }) => {
+    const [here, there, both] = [ko(bottom, 'c'), ko(next, 'c'), ko(to, 'c')];
+    return rule === 'puff' ? T.step.melts(here, there, both) : rule === 'after' || next === 'ㄴ' && rule === 'flow' ? T.step.turnsAfter(there, here, both) : T.step.turnsBefore(here, there, both);
+  });
   const at = [...word].findIndex((s) => CLUSTERS[split(s)[2]]);
   if (at < 0) return slides(word).map(({ at: i, letter }) => T.step.slides(ko(letter, 'c'), ko(word[i + 1])));
   const { first, second, said, silent } = CLUSTERS[split(word[at])[2]];
@@ -230,7 +235,7 @@ export const meetLink = (word) => (ctx) => {
         h('div', { className: 'block long', lang: 'ko' }, word),
         h('p', { className: 'muted meaning' }, WORDS[word].means),
         audio.el,
-        h('p', {}, reason(word), T.step.itIsSaid(h('b', {}, ko(WORDS[word].said))))),
+        h('p', { className: 'reason' }, reason(word), T.step.itIsSaid(h('b', {}, ko(WORDS[word].said))))),
       h('div', { className: 'row center' }, nextButton(ctx))),
   };
 };
