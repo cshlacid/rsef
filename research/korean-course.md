@@ -19,6 +19,7 @@
 | 유튜브 재생기로 구간만 틀기 | 됨. 보조 수단 | 구간을 사람이 직접 적어야 한다. 재생기를 가리거나 작게 줄일 수 없고, 오프라인도 안 된다 |
 | 공개 음성 모음 [YODAS](https://huggingface.co/datasets/espnet/yodas1.1) | 안 됨 | 자막과 시각이 다 있지만 영상 번호가 [실제 번호가 아니라서](https://huggingface.co/datasets/espnet/yodas2.1) 출처를 밝힐 수 없다. CC BY는 출처 표시가 조건이다 |
 | **위키미디어 공용의 CC BY 영상을 잘라 우리가 올림** | **됨. 중심으로 삼는다** | 자르고 다시 올릴 수 있다. 출처만 밝히면 된다 |
+| YouGlish에서 수집 | 허락 없이는 안 됨 | [약관](https://youglish.com/terms)이 자동 수집을 금지한다. [유료 API](https://youglish.com/api/plans)(월 25유로, 하루 500회)는 영상 번호, 시작 시각, 자막을 주지만 [저장은 금지](https://youglish.com/api/terms)이고 따로 계약해야 한다. 키를 숨길 서버도 필요하다 |
 | KTV 나누리 | 일부 | [공공누리 표시가 있는 것만](https://nanuri.ktv.go.kr/static/page/staticPageMenu.do?staticPageId=61). 내려받으려면 회원 가입이 필요하고, 눈에 띈 것은 대부분 정책 발표와 옛 뉴스였다 |
 
 ### 위키미디어 공용에 있는 것 [직접]
