@@ -105,10 +105,20 @@ export function addProgress(theirs) {
   return save();
 }
 
+/**
+ * When the learner's day ends: at four in the morning. A word learned on one evening is ready from the next morning on,
+ * not only at the same hour, so whoever comes back earlier in the day finds it too.
+ */
+export function endOfDay(now) {
+  const end = new Date(now);
+  if (end.getHours() >= 4) end.setDate(end.getDate() + 1);
+  return end.setHours(4, 0, 0, 0);
+}
+
 /** Right moves a due word one box up (longer gap); wrong sends it back to tomorrow. */
 export function grade(word, right, now = Date.now()) {
   const card = state.cards[word];
-  if (right && card && card.due > now) return; // practising early doesn't earn a longer gap
+  if (right && card && card.due >= endOfDay(now)) return; // practising early doesn't earn a longer gap
   const box = right ? Math.min((card?.box ?? 0) + 1, GAPS.length - 1) : 1;
   state.cards[word] = { box, due: now + GAPS[box] * DAY };
   save();
@@ -116,6 +126,6 @@ export function grade(word, right, now = Date.now()) {
 
 export const dueWords = (now = Date.now()) =>
   Object.entries(state.cards)
-    .filter(([, c]) => c.due <= now)
+    .filter(([, c]) => c.due < endOfDay(now))
     .sort((a, b) => a[1].due - b[1].due)
     .map(([w]) => w);

@@ -46,6 +46,12 @@ export const T = {
     private: 'Lo que escribes se queda en este navegador. No se guarda ni se envía.',
   },
 
+  remind: {
+    title: 'Que te lo recuerde tu calendario', text: (days) => `Las palabras de hoy vuelven mañana, y otra vez unos días después. Reserva diez minutos al día en tu calendario durante los próximos ${days} días y él te avisará.`,
+    at: 'Todos los días a las', google: 'Google Calendar', file: 'Otro calendario (archivo)',
+    event: 'Hangul: diez minutos', details: 'Repasa las palabras que toquen y sigue con la próxima lección:', done: 'Ahora guarda el evento en tu calendario. Allí puedes cambiarlo o borrarlo cuando quieras.',
+  },
+
   install: {
     title: 'Ponlo en tu pantalla de inicio', text: 'Se abrirá como una aplicación, sin tener que buscar la página.', textApple: 'Se abrirá como una aplicación, sin tener que buscar la página, y Safari dejará de borrar tu progreso tras una semana sin entrar.', add: 'Añadir a la pantalla de inicio',
     steps: ['Toca el botón Compartir del navegador.', 'Elige «Añadir a pantalla de inicio».'], moves: 'El icono nuevo empieza sin tu progreso. Llévatelo con un enlace: ',

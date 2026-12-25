@@ -5,7 +5,8 @@ import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, fi
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid, checkPlan, seldomTurn } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
-import { combine, renumber } from '../js/store.js';
+import { combine, dueWords, endOfDay, grade, renumber } from '../js/store.js';
+import { calendarFile, DAYS, firstTime, fold, googleLink } from '../js/remind.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
 import { COMMON } from '../tools/common-names.mjs';
@@ -817,3 +818,30 @@ for (const [lang, [dir]] of Object.entries(EDITIONS))
     for (const [hangul] of toRead(lang)) assert.match(hangul, /^[가-힣]+$/);
     for (const [, w] of html.matchAll(/data-word="([^"]+)"/g)) assert.ok(RECORDINGS[w]?.length, w);
   });
+
+test('words learned one day are ready from the next morning on, not only at the same hour', () => {
+  const at = (day, hour, minute = 0) => new Date(2027, 2, day, hour, minute).getTime();
+  assert.equal(endOfDay(at(5, 20)), at(6, 4));
+  assert.equal(endOfDay(at(6, 1)), at(6, 4));
+  grade('나', true, at(5, 20));
+  const due = (now) => dueWords(now).includes('나');
+  assert.deepEqual([due(at(5, 23)), due(at(6, 1)), due(at(6, 7))], [false, false, true]);
+  grade('나', true, at(5, 21)); // again on the same day: nothing earned
+  assert.equal(due(at(6, 7)), true);
+  grade('나', true, at(6, 7)); // two boxes up: three days
+  assert.deepEqual([due(at(8, 22)), due(at(9, 5))], [false, true]);
+});
+
+test('the reminder begins tomorrow, on the learner’s own clock, and ends by itself', () => {
+  const start = firstTime('19:35', new Date(2026, 11, 31, 22, 10));
+  assert.equal(start.getTime(), new Date(2027, 0, 1, 19, 35).getTime());
+  const link = new URL(googleLink(start, 'a & b', 'x\nhttps://rsef.net/ja/')).searchParams;
+  assert.deepEqual([link.get('dates'), link.get('recur'), link.get('text')], ['20270101T193500/20270101T194500', `RRULE:FREQ=DAILY;COUNT=${DAYS}`, 'a & b']);
+  for (const [lang, { T }] of Object.entries(COURSES)) {
+    const file = calendarFile(start, T.remind.event, `${T.remind.details}\nhttps://rsef.net/`, 'https://rsef.net/', new Date(0));
+    for (const line of file.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75, `${lang}: ${line}`);
+    assert.ok(file.replaceAll('\r\n ', '').includes(`SUMMARY:${T.remind.event}`), lang);
+    for (const x of ['BEGIN:VCALENDAR', 'DTSTAMP:19700101T000000Z', 'DTSTART:20270101T193500', 'DTEND:20270101T194500', 'END:VCALENDAR']) assert.ok(file.split('\r\n').includes(x), x);
+  }
+  assert.equal(fold('ㄱ'.repeat(60)).replaceAll('\r\n ', ''), 'ㄱ'.repeat(60));
+});

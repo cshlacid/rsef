@@ -370,6 +370,10 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .offline progress { display: block; width: 100%; margin: 0 0 1rem; }
 .offline progress[hidden] { display: none; }
 
+/* A reminder in the calendar */
+.at { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.at input { min-height: 44px; padding: .3rem .6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--muted); border-radius: 10px; }
+
 /* Progress in a link */
 .link-row { display: grid; gap: .6rem; justify-items: start; margin: 1rem 0; }
 .link-row label { font-weight: 600; }

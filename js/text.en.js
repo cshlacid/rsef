@@ -47,6 +47,12 @@ export const T = {
     private: 'What you type stays in this browser. It is neither saved nor sent.',
   },
 
+  remind: {
+    title: 'Don’t rely on remembering', text: (days) => `Today’s words come back tomorrow, and again some days later. Put ten minutes a day into your calendar for the next ${days} days, and it will remind you.`,
+    at: 'Every day at', google: 'Google Calendar', file: 'Other calendar (file)',
+    event: 'Hangul: ten minutes', details: 'Repeat the words that are due, then go on with the next lesson:', done: 'Now save the event in your calendar. You can change or delete it there at any time.',
+  },
+
   install: {
     title: 'Put it on your home screen', text: 'It then opens like an app, without searching for the page.', textApple: 'It then opens like an app, without searching for the page, and Safari no longer deletes your progress after a week away.', add: 'Add to home screen',
     steps: ['Tap the Share button of your browser.', 'Choose “Add to Home Screen”.'], moves: 'The new icon starts without your progress. Take it along with a link: ',

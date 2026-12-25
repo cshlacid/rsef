@@ -20,6 +20,7 @@ import { speakPage } from './speak.js';
 import { linesPage } from './lines.js';
 import { speedPage } from './speed.js';
 import { installBox } from './install.js';
+import { reminderBox } from './remind.js';
 import { keepLesson, offlineBox, startOffline } from './offline.js';
 import * as store from './store.js';
 import { carryBox, carryPage, takeFromAddress } from './carry.js';
@@ -156,7 +157,8 @@ function lessonDone(result) {
       !LESSONS[id] && h('a', { className: 'button', href: to('speed') }, T.speed.link),
       h('button', { onclick: () => lesson(l) }, T.lesson.again),
       h('a', { className: 'button', href: to('lessons') }, T.lesson.all)),
-    feedbackCard());
+    feedbackCard(),
+    reminderBox());
 }
 
 function againDone(result) {
@@ -221,7 +223,8 @@ function reviewDone(result) {
     h('div', { className: 'row' },
       due.length > 0 && reviewButton(due),
       nextLesson(due.length ? '' : ' primary'),
-      h('a', { className: 'button', href: to('lessons') }, T.lesson.all)));
+      h('a', { className: 'button', href: to('lessons') }, T.lesson.all)),
+    !due.length && reminderBox());
 }
 
 // ---------- pages ----------
