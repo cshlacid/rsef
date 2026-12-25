@@ -299,12 +299,12 @@ export const T = {
   },
 
   feedback: {
-    label: 'Opiniones', ask: '¿Podemos contar tu visita y cómo te van las lecciones con Google Analytics: resultados, dónde se deja una lección y qué sonidos se confunden? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.', about: 'Son cuatro preguntas cortas, sin iniciar sesión. Se abren en Google Forms.',
+    label: 'Opiniones', ask: '¿Te está ayudando el curso?', about: 'Son cuatro preguntas cortas, sin iniciar sesión. Se abren en Google Forms.',
     write: 'Danos tu opinión', no: 'No, gracias', footer: '¿Algo no se entiende o hay un error? ',
   },
 
   analytics: {
-    label: 'Estadísticas de visitas', ask: '¿Podemos contar tu visita y los resultados de las lecciones con Google Analytics? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.',
+    label: 'Estadísticas de visitas', ask: '¿Podemos contar tu visita y cómo te van las lecciones con Google Analytics: resultados, dónde se deja una lección y qué sonidos se confunden? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.',
     allow: 'Permitir', deny: 'No, gracias',
     on: 'Contamos las visitas y cómo van las lecciones (resultados, dónde se dejan, sonidos que se confunden), sin nombres, con Google Analytics y sus cookies. ', off: 'No estamos contando tus visitas. ',
     turnOff: 'Desactivar', turnOn: 'Permitir que se cuenten',
