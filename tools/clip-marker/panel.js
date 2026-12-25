@@ -1,7 +1,8 @@
 // The panel on a YouTube page. It reads the captions only from the transcript that YouTube itself shows for the open
-// video, when the person asks, and forgets them: only what the person marks and types is kept.
+// video, when the person asks or while they watch with the switch on, and forgets them. Kept are the places (video, time and
+// expression) and what the person marks and types.
 (() => {
-  const { EXPRESSIONS, typed, seconds, stamp, search, videoId, problem } = globalThis.rsefClips;
+  const { EXPRESSIONS, typed, seconds, stamp, search, spots, videoId, problem } = globalThis.rsefClips;
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const el = (tag, props = {}, ...inside) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -30,6 +31,8 @@
     label { display: block; margin: 8px 0; } .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
     .row button.nudge { padding: 4px 5px; font-size: 13px; } .row input { flex: 1; width: auto; min-width: 0; } output { min-width: 58px; font-weight: 700; }
     ul { list-style: none; margin: 6px 0; padding: 0; } li { margin: 0 0 4px; }
+    [hidden] { display: none; } a { color: #0b5d52; } input[type=checkbox] { width: 18px; min-height: 18px; vertical-align: -4px; }
+    .hits .clip > :first-child { flex: 1; min-width: 0; } .hits .clip > button:last-child { width: auto; flex: none; }
     .hits { max-height: 170px; overflow-y: auto; } .hits button { width: 100%; text-align: left; }
     .clip { display: flex; gap: 6px; align-items: center; justify-content: space-between; border-top: 1px solid #cbd6d2; padding-top: 4px; }`);
 
@@ -55,8 +58,6 @@
   /** Opens YouTube's own transcript, as a person would, and waits until it has stopped growing. */
   async function readTranscript() {
     if (!shownRows().length) {
-      document.querySelector('ytd-watch-metadata #description-inline-expander #expand, #description-inline-expander #expand')?.click();
-      await wait(500);
       const open = document.querySelector('ytd-video-description-transcript-section-renderer button');
       if (!open) return [];
       open.click();
@@ -68,6 +69,52 @@
       now = shownRows();
     }
     return now;
+  }
+
+  /** While the person watches: notes the places in this video once, then closes the transcript it opened. */
+  let watched = 0, tried = null, spotted = [];
+  const auto = el('input', { type: 'checkbox', onchange: () => chrome.storage.local.set({ auto: auto.checked }) });
+  setInterval(() => {
+    const id = videoId(location.href), player = video();
+    if (!auto.checked || !id || id === tried || document.hidden || !player || player.paused || ad()) return;
+    if (++watched >= 10) { tried = id; watched = 0; noteSpots(id); }
+  }, 1000);
+  async function noteSpots(id) {
+    const { scanned = {} } = await chrome.storage.local.get('scanned');
+    if (scanned[id]) return;
+    const wasOpen = shownRows().length > 0, read = await readTranscript();
+    if (!wasOpen) document.querySelector('ytd-engagement-panel-section-list-renderer[target-id*="transcript"][visibility$="EXPANDED"] #visibility-button button')?.click();
+    if (videoId(location.href) !== id || !read.some(row => /[가-힣]/.test(row.text))) return;
+    const page = await about(id), places = page.embeds === false ? [] : spots(read);
+    const kept = await chrome.storage.local.get(['spots', 'scanned']); // another tab may have added some
+    await chrome.storage.local.set({ scanned: { ...kept.scanned, [id]: 1 },
+      spots: [...kept.spots ?? [], ...places.map(place => ({ id, title: page.title, channel: page.channel, ...place }))] });
+    spotNote.textContent = page.embeds === false ? '이 영상은 다른 사이트에서 재생할 수 없어 건너뛰었습니다.' : `이 영상에서 ${places.length}곳을 적어 두었습니다.`;
+  }
+  const spotCount = el('h2'), spotNote = el('p', { className: 'muted' }), spotList = el('ul', { className: 'hits' });
+  spotNote.setAttribute('role', 'status');
+  const which = el('select', { onchange: () => showSpots(spotted) });
+  which.setAttribute('aria-label', '찾아 둔 표현');
+  const change = async keep => {
+    const { spots: now = [] } = await chrome.storage.local.get('spots');
+    await chrome.storage.local.set({ spots: now.filter(keep) });
+  };
+  function showSpots(kept) {
+    spotted = kept;
+    spotCount.textContent = `찾아 둔 곳 ${spotted.length}곳`;
+    const names = EXPRESSIONS.map(({ name }) => [name, spotted.filter(spot => spot.use === name).length]).filter(([, n]) => n), chosen = which.value;
+    which.replaceChildren(...names.map(([name, n]) => el('option', { value: name, textContent: `${name} ${n}` })));
+    if (names.some(([name]) => name === chosen)) which.value = chosen;
+    which.hidden = !names.length;
+    const here = videoId(location.href);
+    spotList.replaceChildren(...spotted.filter(spot => spot.use === which.value).map(spot => {
+      const label = `${stamp(spot.time).replace(/\.0$/, '')} ${spot.title}`;
+      const drop = button('빼기', () => change(other => !(other.id === spot.id && other.time === spot.time && other.use === spot.use)));
+      drop.setAttribute('aria-label', `${label} 빼기`);
+      const go = spot.id === here ? button(label, () => { use.value = spot.use; stopAt = null; video().currentTime = spot.time; video().play(); })
+        : el('a', { href: `https://www.youtube.com/watch?v=${spot.id}&t=${spot.time}s`, textContent: label });
+      return el('li', { className: 'clip' }, go, drop);
+    }));
   }
 
   async function lookUp(find, name) {
@@ -149,6 +196,7 @@
     if (page.embeds === false) return note.textContent = '이 영상은 다른 사이트에서 재생할 수 없게 되어 있어 쓸 수 없습니다.';
     const { clips: kept = [] } = await chrome.storage.local.get('clips'); // another tab may have added some
     await chrome.storage.local.set({ clips: [...kept, { ...clip, ...page }] });
+    await change(spot => !(spot.id === id && spot.time > clip.start - 5 && spot.time < clip.end + 1)); // it has become a clip
     reset();
     note.textContent = page.embeds ? '저장했습니다.' : '저장했습니다. 다른 사이트에서 재생되는지는 확인하지 못했습니다.';
   }
@@ -183,6 +231,8 @@
   words.onkeydown = event => { if (event.key === 'Enter' && !event.isComposing) searchTyped(); };
   const searchTyped = () => { const find = typed(words.value); if (find) lookUp(find, words.value.trim()); else lookUp(); };
   root.append(el('section', {},
+    el('label', {}, auto, ' 영상을 보는 동안 알아서 찾아 적어 두기'), spotNote,
+    spotCount, which, spotList,
     el('h2', { textContent: '1. 자막에서 찾기' }),
     button('배울 표현 찾기', () => { hits.replaceChildren(); lookUp(); }, { className: 'main' }), chips,
     el('div', { className: 'row' }, words, button('찾기', searchTyped)), found, hits,
@@ -196,19 +246,25 @@
   document.addEventListener('yt-navigate-finish', () => {
     const id = videoId(location.href);
     if (id === last) return;
-    last = id; rows = null;
+    last = id; rows = null; watched = 0; spotNote.textContent = '';
     chips.replaceChildren(); hits.replaceChildren(); found.textContent = ''; note.textContent = '';
-    reset(); show(clips);
+    reset(); show(clips); showSpots(spotted);
   });
 
   chrome.storage.onChanged.addListener(changes => {
     if (changes.clips) show(changes.clips.newValue ?? []);
+    if (changes.spots) showSpots(changes.spots.newValue ?? []);
+    if (changes.auto) auto.checked = !!changes.auto.newValue;
   });
   chrome.runtime.onMessage.addListener(message => {
     if (message !== 'toggle') return;
     host.hidden = !host.hidden;
     chrome.storage.local.set({ open: !host.hidden });
   });
-  chrome.storage.local.get(['clips', 'open']).then(({ clips: kept = [], open }) => { show(kept); host.hidden = !open; });
+  chrome.storage.local.get(['clips', 'spots', 'auto', 'open']).then(({ clips: kept = [], spots: places = [], auto: on, open }) => {
+    show(kept); showSpots(places);
+    auto.checked = !!on;
+    host.hidden = !open;
+  });
   document.documentElement.append(host);
 })();

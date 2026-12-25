@@ -914,6 +914,12 @@ test('the clip marker finds the expressions as captions write them', () => {
   assert.ok(typed('a.b(').test('A. b('));
 });
 
+test('while someone watches, the clip marker notes places and never the captions', () => {
+  const { spots } = globalThis.rsefClips;
+  const rows = ['정말 맛있는 커피 한 잔 주세요', '커피 주세요', '물 주세요', '여기 앉아 주세요 여러분', '안녕하세요'].map((text, i) => ({ time: i * 4, text }));
+  assert.deepEqual(spots(rows), [{ time: 4, use: '~ 주세요' }, { time: 8, use: '~ 주세요' }, { time: 12, use: '~ 주세요' }, { time: 16, use: '안녕하세요' }]);
+});
+
 test('the clip marker reads addresses and times, and keeps unfinished clips out', () => {
   const { videoId, seconds, stamp, problem } = globalThis.rsefClips;
   assert.equal(videoId('https://www.youtube.com/watch?t=3&v=jNQXAC9IVRw'), 'jNQXAC9IVRw');

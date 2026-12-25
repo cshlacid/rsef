@@ -45,6 +45,12 @@
     return next && !find.test(next.text) && find.test(`${row.text} ${next.text}`);
   });
 
+  /** Where to listen for each expression in one video: at most three places, the shortest lines, as beginners need them.
+      Only the time and the expression's name come out, never the caption. */
+  const spots = (rows, most = 3) => EXPRESSIONS.flatMap(({ name, find }) => search(rows, find)
+    .sort((a, b) => a.text.length - b.text.length || a.time - b.time).slice(0, most)
+    .map(({ time }) => ({ time, use: name }))).sort((a, b) => a.time - b.time);
+
   const videoId = address => {
     const url = new URL(address);
     const id = url.pathname === '/watch' ? url.searchParams.get('v') : /^\/shorts\/([^/]+)/.exec(url.pathname)?.[1];
@@ -60,5 +66,5 @@
             : end - start > 10 ? '구간이 10초보다 깁니다. 배울 표현이 든 부분만 남겨 주세요.'
               : !/[가-힣]/.test(say) ? '들리는 문장을 적어 주세요.' : null;
 
-  globalThis.rsefClips = { EXPRESSIONS, typed, seconds, stamp, search, videoId, problem };
+  globalThis.rsefClips = { EXPRESSIONS, typed, seconds, stamp, search, spots, videoId, problem };
 })();
