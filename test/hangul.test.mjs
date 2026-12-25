@@ -1,7 +1,7 @@
 import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, changed, changes, distance, CLUSTERS } from '../js/hangul.js';
+import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, spoken, changed, changes, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
 import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid, checkPlan, seldomTurn } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
@@ -235,6 +235,22 @@ for (const [lang, [dir]] of Object.entries(EDITIONS))
     for (const other of Object.keys(EDITIONS).filter((l) => l !== lang)) assert.ok(!listed.includes(`lessons.${other}.js`), other);
     assert.deepEqual([...modulesOf('app.js', lang)], listed);
   });
+
+test('every text the code asks for exists in every edition', () => {
+  const asked = new Set();
+  for (const f of fs.readdirSync(new URL('../js/', import.meta.url)).filter((x) => !/^(text|compare)\b/.test(x))) // compare.js gets its texts from the page
+    for (const [, path] of fs.readFileSync(new URL(`../js/${f}`, import.meta.url), 'utf8').matchAll(/\bT\.(\w+(?:\.\w+)?)/g)) asked.add(path);
+  assert.ok(asked.size > 200, String(asked.size));
+  for (const [lang, { T }] of Object.entries(COURSES)) for (const path of asked) {
+    const [group, name] = path.split('.');
+    assert.ok(T[group] != null && (!name || typeof T[group] !== 'object' || name in T[group]), `${lang}: T.${path}`);
+  }
+});
+
+test('a word is shown the way it is said only where the spelling hides it', () => {
+  for (const [w, said] of [['입구', '입꾸'], ['약국', '약꾹'], ['택시', '택씨'], ['레몬에이드', '레모네이드'], ['병원', null], ['초콜릿 케이크', null], ['한국말', '한궁말'], ['국립', null], ['좋다', null], ['닭', null]])
+    assert.equal(spoken(w), said, w);
+});
 
 test('the picture of a name has room for long names and for several', () => {
   for (const words of [['유'], ['크리스토퍼', '윌리엄스'], ['알렉산드리아나'], ['마리아', '구아달루페', '로드리게스', '산체스']]) {

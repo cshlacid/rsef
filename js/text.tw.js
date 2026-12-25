@@ -193,6 +193,7 @@ export const T = {
   // ---------- 字母表 ----------
   letters: {
     chart: '一頁看完40個字母（可列印）', compare: '對比聽容易搞混的音',
+    compareTitle: '容易搞混的音', compareTeaser: '兩個單字只差一個字母，由同一個人念。想聽幾遍都行，聽好了再測測耳朵。',
     sheets: '書寫練習紙（可列印）',
     title: '全部字母', intro: '點一個字母，看筆順和發音，聽真實的單字。',
     more: (n) => `還有${n}個`, hear: (word, means) => `聽${word}（${means}）`, practise: (id) => `在第${id}課練習`,

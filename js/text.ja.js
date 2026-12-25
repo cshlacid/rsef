@@ -193,6 +193,7 @@ export const T = {
   // ---------- 文字 ----------
   letters: {
     chart: '全40文字の一覧表（印刷できます）', compare: '間違えやすい音を聞き比べる',
+    compareTitle: '間違えやすい音', compareTeaser: '一文字だけ違う二つの単語を、同じ人の声で。何度でも聞いてから、耳だめしに挑戦できます。',
     sheets: '書き取り練習シート（印刷できます）',
     title: '文字の表', intro: '文字を押すと、書き順と発音、その文字を使った単語の音声が出ます。',
     more: (n) => `あと${n}個`, hear: (word, means) => `${word}（${means}）を聞く`, practise: (id) => `レッスン${id}で練習する`,

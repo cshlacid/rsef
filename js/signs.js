@@ -3,9 +3,13 @@ import { to } from './address.js';
 import { SCENES, LOOKS, T } from './course.js';
 import { RECORDINGS, play } from './audio.js';
 import { FACES, faceStyle } from './faces.js';
+import { spoken } from './hangul.js';
 import { h, ko, shuffle, show } from './ui.js';
 
 const inFace = (text, face) => h('span', { lang: 'ko', style: faceStyle(face) }, text);
+
+/** [입꾸] for 입구, nothing where the spelling tells it all. */
+const sound = (word) => spoken(word) && [' ', ko(`[${spoken(word)}]`)];
 
 function board(scene) {
   let queue = [], found = 0, studying = !!scene.study;
@@ -22,7 +26,7 @@ function board(scene) {
         return;
       }
       const ok = word === queue[0][0];
-      said.replaceChildren(...T.signs.says(ok, ko(word), means));
+      said.replaceChildren(...[T.signs.says(ok, ko(word), means), ok && sound(word)].flat().filter(Boolean));
       if (RECORDINGS[word]) play(word);
       if (!ok) return;
       button.classList.add('found');
@@ -53,7 +57,7 @@ function board(scene) {
     next();
   }
   if (studying) {
-    for (const i of items) i.meaning.textContent = i.means;
+    for (const i of items) i.meaning.replaceChildren(...[i.means, sound(i.word)].flat().filter(Boolean));
     ask.textContent = T.signs.study;
     actions.replaceChildren(again(T.signs.hide));
   } else start();

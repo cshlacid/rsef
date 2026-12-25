@@ -238,3 +238,11 @@ export function changed(word) {
     })],
   };
 }
+
+/** How a word or a line is said, in Hangul, when that differs from its spelling: 입구 -> 입꾸. Null when it doesn't, or when only a rule missing here could tell. */
+export function spoken(text) {
+  const words = text.split(' ');
+  if (words.some((w) => ![...w].every((s) => split(s)) || [...w].some((s) => CLUSTERS[split(s)[2]] || split(s)[2] === 'ㅎ'))) return null;
+  const said = words.map((w) => linked(changed(w).said)).join(' ');
+  return said === text ? null : said;
+}
