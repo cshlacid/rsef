@@ -184,6 +184,7 @@ export const T = {
     vowels: 'Las vocales son una línea y un trazo corto', vowelsText: 'Parte de una línea alta o de una plana. Un trazo corto a un lado cambia la vocal, y un segundo trazo añade una i rápida, como en «piano».',
     linking: 'Las letras de abajo ocupan los asientos vacíos', linkingText: 'ㅇ al principio de un bloque es muda: un asiento vacío. Si el bloque anterior termina en consonante, esa consonante se cambia ahí, igual que «los otros» suena «lo-so-tros». 음악 (música) se dice 으막.',
     linkingTry: 'Escúchalo y pruébalo',
+    changes: 'Las letras vecinas se cambian entre sí', changesText: 'Algunas consonantes, al quedar juntas, se influyen. 국민 (el pueblo) se dice 궁민 y 북한 (Corea del Norte) se dice 부칸. La escritura no cambia, y así siempre se ve de dónde viene la palabra.',
     guess: 'Ahora adivina, solo con las reglas', yes: 'Sí. ', no: 'No del todo. ',
     start: 'Empezar la lección 1', practice: 'Ir a la práctica',
   },

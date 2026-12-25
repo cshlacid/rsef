@@ -185,6 +185,7 @@ export const T = {
     vowels: 'Vowels are a line and a short stroke', vowelsText: 'Start with a tall line or a flat line. A short stroke on one side changes the vowel, and a second short stroke adds a “y” sound.',
     linking: 'Bottom letters slide into an empty seat', linkingText: 'ㅇ at the start of a block is silent: an empty seat. When the block before it ends in a consonant, that consonant slides over. 음악 (music) is said 으막. You write it one way and say it another.',
     linkingTry: 'Hear it and try it',
+    changes: 'Neighbours change each other', changesText: 'Some consonants can’t sit side by side without rubbing off on each other. 국민 (the people of a country) is said 궁민, and 북한 (North Korea) is said 부칸. The spelling stays the same, so you always see where a word comes from.',
     guess: 'Now guess, using only the rules', yes: 'Yes. ', no: 'Not quite. ',
     start: 'Start lesson 1', practice: 'Go to practice',
   },
