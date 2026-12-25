@@ -1,5 +1,5 @@
 // Writes the parts of the site that must be readable without running any code, for search engines and printing:
-//  - pages of their own: the letter chart (chart/), writing sheets (write/) and names (name/) of each edition
+//  - pages of their own: the letter chart (chart/), writing sheets (write/), names (name/) and sounds side by side (compare/) of each edition
 //  - a file for every address of the site itself (how/, lesson-3/ …), holding what a newcomer sees there (tools/render.mjs)
 //  - the header, the list of files and the first look of each start page, inside its index.html
 //  - sitemap.xml
@@ -8,8 +8,9 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { RECORDINGS, UNCLEAR_START } from '../js/audio.js';
-import { join, letters } from '../js/hangul.js';
+import { RECORDINGS, sharedVoices, UNCLEAR_START } from '../js/audio.js';
+import { firstDifference, join, letters } from '../js/hangul.js';
+import { pitchLines } from '../js/pitch-line.js';
 import { numberAt, STROKES } from '../js/strokes.js';
 import { chinese, english, japanese, readingsFrom, spanish } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
@@ -22,9 +23,17 @@ import { COMMON } from './common-names.mjs';
 const root = new URL('../', import.meta.url), SITE = 'https://rsef.net/';
 export const EDITIONS = { en: ['', 'English', 'en'], es: ['es/', 'Español', 'es'], ja: ['ja/', '日本語', 'ja'], zh: ['zh/', '简体中文', 'zh-Hans'], tw: ['tw/', '繁體中文', 'zh-Hant'] };
 
-/** Texts found only on the chart, the writing sheets and the page about names. */
+/** Texts found only on those pages of their own. */
 const TEXT = {
   en: {
+    compare: {
+      title: 'ㅓ or ㅗ, ㅐ or ㅔ, ㄱ ㅋ ㄲ: Korean sounds that are easy to confuse', h1: 'Korean sounds that are easy to confuse',
+      description: 'Hear ㅓ and ㅗ, ㅡ and ㅜ, or ㄱ, ㅋ and ㄲ side by side, each pair said by the same Korean speaker. With a quick ear test, and the letters most Koreans no longer tell apart.',
+      intro: 'The words in each pair differ in one letter, and the same person says both. So that letter is the only thing to listen for. Tap a word to hear it.',
+      head: (l) => `The difference between ${l}`, bottom: (l) => `${l} at the bottom of a block`, same: (l) => `${l}: usually no difference`, and: ' and ', comma: ', ',
+      quiz: 'Test your ears', next: 'Play another', right: 'Yes, it was {word}.', wrong: 'No, it was {word}.', score: '{right} of {all} right',
+      learn: 'To train this over several days, use Practice. It brings back the pairs you miss.',
+    },
     name: {
       title: 'Your name in Hangul: write your name in Korean', description: 'Type your name and see it in Hangul, the Korean alphabet, block by block. With the Korean spelling of 160 common first names and surnames.',
       list: 'Common names in Hangul', listText: 'The first spelling follows the official Korean rules. Where people often write it another way, that comes second.', first: 'First names', last: 'Surnames',
@@ -47,6 +56,14 @@ const TEXT = {
     next: 'A chart is for looking things up. To read without one, start with the lessons: a few letters at a time, always in real words.',
   },
   es: {
+    compare: {
+      title: 'ㅓ o ㅗ, ㅐ o ㅔ, ㄱ ㅋ ㄲ: sonidos coreanos fáciles de confundir', h1: 'Sonidos coreanos fáciles de confundir',
+      description: 'Oye ㅓ y ㅗ, ㅡ y ㅜ o ㄱ, ㅋ y ㄲ uno al lado del otro, cada par en la voz del mismo hablante coreano. Con una prueba rápida de oído y las letras que casi nadie distingue ya.',
+      intro: 'Las palabras de cada par se diferencian en una sola letra y las dice la misma persona. Así, esa letra es lo único que hay que escuchar. Toca una palabra para oírla.',
+      head: (l) => `Diferencia entre ${l}`, bottom: (l) => `${l} debajo del bloque`, same: (l) => `${l}: casi siempre suenan igual`, and: ' y ', comma: ', ',
+      quiz: 'Prueba tu oído', next: 'Otra', right: 'Sí, era {word}.', wrong: 'No, era {word}.', score: '{right} de {all} bien',
+      learn: 'Para entrenarlo varios días, usa Práctica: vuelve a traer los pares que fallas.',
+    },
     name: {
       title: 'Tu nombre en hangul: escribe tu nombre en coreano', description: 'Escribe tu nombre y míralo en hangul, el alfabeto coreano, bloque a bloque. Con más de 140 nombres y apellidos frecuentes en coreano.',
       list: 'Nombres frecuentes en hangul', listText: 'Están escritos según las reglas oficiales coreanas para el español.', first: 'Nombres', last: 'Apellidos',
@@ -69,6 +86,14 @@ const TEXT = {
     next: 'Una tabla sirve para consultar. Para leer sin ella, empieza por las lecciones: unas pocas letras cada vez, siempre en palabras reales.',
   },
   ja: {
+    compare: {
+      title: 'ㅓとㅗ、ㅐとㅔ、平音・激音・濃音の違い – 聞き比べ', h1: '間違えやすい音の聞き比べ',
+      description: 'ㅓとㅗ、ㅡとㅜ、ㄱ・ㅋ・ㄲ、三つの「ん」。一文字だけ違う単語を、同じ韓国語話者の声で聞き比べられます。耳だめしのミニクイズと、今はほとんど区別されない文字の説明つき。',
+      intro: '組になった単語は一文字だけ違い、同じ人が読んでいます。ですから、聞くところはその一文字だけです。単語を押すと音声が流れます。',
+      head: (l) => `${l}の違い`, bottom: (l) => `パッチムの${l}`, same: (l) => `${l}は、ほとんど同じ音`, and: 'と', comma: '、',
+      quiz: '耳だめし', next: 'もう一問', right: '正解、{word}です。', wrong: '残念、{word}でした。', score: '{all}問中{right}問正解',
+      learn: '何日か続けて練習するなら「練習」へ。間違えた組がまた出てきます。',
+    },
     name: {
       title: '自分の名前をハングルで書くと？ 日本人の名前のハングル変換', description: 'ひらがなで名前を入力すると、ハングルでの書き方をブロックごとに表示します。佐藤、鈴木など、よくある名字と名前120以上のハングル一覧つき。',
       list: 'よくある名前のハングル', listText: '韓国の公式の決まり（外来語表記法）に従った書き方です。', first: '名前', last: '名字',
@@ -91,6 +116,14 @@ const TEXT = {
     next: '一覧表は、確かめるためのものです。表を見ずに読めるようになるには、レッスンから始めましょう。数文字ずつ、いつも実際の単語の中で覚えます。',
   },
   zh: {
+    compare: {
+      title: 'ㅓ和ㅗ、ㅐ和ㅔ、松音送气音紧音的区别 – 对比听音', h1: '容易混淆的韩语发音',
+      description: '把ㅓ和ㅗ、ㅡ和ㅜ、ㄱㅋㄲ、收音ㄴㅁㅇ放在一起听：每组单词只差一个字母，由同一位韩国人朗读。附听力小测验，以及现在大多数韩国人已经不区分的字母。',
+      intro: '每组单词只差一个字母，而且是同一个人读的，所以只需要听那一个字母。点单词就能听到录音。',
+      head: (l) => `${l}的区别`, bottom: (l) => `收音${l}的区别`, same: (l) => `${l}：现在几乎一样`, and: '和', comma: '、',
+      quiz: '测测耳朵', next: '再来一个', right: '对，是{word}。', wrong: '不对，是{word}。', score: '{all}题答对{right}题',
+      learn: '想连续练几天，就用“练习”：听错的组合会再次出现。',
+    },
     name: {
       title: '你的名字用韩文怎么写？中文名转韩文', description: '输入汉字或拼音，马上看到你的名字用韩文怎么写，并逐个方块拆开字母。附常见姓氏和名字的韩文对照表。',
       list: '常见姓名的韩文写法', listText: '按照韩国官方的外来语标记法，根据普通话读音书写。', first: '名字', last: '姓氏',
@@ -113,6 +146,14 @@ const TEXT = {
     next: '字母表适合用来查。想不看表也能读，就从课程开始：每次只学几个字母，而且总是放在真实的单词里。',
   },
   tw: {
+    compare: {
+      title: 'ㅓ和ㅗ、ㅐ和ㅔ、平音激音硬音的差別 – 對比聽音', h1: '容易搞混的韓文發音',
+      description: '把ㅓ和ㅗ、ㅡ和ㅜ、ㄱㅋㄲ、收尾音ㄴㅁㅇ放在一起聽：每組單字只差一個字母，由同一位韓國人念。附聽力小測驗，以及現在大多數韓國人已經不分的字母。',
+      intro: '每組單字只差一個字母，而且是同一個人念的，所以只需要聽那一個字母。點單字就能聽到錄音。',
+      head: (l) => `${l}的差別`, bottom: (l) => `收尾音${l}的差別`, same: (l) => `${l}：現在幾乎一樣`, and: '和', comma: '、',
+      quiz: '測測耳朵', next: '再來一題', right: '對，是{word}。', wrong: '不對，是{word}。', score: '{all}題答對{right}題',
+      learn: '想連續練幾天，就用「練習」：聽錯的組合會再次出現。',
+    },
     name: {
       title: '你的名字用韓文怎麼寫？中文名字轉韓文', description: '輸入中文名字，馬上看到用韓文怎麼寫，並逐個方塊拆開字母。附台灣常見姓氏和名字的韓文對照表。',
       list: '台灣常見姓名的韓文寫法', listText: '按照韓國官方的外來語標記法，根據國語讀音書寫。', first: '名字', last: '姓氏',
@@ -180,7 +221,7 @@ const OWN = {
   script: 'paper.js', css: ['style.css'],
   open: (page) => `<main id="app" class="${page}" data-page="${page}">`,
   close: (T) => `<footer><p>rsef.net · <a href="../credits/">${esc(T.lessons.sources)}</a></p></footer>\n`,
-  files: (page, lang) => (page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : lang === 'tw' ? ['pinyin.tw.js'] : [])]) : modulesOf('paper.js', lang)),
+  files: (page, lang) => (page === 'compare' ? modulesOf('compare.js', lang, modulesOf('paper.js', lang)) : page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : lang === 'tw' ? ['pinyin.tw.js'] : [])]) : modulesOf('paper.js', lang)),
 };
 const SITES = {
   script: 'app.js', css: ['fonts.css', 'style.css'],
@@ -258,7 +299,7 @@ ${[...CONSONANTS].map((c) => `<tr><th scope="row">${c}</th>${[...VOWELS].map((v)
 </tbody></table>
 </section>
 <p>${esc(my.next)}</p>
-<p><a href="../write/">${esc(my.write.from)}</a></p>
+<p><a href="../write/">${esc(my.write.from)}</a><br><a href="../compare/">${esc(T.letters.compare)}</a></p>
 <p><a class="button primary" href="../lesson-1/">${esc(T.lessons.jumpIn)}</a></p>`);
 }
 
@@ -315,6 +356,64 @@ ${course.LESSONS.map(sheet).join('\n')}
 <h2>${esc(my.why)}</h2>
 <p>${esc(my.whyText)} <a href="https://www.psychologicalscience.org/news/2021-july-handwriting-learning-to-read.html">${esc(my.source)}</a></p>
 </section>`);
+}
+
+// ---------- sounds side by side ----------
+const FAMILIES = ['ㄱㅋㄲ', 'ㄷㅌㄸ', 'ㅂㅍㅃ', 'ㅈㅊㅉ'];
+const ROMAN = Object.fromEntries('ㅓ eo ㅗ o ㅡ eu ㅜ u ㅏ a ㅐ ae ㅔ e ㅙ wae ㅚ oe ㅞ we ㅒ yae ㅖ ye ㄱ g ㅋ k ㄲ kk ㄷ d ㅌ t ㄸ tt ㅂ b ㅍ p ㅃ pp ㅈ j ㅊ ch ㅉ jj ㄴ n ㅁ m ㅇ ng'.split(' ').map((x, i, all) => [x, all[i + 1]]).filter((_, i) => i % 2 === 0));
+
+/** What speakers of each language find hardest comes first (research/languages.md). */
+const HARDEST = { en: ['vowels', 'strength', 'stops'], es: ['vowels', 'finals', 'strength', 'stops'], ja: ['finals', 'vowels', 'strength', 'stops'], zh: ['strength', 'vowels', 'finals', 'stops'], tw: ['strength', 'vowels', 'finals', 'stops'] };
+
+/** The word pairs of an edition by the letters they tell apart: [{ letters, bottom, sets }]. */
+export function soundGroups({ CONTRASTS }, lang) {
+  const groups = new Map();
+  for (const kind of HARDEST[lang]) for (const set of CONTRASTS[kind]) {
+    if (CONTRASTS[kind].some((x) => x.length > set.length && set.every((w) => x.includes(w)))) continue; // 간/강 is in 감/간/강
+    const differ = [...new Set(set.map((w) => firstDifference(w, set.find((x) => x !== w)).want))], bottom = kind === 'finals' || kind === 'stops';
+    const all = kind === 'finals' ? 'ㄴㅁㅇ' : kind === 'stops' ? 'ㄱㄷㅂ' : kind === 'strength' ? FAMILIES.find((f) => f.includes(differ[0])) : [...'ㅓㅏㅡㅗㅜ'].filter((j) => differ.includes(j)).join('');
+    if (!all || !differ.every((j) => all.includes(j))) continue; // 철/천 would need a group of its own
+    const key = kind + all, group = groups.get(key) ?? { kind, all, bottom, sets: [] };
+    groups.set(key, group);
+    group.sets.push(set);
+  }
+  return [...groups.values()].filter((g) => g.sets.length > 1 || g.kind === 'strength')
+    .map(({ kind, all, bottom, sets }) => ({ kind, bottom, sets, letters: [...all].filter((j) => sets.some((set) => set.some((w) => firstDifference(w, set.find((x) => x !== w)).want === j))) }));
+}
+
+function compare(lang, course, T) {
+  const my = TEXT[lang].compare, { LETTERS, BOTTOM, CUES, SAME_SOUND, WORDS } = course;
+  const named = (list) => list.map((j, i) => (i ? (i === list.length - 1 ? my.and : my.comma) : '') + j).join('');
+  const button = (w, by) => `<button data-word="${w}"${by ? ` data-by="${esc(by)}"` : ''} aria-label="${esc(`${TEXT[lang].hear}: ${w}, ${WORDS[w].means}`)}"><span lang="ko">${w}</span> <span class="muted">${esc(WORDS[w].means)}</span></button>`;
+  const id = (list, bottom) => (bottom ? 'end-' : '') + list.map((j) => ROMAN[j]).join('-');
+  const row = (set) => {
+    const voices = sharedVoices(set), by = voices.find((v) => pitchLines(set, v)) ?? voices[0], drawn = pitchLines(set, by);
+    return `<li>${set.map((w) => `<div>${button(w, by)}${drawn ? `<div class="pitch">${drawn(w)}</div>` : ''}</div>`).join('')}</li>`;
+  };
+  const groups = soundGroups(course, lang).map((g) => ({ ...g, id: id(g.letters, g.bottom), title: (g.bottom ? my.bottom : my.head)(named(g.letters)) }));
+  const same = SAME_SOUND.filter((g) => !g.bottom && Object.keys(g.words).length > 1).map((g) => ({ ...g, letters: Object.keys(g.words), id: id(Object.keys(g.words)), title: my.same(named(Object.keys(g.words))) }));
+  return frame(lang, T, 'compare', my, `<h1>${text(my.h1)}</h1>
+<p>${text(my.intro)}</p>
+<ul class="jump">${[...groups, ...same].map((g) => `<li><a href="#${g.id}"${g.bottom ? ` aria-label="${esc(g.title)}"` : ''}>${text(`${g.bottom ? '…' : ''}${g.letters.join(' ')}`)}</a></li>`).join('')}</ul>
+<p class="muted note" id="note" role="status"></p>
+${groups.map((g) => `<section id="${g.id}">
+<h2>${text(g.title)}</h2>
+<ul class="hints">${g.letters.map((j) => `<li><span lang="ko">${j}</span><span>${text(g.bottom ? BOTTOM[j] : LETTERS[j])}${g.kind === 'strength' ? `<br><span class="muted">${text(CUES[j])}</span>` : ''}</span></li>`).join('')}</ul>
+<ul class="pairs">
+${g.sets.map(row).join('\n')}
+</ul>
+${g.sets.some((set) => sharedVoices(set).some((by) => pitchLines(set, by))) ? `<p class="muted note">${text(T.step.pitch)}</p>\n` : ''}<div class="quiz" hidden><button data-quiz>${esc(my.quiz)}</button></div>
+</section>`).join('\n')}
+${same.map((g) => `<section id="${g.id}">
+<h2>${text(g.title)}</h2>
+<p>${text(g.say)}${g.note ? ` ${text(g.note)}` : ''}</p>
+<ul class="pairs">
+${g.letters.map((j) => `<li>${g.words[j].slice(0, 3).map((w) => `<div>${button(w)}</div>`).join('')}</li>`).join('\n')}
+</ul>
+</section>`).join('\n')}
+<p>${text(my.learn)}</p>
+<div class="row"><a class="button primary" href="../practice/">${esc(T.menu.practice)}</a><a class="button" href="../lesson-1/">${esc(TEXT[lang].learn)}</a></div>`)
+    .replace('<main id="app"', `<main id="app" data-text="${esc(JSON.stringify({ which: T.step.which, next: my.next, right: my.right, wrong: my.wrong, score: my.score }))}"`);
 }
 
 // ---------- names ----------
@@ -429,6 +528,7 @@ export async function pages() {
     out[`${dir}chart/index.html`] = chart(lang, course, T);
     out[`${dir}write/index.html`] = write(lang, course, T);
     out[`${dir}name/index.html`] = names(lang, course, T);
+    out[`${dir}compare/index.html`] = compare(lang, course, T);
     const html = fs.readFileSync(new URL(`${dir}index.html`, root), 'utf8').replaceAll('\r\n', '\n');
     const up = dir ? '../' : '';
     out[`${dir}index.html`] = html

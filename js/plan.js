@@ -96,7 +96,7 @@ export function lessonPlan(l, course) {
     steps.push(...spaced(some.slice(0, 3), (w) => ['meetLink', w], (w) => ['link', w]));
     steps.push(...shuffle([
       ...some.slice(3, 8).map((w) => ['link', w]),
-      ...some.slice(8).map((w) => ['read', w]),
+      ...some.slice(8, 11).map((w) => ['read', w]),
       ...old.map((w, i) => ask(w, i, l.id)),
     ]));
     return steps;

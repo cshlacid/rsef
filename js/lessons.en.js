@@ -169,8 +169,13 @@ const lessons = [
   },
   {
     title: 'ㄹ and ㅎ change their neighbours', fresh: '', changes: true, sample: '북한 → 부칸',
-    tip: 'Three more rules, and you can say nearly any word you read. ㄴ next to ㄹ turns into ㄹ: 핀란드 is said 필란드. ㄹ after ㅁ or ㅇ turns into ㄴ: 대통령 is said 대통녕. And ㅎ melts into the caught letter before it, which gives a puffed one: 북한 is said 부칸. Say each word fast and you will feel why.',
-    words: [['핀란드', 'Finland'], ['관리하다', 'to manage'], ['공룡', 'dinosaur'], ['능력', 'ability'], ['대통령', 'president (of a country)'], ['정리하다', 'to tidy up'], ['북한', 'North Korea'], ['특히', 'especially'], ['못하다', 'to be unable to']],
+    tip: 'Three more rules. ㄴ next to ㄹ turns into ㄹ: 핀란드 is said 필란드. ㄹ after ㅁ or ㅇ turns into ㄴ: 대통령 is said 대통녕. And ㅎ melts into the caught letter before it, which gives a puffed one: 북한 is said 부칸. Say each word fast and you will feel why.',
+    words: [['핀란드', 'Finland'], ['관리하다', 'to manage'], ['공룡', 'dinosaur'], ['능력', 'ability'], ['대통령', 'president (of a country)'], ['정리하다', 'to tidy up'], ['북한', 'North Korea'], ['특히', 'especially'], ['못하다', 'to be unable to'], ['시작하다', 'to start'], ['축하하다', 'to congratulate'], ['생각하다', 'to think']],
+  },
+  {
+    title: 'The letter after a caught one', fresh: '', changes: true, sample: '학교 → 학꾜',
+    tip: 'One last rule, and you can say nearly any word you read. After a caught ㄱ, ㄷ or ㅂ, a plain ㄱ ㄷ ㅂ ㅅ ㅈ comes out tight: 학교 is said 학꾜, and 먹방, the word behind “mukbang”, is said 먹빵. The air is already stopped, so there is none to let out in a puff. Don’t push the tight letter. Stop the air fully on the bottom letter, wait a moment, and the next one turns tight almost by itself.',
+    words: [['학교', 'school'], ['학생', 'student'], ['식당', 'restaurant'], ['축구', 'football, soccer'], ['맥주', 'beer'], ['먹방', 'a show of someone eating (“mukbang”)'], ['먹다', 'to eat'], ['받다', 'to receive'], ['입술', 'lips'], ['옥수수', 'corn']],
   },
 ];
 

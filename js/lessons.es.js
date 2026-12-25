@@ -186,8 +186,13 @@ const lessons = [
   },
   {
     title: 'ㄹ y ㅎ cambian a sus vecinas', fresh: '', changes: true, sample: '북한 → 부칸',
-    tip: 'Tres reglas más y podrás decir casi cualquier palabra que leas. ㄴ junto a ㄹ pasa a ㄹ: 핀란드 se dice 필란드. ㄹ detrás de ㅁ o ㅇ pasa a ㄴ: 대통령 se dice 대통녕. Y ㅎ se funde con la letra cortada de delante y la vuelve aspirada: 북한 se dice 부칸. Di cada palabra deprisa y notarás por qué.',
-    words: [['핀란드', 'Finlandia'], ['관리하다', 'gestionar'], ['공룡', 'dinosaurio'], ['능력', 'capacidad'], ['대통령', 'presidente (de un país)'], ['정리하다', 'ordenar'], ['북한', 'Corea del Norte'], ['특히', 'sobre todo'], ['못하다', 'no poder, no saber hacer']],
+    tip: 'Tres reglas más. ㄴ junto a ㄹ pasa a ㄹ: 핀란드 se dice 필란드. ㄹ detrás de ㅁ o ㅇ pasa a ㄴ: 대통령 se dice 대통녕. Y ㅎ se funde con la letra cortada de delante y la vuelve aspirada: 북한 se dice 부칸. Di cada palabra deprisa y notarás por qué.',
+    words: [['핀란드', 'Finlandia'], ['관리하다', 'gestionar'], ['공룡', 'dinosaurio'], ['능력', 'capacidad'], ['대통령', 'presidente (de un país)'], ['정리하다', 'ordenar'], ['북한', 'Corea del Norte'], ['특히', 'sobre todo'], ['못하다', 'no poder, no saber hacer'], ['시작하다', 'empezar'], ['축하하다', 'felicitar'], ['생각하다', 'pensar']],
+  },
+  {
+    title: 'La letra que sigue a una cortada', fresh: '', changes: true, sample: '학교 → 학꾜',
+    tip: 'Una última regla y podrás decir casi cualquier palabra que leas. Detrás de una ㄱ, ㄷ o ㅂ cortada, las letras flojas ㄱ ㄷ ㅂ ㅅ ㅈ se vuelven tensas: 학교 se dice 학꾜, y 먹방, la palabra de la que viene «mukbang», se dice 먹빵. El aire ya está cortado y no queda nada que soltar. No fuerces la letra tensa: corta del todo el aire en la letra de abajo, espera un instante y la siguiente saldrá tensa casi sola.',
+    words: [['학교', 'escuela'], ['학생', 'estudiante'], ['식당', 'restaurante'], ['축구', 'fútbol'], ['맥주', 'cerveza'], ['먹방', 'vídeo de alguien comiendo («mukbang»)'], ['먹다', 'comer'], ['받다', 'recibir'], ['입술', 'labios'], ['옥수수', 'maíz']],
   },
 ];
 

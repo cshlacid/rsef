@@ -4,6 +4,7 @@ import { split, letters, compose, soundKey, choicesFor, firstDifference, cueFor,
 import { h, ko, shuffle, listenButtons, mark } from './ui.js';
 import { play, preload, sharedVoices, UNCLEAR_START } from './audio.js';
 import { PITCH } from './pitch.js';
+import { drawing, pitchLines } from './pitch-line.js';
 import { FACES, faceStyle } from './faces.js';
 import { strokeOrder } from './strokes.js';
 import { wordButtons } from './letters.js';
@@ -162,21 +163,9 @@ export const typeface = (word, lessonId) => (ctx) => {
 // ---------- step: similar sounds side by side, always in one voice ----------
 /** One word's pitch as a drawn line. Runs are [[ms, semitones], …] stretches; what doesn't fit the box is held at its edge. */
 export function pitchLine(runs) {
-  const at = ([ms, semitones]) => [Math.min(156, 8 + ms * 0.36), Math.min(64, Math.max(4, 8 + (7 - semitones) * 4.6))].map((v) => v.toFixed(1));
-  const box = h('div', { className: 'pitch' }), [x, y] = at(runs[0][0]);
-  box.innerHTML = `<svg viewBox="0 0 160 68" aria-hidden="true"><path class="middle" d="M4 40.2h152"/>${
-    runs.map((run, i) => `<polyline class="${i ? '' : 'first'}" points="${run.map(at).join(' ')}"/>`).join('')}<circle cx="${x}" cy="${y}" r="4"/></svg>`;
+  const box = h('div', { className: 'pitch' });
+  box.innerHTML = drawing(runs);
   return box;
-}
-
-/**
- * How the voice moved in this recording, on one scale for every word. Drawn only where pitch is what
- * tells the words apart: a plain consonant at the start (it begins low) against a puffed or tight one.
- */
-export function pitchLines(set, by) {
-  const starts = set.map((w) => split(w[0])[0]);
-  if (new Set(starts).size < set.length || !starts.some((j) => 'ㄱㄷㅂㅈ'.includes(j)) || !set.every((w) => PITCH[w]?.[by])) return null;
-  return (word) => pitchLine(PITCH[word][by]);
 }
 
 export const compare = (set, word) => (ctx) => {
@@ -192,7 +181,7 @@ export const compare = (set, word) => (ctx) => {
     feedback(fb, T.step.sideBySide(ok, ko(word)), ctx, [
       h('div', { className: 'side' }, set.map((x) => h('div', {},
         h('button', { onclick: () => play(x, 1, by), 'aria-label': T.step.hear(x) }, ko(x), h('span', { className: 'muted' }, ` ${WORDS[x].means}`)),
-        lines?.(x),
+        lines && pitchLine(PITCH[x][by]),
         h('p', { className: 'muted' }, ko(letterOf(x)), `: ${cue(x)}`)))),
       lines && h('p', { className: 'muted note' }, T.step.pitch),
     ]);
@@ -212,7 +201,7 @@ function reason(word) {
   const turns = changes(word);
   if (turns.length) return turns.map(({ rule, bottom, next, to }) => {
     const [here, there, both] = [ko(bottom, 'c'), ko(next, 'c'), ko(to, 'c')];
-    return rule === 'puff' ? T.step.melts(here, there, both) : rule === 'after' || next === 'ㄴ' && rule === 'flow' ? T.step.turnsAfter(there, here, both) : T.step.turnsBefore(here, there, both);
+    return rule === 'puff' ? T.step.melts(here, there, both) : rule === 'after' || rule === 'tight' || next === 'ㄴ' && rule === 'flow' ? T.step.turnsAfter(there, here, both) : T.step.turnsBefore(here, there, both);
   });
   const at = [...word].findIndex((s) => CLUSTERS[split(s)[2]]);
   if (at < 0) return slides(word).map(({ at: i, letter }) => T.step.slides(ko(letter, 'c'), ko(word[i + 1])));

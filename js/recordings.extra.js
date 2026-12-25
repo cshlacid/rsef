@@ -2330,5 +2330,118 @@ export const RECORDINGS = {
    "license": "CC BY-SA 4.0",
    "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/Ko-%EB%AA%BB%ED%95%98%EB%8B%A4.ogg/Ko-%EB%AA%BB%ED%95%98%EB%8B%A4.ogg.mp3"
   }
+ ],
+ "시작하다": [
+  {
+   "url": "audio/c2dc-c791-d558-b2e4.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/a/a7/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%8B%9C%EC%9E%91%ED%95%98%EB%8B%A4.wav"
+  },
+  {
+   "url": "audio/c2dc-c791-d558-b2e4_2.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Ko-%EC%8B%9C%EC%9E%91%ED%95%98%EB%8B%A4.ogg/Ko-%EC%8B%9C%EC%9E%91%ED%95%98%EB%8B%A4.ogg.mp3"
+  }
+ ],
+ "축하하다": [
+  {
+   "url": "audio/cd95-d558-d558-b2e4.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/74/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%B6%95%ED%95%98%ED%95%98%EB%8B%A4.wav"
+  }
+ ],
+ "생각하다": [
+  {
+   "url": "audio/c0dd-ac01-d558-b2e4.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/5/5f/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EC%83%9D%EA%B0%81%ED%95%98%EB%8B%A4.wav"
+  },
+  {
+   "url": "audio/c0dd-ac01-d558-b2e4_2.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Ko-%EC%83%9D%EA%B0%81%ED%95%98%EB%8B%A4.ogg/Ko-%EC%83%9D%EA%B0%81%ED%95%98%EB%8B%A4.ogg.mp3"
+  }
+ ],
+ "학교": [
+  {
+   "url": "audio/d559-ad50.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/Ko-%ED%95%99%EA%B5%90.ogg/Ko-%ED%95%99%EA%B5%90.ogg.mp3"
+  }
+ ],
+ "학생": [
+  {
+   "url": "audio/d559-c0dd.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/20/Ko-%ED%95%99%EC%83%9D.ogg/Ko-%ED%95%99%EC%83%9D.ogg.mp3"
+  }
+ ],
+ "식당": [
+  {
+   "url": "audio/c2dd-b2f9.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/LL-Q9176_%28kor%29-CHK2605-%EC%8B%9D%EB%8B%B9.wav"
+  }
+ ],
+ "축구": [
+  {
+   "url": "audio/cd95-ad6c.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/LL-Q9176_%28kor%29-CHK2605-%EC%B6%95%EA%B5%AC.wav"
+  }
+ ],
+ "맥주": [
+  {
+   "url": "audio/b9e5-c8fc.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/1/14/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%A7%A5%EC%A3%BC.wav"
+  }
+ ],
+ "먹방": [
+  {
+   "url": "audio/ba39-bc29.mp3",
+   "by": "Benzenekim",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e0/Ko-%EB%A8%B9%EB%B0%A9.ogg/Ko-%EB%A8%B9%EB%B0%A9.ogg.mp3"
+  }
+ ],
+ "먹다": [
+  {
+   "url": "audio/ba39-b2e4.mp3",
+   "by": "호로조",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/LL-Q9176_%28kor%29-%ED%98%B8%EB%A1%9C%EC%A1%B0-%EB%A8%B9%EB%8B%A4.wav"
+  },
+  {
+   "url": "audio/ba39-b2e4_2.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/Ko-%EB%A8%B9%EB%8B%A4.ogg/Ko-%EB%A8%B9%EB%8B%A4.ogg.mp3"
+  }
+ ],
+ "받다": [
+  {
+   "url": "audio/bc1b-b2e4.mp3",
+   "by": "HappyMidnight",
+   "license": "CC BY-SA 4.0",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/23/Ko-%EB%B0%9B%EB%8B%A4.ogg/Ko-%EB%B0%9B%EB%8B%A4.ogg.mp3"
+  }
+ ],
+ "입술": [
+  {
+   "url": "audio/c785-c220.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/c/c7/LL-Q9176_%28kor%29-CHK2605-%EC%9E%85%EC%88%A0.wav"
+  }
+ ],
+ "옥수수": [
+  {
+   "url": "audio/c625-c218-c218.mp3",
+   "by": "CHK2605",
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/79/LL-Q9176_%28kor%29-CHK2605-%EC%98%A5%EC%88%98%EC%88%98.wav"
+  }
  ]
 };

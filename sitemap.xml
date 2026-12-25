@@ -3,22 +3,27 @@
   <url><loc>https://rsef.net/chart/</loc></url>
   <url><loc>https://rsef.net/write/</loc></url>
   <url><loc>https://rsef.net/name/</loc></url>
+  <url><loc>https://rsef.net/compare/</loc></url>
   <url><loc>https://rsef.net/</loc></url>
   <url><loc>https://rsef.net/es/chart/</loc></url>
   <url><loc>https://rsef.net/es/write/</loc></url>
   <url><loc>https://rsef.net/es/name/</loc></url>
+  <url><loc>https://rsef.net/es/compare/</loc></url>
   <url><loc>https://rsef.net/es/</loc></url>
   <url><loc>https://rsef.net/ja/chart/</loc></url>
   <url><loc>https://rsef.net/ja/write/</loc></url>
   <url><loc>https://rsef.net/ja/name/</loc></url>
+  <url><loc>https://rsef.net/ja/compare/</loc></url>
   <url><loc>https://rsef.net/ja/</loc></url>
   <url><loc>https://rsef.net/zh/chart/</loc></url>
   <url><loc>https://rsef.net/zh/write/</loc></url>
   <url><loc>https://rsef.net/zh/name/</loc></url>
+  <url><loc>https://rsef.net/zh/compare/</loc></url>
   <url><loc>https://rsef.net/zh/</loc></url>
   <url><loc>https://rsef.net/tw/chart/</loc></url>
   <url><loc>https://rsef.net/tw/write/</loc></url>
   <url><loc>https://rsef.net/tw/name/</loc></url>
+  <url><loc>https://rsef.net/tw/compare/</loc></url>
   <url><loc>https://rsef.net/tw/</loc></url>
   <url><loc>https://rsef.net/how/</loc></url>
   <url><loc>https://rsef.net/letters/</loc></url>
@@ -46,6 +51,7 @@
   <url><loc>https://rsef.net/lesson-15/</loc></url>
   <url><loc>https://rsef.net/lesson-16/</loc></url>
   <url><loc>https://rsef.net/lesson-17/</loc></url>
+  <url><loc>https://rsef.net/lesson-18/</loc></url>
   <url><loc>https://rsef.net/es/how/</loc></url>
   <url><loc>https://rsef.net/es/letters/</loc></url>
   <url><loc>https://rsef.net/es/practice/</loc></url>
@@ -74,6 +80,7 @@
   <url><loc>https://rsef.net/es/lesson-17/</loc></url>
   <url><loc>https://rsef.net/es/lesson-18/</loc></url>
   <url><loc>https://rsef.net/es/lesson-19/</loc></url>
+  <url><loc>https://rsef.net/es/lesson-20/</loc></url>
   <url><loc>https://rsef.net/ja/how/</loc></url>
   <url><loc>https://rsef.net/ja/letters/</loc></url>
   <url><loc>https://rsef.net/ja/practice/</loc></url>
@@ -102,6 +109,7 @@
   <url><loc>https://rsef.net/ja/lesson-17/</loc></url>
   <url><loc>https://rsef.net/ja/lesson-18/</loc></url>
   <url><loc>https://rsef.net/ja/lesson-19/</loc></url>
+  <url><loc>https://rsef.net/ja/lesson-20/</loc></url>
   <url><loc>https://rsef.net/zh/how/</loc></url>
   <url><loc>https://rsef.net/zh/letters/</loc></url>
   <url><loc>https://rsef.net/zh/practice/</loc></url>
@@ -130,6 +138,7 @@
   <url><loc>https://rsef.net/zh/lesson-17/</loc></url>
   <url><loc>https://rsef.net/zh/lesson-18/</loc></url>
   <url><loc>https://rsef.net/zh/lesson-19/</loc></url>
+  <url><loc>https://rsef.net/zh/lesson-20/</loc></url>
   <url><loc>https://rsef.net/tw/how/</loc></url>
   <url><loc>https://rsef.net/tw/letters/</loc></url>
   <url><loc>https://rsef.net/tw/practice/</loc></url>
@@ -158,4 +167,5 @@
   <url><loc>https://rsef.net/tw/lesson-17/</loc></url>
   <url><loc>https://rsef.net/tw/lesson-18/</loc></url>
   <url><loc>https://rsef.net/tw/lesson-19/</loc></url>
+  <url><loc>https://rsef.net/tw/lesson-20/</loc></url>
 </urlset>

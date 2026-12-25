@@ -9,7 +9,7 @@ import { combine, renumber } from '../js/store.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
 import { COMMON } from '../tools/common-names.mjs';
-import { EDITIONS, exampleOf, modulesOf, pages, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
+import { EDITIONS, exampleOf, modulesOf, pages, soundGroups, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
 import { recordedIn } from '../js/lines.js';
 import { chinese, english, japanese, listFrom, readingsFrom, spanish } from '../js/names.js';
@@ -375,6 +375,21 @@ for (const [lang, [dir]] of Object.entries(EDITIONS))
     assert.ok(!/undefined|\[object/.test(html));
   });
 
+for (const [lang, [dir]] of Object.entries(EDITIONS))
+  test(`${lang}: easily confused sounds are set side by side, each pair in one voice`, () => {
+    const course = COURSES[lang], groups = soundGroups(course, lang);
+    assert.deepEqual(Object.keys(course.CONTRASTS).sort(), [...new Set(groups.map((g) => g.kind))].sort(), 'every kind of contrast has a place');
+    for (const g of groups) for (const set of g.sets) {
+      assert.ok(sharedVoices(set).length, `${set}`);
+      for (const w of set) assert.ok(g.letters.some((j) => letters(w).includes(j)), `${w}: ${g.letters}`);
+    }
+    const html = fs.readFileSync(new URL(`../${dir}compare/index.html`, import.meta.url), 'utf8');
+    assert.equal(html.match(/class="quiz"/g).length, groups.length);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.equal(html.split(`id="${id}"`).length, 2, id);
+    for (const [, word, by] of html.matchAll(/data-word="([^"]+)" data-by="([^"]+)"/g)) assert.ok(RECORDINGS[word].some((t) => t.by === by), `${word} by ${by}`);
+    assert.ok(!/undefined|NaN|\[object/.test(html));
+  });
+
 test('rsef.net/ opens the language used last, or the one the browser prefers', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const script = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
@@ -446,7 +461,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
         for (const j of letters(ko)) assert.ok(known.has(j) || (l.clusters && CLUSTERS[j]), `${ko}: ${j} is taught`);
         for (const s of ko) {
           const coda = split(s)[2];
-          if (coda) assert.ok(bottoms.has(coda) || (l.clusters && CLUSTERS[coda]) || (l.changes && coda === 'ㅌ'), `${ko}: bottom ${coda} is taught`);
+          if (coda) assert.ok(bottoms.has(coda) || (l.clusters && CLUSTERS[coda]) || (l.changes && 'ㄷㅌ'.includes(coda)), `${ko}: bottom ${coda} is taught`);
         }
         assert.ok(RECORDINGS[ko]?.length, `${ko} has a recording`);
         const wrong = nearMisses(ko, known, bottoms);
@@ -636,7 +651,7 @@ for (const [lang, course] of Object.entries(COURSES)) {
   });
 
   test(`${lang}: neighbouring consonants change each other by rule, and a lesson shows every rule before it asks`, () => {
-    const spoken = { 국민: '궁민', 끝나다: '끈나다', 감사합니다: '감사함니다', 박물관: '방물관', 핀란드: '필란드', 칼날: '칼랄', 대통령: '대통녕', 정리하다: '정니하다', 북한: '부칸', 못하다: '모타다', 입학: '이팍', 안녕: '안녕', 한국: '한국' };
+    const spoken = { 국민: '궁민', 끝나다: '끈나다', 감사합니다: '감사함니다', 박물관: '방물관', 핀란드: '필란드', 칼날: '칼랄', 대통령: '대통녕', 정리하다: '정니하다', 북한: '부칸', 못하다: '모타다', 입학: '이팍', 학교: '학꾜', 옥수수: '옥쑤수', 받다: '받따', 안녕: '안녕', 한국: '한국' };
     for (const [w, said] of Object.entries(spoken)) assert.equal(changed(w).said, said);
     for (const l of LESSONS.filter((x) => x.changes)) {
       for (const { ko, said, wrongs } of l.words) {
@@ -645,12 +660,16 @@ for (const [lang, course] of Object.entries(COURSES)) {
       }
       const shown = lessonPlan(l, course).filter((x) => x[0] === 'meetLink').map((x) => changes(x[1])[0]);
       const all = l.words.map((w) => changes(w.ko)[0]);
+      if (all.every((x) => x.rule === 'tight')) { // one rule for five letters: three of them are enough to see it
+        assert.equal(new Set(shown.map((x) => x.to)).size, 3);
+        continue;
+      }
       for (const part of ['rule', ...(new Set(all.map((x) => x.rule)).size > 1 ? [] : ['to'])]) assert.deepEqual(new Set(shown.map((x) => x[part])), new Set(all.map((x) => x[part])));
     }
   });
 
   test(`${lang}: words said differently from their spelling only appear where that is taught`, () => {
-    for (const w of Object.values(WORDS)) if (w.lesson !== Infinity) assert.equal(slides(w.ko).length > 0 || [...w.ko].some((s) => CLUSTERS[split(s)[2]]) || changes(w.ko).length > 0, !!w.said, w.ko);
+    for (const w of Object.values(WORDS)) if (w.lesson !== Infinity) assert.equal(slides(w.ko).length > 0 || [...w.ko].some((s) => CLUSTERS[split(s)[2]]) || (changes(w.ko).length > 0 && !w.loan), !!w.said, w.ko) // 멕시코: Koreans differ on borrowed words;
   });
 
   test(`${lang}: contrast sets differ in one letter with a cue, and one speaker recorded the whole set`, () => {
