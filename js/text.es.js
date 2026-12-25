@@ -88,7 +88,7 @@ export const T = {
   lesson: {
     name: (id) => `Lección ${id}`,
     result: (percent) => `${percent} % a la primera`,
-    another: 'Vale la pena repasar: ', comeBack: '. Las palabras de hoy vuelven mañana para repasarlas.',
+    another: 'Vale la pena repasar: ', comeBack: '. Las palabras de hoy vuelven para repasarlas a partir de mañana.',
     noMistakes: 'Sin errores. Las palabras de hoy vuelven para repasarlas a partir de mañana.',
     missed: (n) => (n === 1 ? 'Practicar la que fallaste' : `Practicar las ${n} que fallaste`),
     shaky: 'Todavía hay cosas que no están firmes. Si repasas las preguntas que fallaste, lo que viene te costará menos.',
@@ -99,7 +99,7 @@ export const T = {
 
   review: {
     name: 'Repaso', result: (percent) => `Recuerdas el ${percent} %`,
-    missed: 'Las que fallaste vuelven mañana. Las demás tardarán más.', allRight: 'Estas palabras tardarán más en volver.',
+    missed: 'Las que fallaste vuelven pronto. Las demás tardarán más.', more: 'Por hoy ya basta de repaso. Si te apetece, hay más palabras.', allRight: 'Estas palabras tardarán más en volver.',
   },
 
   check: {

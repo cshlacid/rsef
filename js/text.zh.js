@@ -87,7 +87,7 @@ export const T = {
   lesson: {
     name: (id) => `第${id}课`,
     result: (percent) => `一次答对 ${percent}%`,
-    another: '值得再看一遍的词：', comeBack: '。今天的词明天会再出现，供你复习。',
+    another: '值得再看一遍的词：', comeBack: '。今天的词从明天起会再出现，供你复习。',
     noMistakes: '全部答对。今天的词从明天起会再出现，供你复习。',
     missed: (n) => `练习答错的${n}题`,
     shaky: '有些内容还不太熟。先把答错的题再练一遍，后面会更轻松。',
@@ -98,7 +98,7 @@ export const T = {
 
   review: {
     name: '复习', result: (percent) => `你记住了 ${percent}%`,
-    missed: '答错的词明天会再出现，其他的词会隔得更久。', allRight: '这些词下次会隔得更久再出现。',
+    missed: '答错的词很快会再出现，其他的词会隔得更久。', more: '今天的复习到这里就够了。想多练一会儿的话，还有别的词。', allRight: '这些词下次会隔得更久再出现。',
   },
 
   check: {

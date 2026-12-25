@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { ONSETS, VOWELS, split, join, letters, compose, soundKey, nearMisses, firstDifference, samePlace, choicesFor, cueFor, mixUps, linked, slides, spoken, changed, changes, distance, CLUSTERS } from '../js/hangul.js';
 import { RECORDINGS, UNCLEAR_START, sharedVoices } from '../js/audio.js';
-import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid, checkPlan, seldomTurn } from '../js/plan.js';
+import { lessonPlan, oldWords, comingBack, againPlan, mixUpPlan, stillValid, checkPlan, seldomTurn, doneWith, reviewRound } from '../js/plan.js';
 import { LEVELS, NAMED, ROWS, SHIFTED, keysFor, nameOf, typed, wordsAt } from '../js/typing.js';
-import { combine, dueWords, endOfDay, grade, renumber } from '../js/store.js';
+import { combine, dueWords, endOfDay, grade, noteReview, renumber, reviewedToday } from '../js/store.js';
 import { calendarFile, DAYS, firstTime, fold, googleLink } from '../js/remind.js';
 import { findPacked, langOf, mark, pack, unpack } from '../js/pack.js';
 import { sizes, worker } from '../tools/offline.mjs';
@@ -844,4 +844,37 @@ test('the reminder begins tomorrow, on the learner’s own clock, and ends by it
     for (const x of ['BEGIN:VCALENDAR', 'DTSTAMP:19700101T000000Z', 'DTSTART:20270101T193500', 'DTEND:20270101T194500', 'END:VCALENDAR']) assert.ok(file.split('\r\n').includes(x), x);
   }
   assert.equal(fold('ㄱ'.repeat(60)).replaceAll('\r\n ', ''), 'ㄱ'.repeat(60));
+});
+
+test('a review asks a few words that hold as many letters as possible, and lets go of what they covered', () => {
+  const due = ['나', '나나', '나이', '아이', '코', '우유', '의사'];
+  const round = reviewRound(due, () => 2, 3);
+  assert.equal(new Set(round).size, 3);
+  assert.ok(round.includes('의사') && round.includes('코') && !round.includes('나나'), round.join());
+  assert.deepEqual(reviewRound(due, () => 2, 99).sort(), [...due].sort()); // nothing lost, nothing twice
+  assert.deepEqual(reviewRound([], () => 1, 12), []);
+  assert.equal(reviewRound(['나', '너'], (w) => (w === '너' ? 1 : 3), 1)[0], '너'); // missed last goes first
+  assert.deepEqual(doneWith(due, ['나이'], []), ['나', '나나', '아이']);
+  assert.deepEqual(doneWith(due, ['나이', '나'], ['나']), []); // ㅏ was right once and wrong once
+  assert.deepEqual(doneWith(['학교'], ['학', '교'], []), []); // the tight ㄲ of 학꾜 wasn't read
+});
+
+test('one review a day is asked for', () => {
+  const at = (day, hour) => new Date(2027, 2, day, hour).getTime();
+  assert.equal(reviewedToday(at(5, 9)), false);
+  noteReview(at(5, 9));
+  assert.deepEqual([reviewedToday(at(5, 23)), reviewedToday(at(6, 2)), reviewedToday(at(6, 8))], [true, true, false]);
+});
+
+for (const [lang, { LESSONS, WORDS }] of Object.entries(COURSES)) test(`${lang}: with one review a day the words don't pile up`, () => {
+  const cards = new Map(), GAPS = [0, 1, 3, 7, 16, 35]; // as in js/store.js
+  const grade2 = (w, day) => { const box = Math.min((cards.get(w)?.box ?? 0) + 1, 5); cards.set(w, { box, due: day + GAPS[box] }); };
+  let last = 0;
+  for (let day = 0; day < 60; day++) {
+    const due = [...cards].filter(([, c]) => c.due <= day).map(([w]) => w), round = reviewRound(due, (w) => cards.get(w).box, 12);
+    for (const w of [...round, ...doneWith(due, round, [])]) grade2(w, day);
+    for (const { ko } of LESSONS[day]?.words ?? []) if (!cards.has(ko)) grade2(ko, day);
+    last = due.length;
+  }
+  assert.ok(cards.size > 150 && last < 45, `${last} of ${cards.size}`);
 });

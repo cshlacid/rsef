@@ -89,7 +89,7 @@ export const T = {
   lesson: {
     name: (id) => `Lesson ${id}`,
     result: (percent) => `${percent}% right first time`,
-    another: 'Worth another look: ', comeBack: '. Today’s words come back for review tomorrow.',
+    another: 'Worth another look: ', comeBack: '. Today’s words come back for review, starting tomorrow.',
     noMistakes: 'No mistakes. Today’s words come back for review, starting tomorrow.',
     missed: (n) => (n === 1 ? 'Practise the one you missed' : `Practise the ${n} you missed`),
     shaky: 'Some of this hasn’t settled yet. Going over the questions you missed will make the rest easier.',
@@ -100,7 +100,7 @@ export const T = {
 
   review: {
     name: 'Review', result: (percent) => `${percent}% remembered`,
-    missed: 'Missed words come back tomorrow. The others wait longer.', allRight: 'These words now wait longer before they return.',
+    missed: 'Missed words come back soon. The others wait longer.', more: 'That is enough review for today. There are more words if you feel like it.', allRight: 'These words now wait longer before they return.',
   },
 
   check: {

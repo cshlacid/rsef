@@ -6,7 +6,7 @@ import { join, mixUps } from './hangul.js';
 import { preload } from './audio.js';
 import { h, ko, shuffle, show } from './ui.js';
 import { tip, meet, pick, read, typeface, compare, meetLink, link, build, write, decode } from './steps.js';
-import { lessonPlan, againPlan, checkPlan, mixUpPlan, twoPasses, stillValid } from './plan.js';
+import { lessonPlan, againPlan, checkPlan, mixUpPlan, reviewRound, doneWith, twoPasses, stillValid } from './plan.js';
 import { letterRows, lettersPage } from './letters.js';
 import { blockLab, howPage } from './how.js';
 import { signsPage } from './signs.js';
@@ -185,7 +185,9 @@ const nextLesson = (main) => {
     : h('button', { className: main.trim(), onclick: check }, T.check.start);
 };
 const dueNow = () => store.dueWords().filter((w) => WORDS[w]);
-const reviewButton = (due) => h('button', { className: 'primary', onclick: () => review(due.slice(0, 12)) }, T.lessons.reviewNow);
+/** The words of the next review: a few of those that are due (js/plan.js). */
+const nextRound = () => reviewRound(dueNow(), store.boxOf, 12);
+const reviewButton = (words, main = 'primary') => h('button', { className: main, onclick: () => review(words) }, T.lessons.reviewNow);
 
 /** Every letter once, for the end of the course or for someone who can read some Hangul already. */
 function check() {
@@ -214,17 +216,19 @@ function checkDone(result) {
 
 function reviewDone(result) {
   recordAnswers(result);
+  doneWith(dueNow(), result.seen, result.missed).forEach((w) => store.grade(w, true));
+  store.noteReview();
   count('review_complete', 'review', LANG, { percent: result.percent });
-  const due = dueNow();
+  const more = nextRound();
   show(
     h('h1', {}, T.review.result(result.percent)),
     h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
-    due.length > 0 && h('p', {}, T.lessons.due(due.length)),
+    more.length > 0 && h('p', {}, T.review.more),
     h('div', { className: 'row' },
-      due.length > 0 && reviewButton(due),
-      nextLesson(due.length ? '' : ' primary'),
+      nextLesson(' primary'),
+      more.length > 0 && reviewButton(more, ''),
       h('a', { className: 'button', href: to('lessons') }, T.lesson.all)),
-    !due.length && reminderBox());
+    reminderBox());
 }
 
 // ---------- pages ----------
@@ -238,7 +242,7 @@ function lessonsPage() {
   document.title = T.title.home;
   const fresh = !store.started();
   const next = LESSONS.find((l) => store.scoreOf(l.id) == null);
-  const due = dueNow();
+  const due = store.reviewedToday() ? [] : nextRound();
   show(
     h('h1', {}, fresh ? T.lessons.firstTitle : T.lessons.title),
     fresh && !session && h('div', {},

@@ -124,6 +124,16 @@ export function grade(word, right, now = Date.now()) {
   save();
 }
 
+/** One round of review a day is enough; more is offered, not asked for. */
+export const reviewedToday = (now = Date.now()) => (state.reviewed ?? 0) >= endOfDay(now);
+export function noteReview(now = Date.now()) {
+  state.reviewed = endOfDay(now);
+  save();
+}
+
+/** How far a word has come: 1 after the first time or a mistake, up to 5. */
+export const boxOf = (word) => state.cards[word]?.box ?? 0;
+
 export const dueWords = (now = Date.now()) =>
   Object.entries(state.cards)
     .filter(([, c]) => c.due < endOfDay(now))

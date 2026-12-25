@@ -1,6 +1,6 @@
 // What a lesson asks, and in which order. A step is plain data, [kind, ...arguments], so that a lesson
 // can be saved half-way and picked up again. app.js turns each step into an exercise.
-import { changes, mixUps, nearMisses, split } from './hangul.js';
+import { changes, CLUSTERS, mixUps, nearMisses, slides, split } from './hangul.js';
 import { shuffle } from './shuffle.js';
 
 /** The letters of a word by place: 산 -> ㅅ ㅏ _ㄴ. The same letter at the bottom is a separate thing to learn. */
@@ -131,6 +131,38 @@ export function checkPlan({ LESSONS, WORDS }) {
     places(best).forEach((x) => left.delete(x));
   }
   return shuffle(chosen).map((w, i) => ask(w, i, LESSONS.length));
+}
+
+/** What a word gives practice in: its letters and, where the sound differs from the spelling, the reason why. */
+const practises = (w) => [...new Set([...places(w), ...changes(w).map((c) => c.rule), ...(slides(w).length ? ['slide'] : []), ...([...w].some((s) => CLUSTERS[split(s)[2]]) ? ['two'] : [])])];
+
+/** How many of the words give practice in each thing. */
+const tally = (words) => {
+  const count = new Map();
+  for (const x of words.flatMap(practises)) count.set(x, (count.get(x) ?? 0) + 1);
+  return count;
+};
+
+/**
+ * The words of one review. A lesson a day brings back 30 to 50 words a day, far more than anyone will do. But the aim is
+ * the letters: so out of the words that are due come the few that hold as many different letters as possible. Letters in
+ * few of them go first, and so do words learned or missed last. `box` tells how far a word has come (js/store.js).
+ */
+export function reviewRound(due, box, count) {
+  const left = [...due], out = [], all = tally(due), used = new Map();
+  const worth = (w) => practises(w).reduce((sum, x) => sum + 1 / Math.sqrt(all.get(x)) / (1 + 3 * (used.get(x) ?? 0)), 0) * (box(w) === 1 ? 1.5 : 1);
+  while (left.length && out.length < count) {
+    const best = left.reduce((a, b) => (worth(b) > worth(a) ? b : a));
+    left.splice(left.indexOf(best), 1);
+    out.push(best);
+    for (const x of practises(best)) used.set(x, (used.get(x) ?? 0) + 1);
+  }
+  return out;
+}
+/** Words that were due too, but whose every letter was just read in other words, more often right than wrong. */
+export function doneWith(due, seen, missed) {
+  const right = tally(seen.filter((w) => !missed.includes(w))), wrong = tally(missed);
+  return due.filter((w) => !seen.includes(w) && practises(w).every((x) => (right.get(x) ?? 0) > (wrong.get(x) ?? 0)));
 }
 
 /** The questions that went wrong, asked in another way where there is one. */
