@@ -233,6 +233,7 @@ const SITES = {
 };
 
 /** A whole page around the content of <main>. `page` is its folder. The lessons differ between the editions, so they have no `twins`. */
+const PICTURED = ['name', 'abc', 'compare']; // pages with a picture of their own for links (tools/images.html)
 function frame(lang, T, page, { title, description }, main, here = 'letters', kind = OWN, twins = true) {
   const [dir, , tag] = EDITIONS[lang], up = dir ? '../../' : '../', url = (l) => `${SITE}${EDITIONS[l][0]}${page}/`;
   return `<!DOCTYPE html>
@@ -251,7 +252,7 @@ ${twins ? `${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="$
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}images/share${lang === 'en' ? '' : `-${lang}`}.png">
+<meta property="og:image" content="${SITE}images/${PICTURED.includes(page) ? `${page}-${lang}` : lang === 'en' ? 'share' : `share-${lang}`}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

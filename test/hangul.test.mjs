@@ -878,3 +878,17 @@ for (const [lang, { LESSONS, WORDS }] of Object.entries(COURSES)) test(`${lang}:
   }
   assert.ok(cards.size > 150 && last < 45, `${last} of ${cards.size}`);
 });
+
+test('the pages people pass on have a picture of their own, showing what the site itself writes', () => {
+  const at = (file) => new URL(`../${file}`, import.meta.url), source = fs.readFileSync(at('tools/images.html'), 'utf8');
+  for (const lang of Object.keys(COURSES)) for (const page of ['name', 'abc', 'compare']) {
+    const html = fs.readFileSync(at(`${EDITIONS[lang][0]}${page}/index.html`), 'utf8');
+    assert.ok(html.includes(`<meta property="og:image" content="https://rsef.net/images/${page}-${lang}.png">`), `${lang} ${page}`);
+    const png = fs.readFileSync(at(`images/${page}-${lang}.png`));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  }
+  const name = Object.fromEntries([...source.match(/name: (.*)/)[1].matchAll(/(\w\w): \['(.*?)', '(.*?)'\]/g)].map(([, lang, from, to]) => [lang, [from, to]]));
+  const write = { en: (n) => english(n, ENGLISH)[0], es: spanish, ja: japanese, zh: (n) => chinese(n, readings).text, tw: (n) => chinese(n, traditional).text };
+  assert.equal(Object.keys(name).length, 5);
+  for (const [lang, [from, to]] of Object.entries(name)) assert.equal([write[lang](from)].flat()[0], to);
+});

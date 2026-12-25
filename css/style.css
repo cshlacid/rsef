@@ -315,6 +315,27 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 .reveal summary { padding: .5rem 0; white-space: nowrap; }
 .reveal [open] { padding-bottom: .5rem; }
 
+/* The letter tables on paper: close together, no button frames, no row cut in two */
+@media print {
+  .abc { font-size: 10pt; }
+  .abc h1 { margin-top: 0; font-size: 20pt; }
+  .abc h2 { font-size: 13pt; }
+  .abc :is(h2, h3) { break-after: avoid; }
+  .abc > section { margin: .8rem 0; }
+  .abc p { margin: .3rem 0; line-height: 1.35; }
+  .abc :is(tr, li) { break-inside: avoid; }
+  .abc :is(th, td), .abc .grid td { padding: .1rem .5rem; }
+  .abc :is(table, .tiles, .reveal) [lang=ko] { font-size: 12pt; }
+  .abc td button { border: 0; padding: 0; min-height: 0; text-align: left; }
+  .abc .tiles li { padding: .1rem; border-radius: 4px; }
+  .abc .reveal details { border-radius: 4px; }
+  .abc .reveal summary { padding: .2rem 0; list-style: none; }
+  .abc section > details > summary { padding: .1rem 0; border: 0; font-weight: 600; list-style: none; break-after: avoid; }
+  .abc section > details .tiles { grid-template-columns: repeat(9, 1fr); margin: .1rem 0 .4rem; }
+  .abc section > details::details-content { content-visibility: visible; block-size: auto; }
+  .abc .row, .abc .note { display: none; }
+}
+
 /* Writing sheets: always black on white, like paper */
 .shapes { position: absolute; }
 .sheet { background: #fff; color: #000; border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin: 1.25rem 0; }

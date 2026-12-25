@@ -48,7 +48,7 @@
 - 헷갈린 소리 연습: 틀릴 때마다 어떤 소리를 어떤 소리로 들었는지(ㅓ/ㅗ, 받침 ㄱ/ㅂ 등) `js/store.js`가 세고, 두 번 넘게 헷갈린 소리가 있으면 첫 화면과 연습 메뉴에 그 소리만 모은 연습이 나온다(`js/plan.js`의 `mixUpPlan`).
 - `js/hangul.js` 글자 조합·분해, 오답 만들기. 보기 네 개는 고·코·거·커처럼 서로 엇갈리게 만들어, 듣지 않고 모양만 보고는 정답을 고를 수 없게 한다.
 - `js/recordings.js`, `js/recordings.extra.js`, `js/recordings.{es,ja,zh}.js`(다른 목록에 없는 각 언어판 단어) 원어민 녹음 목록 (Wikimedia Commons). 대부분 CC0이고, `license`가 적힌 것은 CC BY-SA 4.0이라 출처 표시가 필요하다. `js/credits.js`가 출처 페이지(`#credits`)를 만든다.
-- `images/` 공유 미리보기 그림과 아이콘. `npm start`를 켠 채 `npm run make-images`로 다시 만든다(원본은 `tools/images.html`).
+- `images/` 공유 미리보기 그림과 아이콘. `npm start`를 켠 채 `npm run make-images`로 다시 만든다(원본은 `tools/images.html`). 이름, 글자 대조표, 비교 페이지는 언어마다 그림이 따로 있다.
 - `tools/fetch-audio.mjs` 목록에 있는 녹음을 `audio/`로 내려받는다. `npm run fetch-audio`, 중단 후 다시 실행해도 이어서 받는다.
 
 ## 설계 근거

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share, ?kind=share-es, ?kind=share-ja, ?kind=share-zh, ?kind=icon or ?kind=icon-maskable. -->
+<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share, ?kind=share-es, ?kind=share-ja, ?kind=share-zh, ?kind=name-ja (also abc-, compare-), ?kind=icon or ?kind=icon-maskable. -->
 <html lang="en">
 <meta charset="utf-8">
 <style>
@@ -18,6 +18,13 @@
   h1 { font-size: 84px; line-height: 1.1; letter-spacing: -.02em; }
   p { font-size: 36px; color: #53645f; margin-top: 12px; }
 
+  .big { display: flex; align-items: center; gap: 44px; height: 230px; white-space: nowrap; font-family: "Malgun Gothic", sans-serif; }
+  .big span { font-size: 110px; font-weight: 600; color: #53645f; }
+  .big svg.arrow { width: 90px; flex: none; stroke-width: 9; color: #53645f; }
+  .big b { padding: 4px 40px 18px; border-radius: 34px; background: #0b5d52; color: #fff; font-size: 130px; line-height: 1.25; box-shadow: 0 14px 0 #073f38; }
+  .page h1 { font-size: 68px; }
+  .page h1.long { font-size: 54px; }
+
   .icon { background: #0b5d52; color: #fff; display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: 13vw; gap: 5vw; }
   .icon-maskable { padding: 22vw; gap: 4vw; } /* phones may cut this one round */
   .icon svg { width: 100%; stroke-width: 14; }
@@ -34,9 +41,21 @@
     zh: ['学会读韩文字母', '为中文母语者准备的短课程，韩语母语者真人录音'],
     tw: ['學會讀韓文字母', '用注音和台語記發音，韓語母語者真人錄音'],
   }[lang];
+  // The pages people pass on have a picture of their own: what goes in, and what comes out in Hangul.
+  const SHOWN = {
+    name: { en: ['Michael', '마이클'], es: ['Lucía', '루시아'], ja: ['さくら', '사쿠라'], zh: ['李娜', '리나'], tw: ['小美', '샤오메이'] },
+    abc: { en: ['A B', '에이 비'], es: ['A B C', '아 베 세'], ja: ['あいう', '아이우'], zh: ['b p m', 'ㅂ ㅍ ㅁ'], tw: ['ㄅㄆㄇ', 'ㅂ ㅍ ㅁ'] },
+    compare: { all: ['', 'ㅓ', 'ㅗ'] },
+  }[kind];
   document.documentElement.lang = lang === 'tw' ? 'zh-Hant' : lang;
   document.body.className = kind === 'icon-maskable' ? 'icon icon-maskable' : kind;
-  document.body.innerHTML = kind.startsWith('icon')
+  if (SHOWN) {
+    const { T } = await import(`../js/text.${lang}.js`);
+    const [from, ...to] = SHOWN[lang] ?? SHOWN.all, title = { name: T.name.title, abc: T.letters.abc, compare: T.letters.compareTitle }[kind];
+    document.body.className = 'share page';
+    document.body.innerHTML = `<div class="big">${from && `<span>${from}</span><svg class="arrow" viewBox="0 0 100 60"><path d="M5 30h85M65 8l25 22-25 22"/></svg>`}${to.map((x) => `<b>${x}</b>`).join('')}</div>
+      <div><h1${title.length > 28 ? ' class="long"' : ''}>${title}</h1><p>${text[0]} · rsef.net</p></div>`;
+  } else document.body.innerHTML = kind.startsWith('icon')
     ? [...'ㄱㄴㄷㄹ'].map(letter).join('')
     : `<div class="keys">${[...'ㄱㄴㄷㄹ'].map((j, i) => `<div class="key"><span>${'rsef'[i]}</span>${letter(j)}</div>`).join('')}</div>
        <div><h1>${text[0]}</h1><p>${text[1]}</p></div>`;

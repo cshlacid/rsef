@@ -189,6 +189,13 @@ const dueNow = () => store.dueWords().filter((w) => WORDS[w]);
 const nextRound = () => reviewRound(dueNow(), store.boxOf, 12);
 const reviewButton = (words, main = 'primary') => h('button', { className: main, onclick: () => review(words) }, T.lessons.reviewNow);
 
+/** The lessons that missed words belong to. */
+const lessonsOf = (missed) => {
+  const lessons = LESSONS.filter((l) => missed.some((w) => WORDS[w].lesson === l.id));
+  return lessons.length > 0 && h('div', {}, h('p', {}, T.check.where),
+    h('ul', {}, lessons.map((l) => h('li', {}, h('a', { href: to(`lesson-${l.id}`) }, `${l.id}. ${l.title}`)))));
+};
+
 /** Every letter once, for the end of the course or for someone who can read some Hangul already. */
 function check() {
   const steps = checkPlan({ LESSONS, WORDS });
@@ -199,14 +206,12 @@ function check() {
 function checkDone(result) {
   const { percent, missed, wrong, id } = result;
   recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
-  const lessons = LESSONS.filter((l) => missed.some((w) => WORDS[w].lesson === l.id));
   count('check_complete', 'check', LANG, { percent });
   countMixUps(result);
   show(
     h('h1', {}, T.lesson.result(percent)),
     missed.length ? h('p', {}, T.lesson.another, ko(missed.join(', ')), T.stop) : h('p', {}, T.check.perfect),
-    lessons.length > 0 && h('p', {}, T.check.where),
-    lessons.length > 0 && h('ul', {}, lessons.map((l) => h('li', {}, h('a', { href: to(`lesson-${l.id}`) }, `${l.id}. ${l.title}`)))),
+    lessonsOf(missed),
     h('div', { className: 'row' },
       wrong.length > 0 && h('button', { className: 'primary', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length)),
       h('a', { className: `button${wrong.length ? '' : ' primary'}`, href: to('signs') }, T.signs.title),
@@ -219,13 +224,17 @@ function reviewDone(result) {
   doneWith(dueNow(), result.seen, result.missed).forEach((w) => store.grade(w, true));
   store.noteReview();
   count('review_complete', 'review', LANG, { percent: result.percent });
-  const more = nextRound();
+  // After a long break much may be gone. Then the way leads back first, not on to the next lesson.
+  const { percent, missed, wrong } = result, shaky = percent < ENOUGH, more = shaky ? [] : nextRound(), id = Math.max(1, ...store.finished());
   show(
-    h('h1', {}, T.review.result(result.percent)),
-    h('p', {}, result.missed.length ? T.review.missed : T.review.allRight),
+    h('h1', {}, T.review.result(percent)),
+    h('p', {}, missed.length ? T.review.missed : T.review.allRight),
+    shaky && h('p', {}, T.lesson.shaky),
+    shaky && lessonsOf(missed),
     more.length > 0 && h('p', {}, T.review.more),
     h('div', { className: 'row' },
-      nextLesson(' primary'),
+      wrong.length > 0 && h('button', { className: shaky ? 'primary' : '', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length)),
+      nextLesson(shaky ? '' : ' primary'),
       more.length > 0 && reviewButton(more, ''),
       h('a', { className: 'button', href: to('lessons') }, T.lesson.all)),
     reminderBox());
