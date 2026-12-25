@@ -22,7 +22,7 @@ const FILES = {
   'ja/name/': 'b82b72b231',
   'zh/name/': '542686b276',
   'css/fonts.css': 'a36125ff8a',
-  'css/style.css': '6d53d8d4f7',
+  'css/style.css': 'e1090f87a2',
   'fonts/brush.woff2': 'a16c374aeb',
   'fonts/pen.woff2': '58d436ae20',
   'fonts/road.woff2': '59fea0ac5b',
