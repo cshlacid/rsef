@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share, ?kind=share-es, ?kind=share-ja, ?kind=share-zh or ?kind=icon. -->
+<!-- Source of images/*.png. tools/make-images.mjs opens it as ?kind=share, ?kind=share-es, ?kind=share-ja, ?kind=share-zh, ?kind=icon or ?kind=icon-maskable. -->
 <html lang="en">
 <meta charset="utf-8">
 <style>
@@ -18,6 +18,7 @@
   p { font-size: 36px; color: #53645f; margin-top: 12px; }
 
   .icon { background: #0b5d52; color: #fff; display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: 13vw; gap: 5vw; }
+  .icon-maskable { padding: 22vw; gap: 4vw; } /* phones may cut this one round */
   .icon svg { width: 100%; stroke-width: 14; }
 </style>
 <body>
@@ -32,8 +33,8 @@
     zh: ['学会读韩文字母', '为中文母语者准备的短课程，韩语母语者真人录音'],
   }[lang];
   document.documentElement.lang = lang;
-  document.body.className = kind;
-  document.body.innerHTML = kind === 'icon'
+  document.body.className = kind === 'icon-maskable' ? 'icon icon-maskable' : kind;
+  document.body.innerHTML = kind.startsWith('icon')
     ? [...'ㄱㄴㄷㄹ'].map(letter).join('')
     : `<div class="keys">${[...'ㄱㄴㄷㄹ'].map((j, i) => `<div class="key"><span>${'rsef'[i]}</span>${letter(j)}</div>`).join('')}</div>
        <div><h1>${text[0]}</h1><p>${text[1]}</p></div>`;

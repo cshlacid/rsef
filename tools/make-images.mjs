@@ -24,6 +24,7 @@ for (const [name, kind, width, height, scale] of [
   ['share-ja', 'share-ja', 1200, 630, 1],
   ['share-zh', 'share-zh', 1200, 630, 1],
   ['icon-512', 'icon', 512, 512, 1],
+  ['icon-maskable-512', 'icon-maskable', 512, 512, 1],
   ['icon-192', 'icon', 512, 512, 192 / 512],
   ['icon-180', 'icon', 512, 512, 180 / 512],
 ]) {

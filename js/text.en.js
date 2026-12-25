@@ -44,6 +44,11 @@ export const T = {
     private: 'What you type stays in this browser. It is neither saved nor sent.',
   },
 
+  install: {
+    title: 'Put it on your home screen', text: 'It then opens like an app, without searching for the page.', textApple: 'It then opens like an app, without searching for the page, and Safari no longer deletes your progress after a week away.', add: 'Add to home screen',
+    steps: ['Tap the Share button of your browser.', 'Choose “Add to Home Screen”.'], moves: 'The new icon starts without your progress. Take it along with a link: ',
+  },
+
   carry: {
     title: 'Take your progress with you', teaser: 'Your progress is kept in this browser only. A link takes it to another device, or keeps a copy.',
     link: 'Get the link', linkNew: 'Already started on another device? Bring your progress here',
@@ -285,14 +290,14 @@ export const T = {
   },
 
   feedback: {
-    label: 'Feedback', ask: 'Is the course helping?', about: 'Four short questions, no sign-in. They open in Google Forms.',
+    label: 'Feedback', ask: 'May we count your visit and how your lessons go with Google Analytics: scores, where people stop, and which sounds get mixed up? It uses cookies and shows us which lessons need work. The course is the same either way.', about: 'Four short questions, no sign-in. They open in Google Forms.',
     write: 'Tell us what you think', no: 'No thanks', footer: 'Something hard to follow, or a mistake? ',
   },
 
   analytics: {
     label: 'Visit statistics', ask: 'May we count your visit and lesson scores with Google Analytics? It uses cookies and shows us which lessons need work. The course is the same either way.',
     allow: 'Allow', deny: 'No thanks',
-    on: 'We count visits and lesson scores, without names, using Google Analytics and its cookies. ', off: 'Your visits are not being counted. ',
+    on: 'We count visits and how lessons go (scores, where people stop, sounds that get mixed up), without names, using Google Analytics and its cookies. ', off: 'Your visits are not being counted. ',
     turnOff: 'Turn this off', turnOn: 'Allow counting',
   },
 };

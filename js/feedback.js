@@ -29,7 +29,7 @@ const rememberAsked = () => {
 
 const link = (from, props, onclick) => h('a', {
   ...props, href: formLink(LANG, finished(), LESSONS.length), target: '_blank', rel: 'noopener',
-  onclick: () => { count('feedback_open', { language: LANG, from }); onclick?.(); },
+  onclick: () => { count('feedback_open', 'feedback', `${LANG} ${from}`); onclick?.(); },
 }, T.feedback.write);
 
 /** A card for the end of a lesson. Shown a single time, to people who have used the course a little. */

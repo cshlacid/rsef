@@ -6,7 +6,8 @@ import { h } from './ui.js';
 
 const ID = 'G-P3LTZ48T4M'; // measurement ID
 const SITE = 'rsef.net';
-const KEY = 'rsef.analytics'; // 'yes' or 'no', once the visitor has chosen
+const KEY = 'rsef.analytics'; // YES or 'no', once the visitor has chosen
+const YES = 'yes-2'; // on 2026-12-25 the question came to cover more than visits and scores, so an older yes isn't enough
 
 /** Where the visitor came from, when index.html sent them on to another language. */
 const from = (() => {
@@ -22,6 +23,7 @@ let running = false; // the visitor may be counted
 let ready = false; // Google's script has started
 let redraw = () => {}; // brings the footer line up to date
 let page = null; // the page on screen, sent as soon as counting starts
+let waiting = []; // what happened while Google's script was loading
 
 const choice = () => {
   try { return localStorage.getItem(KEY); } catch { return null; }
@@ -62,6 +64,7 @@ function run() {
 function release() {
   window[`ga-disable-${id}`] = false;
   if (page) sendPage();
+  for (const event of waiting.splice(0)) gtag('event', ...event);
 }
 
 function sendPage() {
@@ -71,6 +74,7 @@ function sendPage() {
 
 function stop() {
   running = false;
+  waiting = [];
   window[`ga-disable-${id}`] = true;
   for (const name of document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n.startsWith('_ga')))
     for (const domain of ['', `; domain=${location.hostname}`, `; domain=.${location.hostname}`]) document.cookie = `${name}=; max-age=0; path=/${domain}`;
@@ -79,18 +83,18 @@ function stop() {
 export function startAnalytics(useId = ID, host = location.hostname, zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '') {
   if (!useId || host !== SITE) return;
   id = useId;
-  if (choice() === 'no' || (choice() !== 'yes' && navigator.globalPrivacyControl)) return;
-  if (choice() === 'yes' || !asksFirst(zone)) return run();
+  if (choice() === 'no' || (choice() !== YES && navigator.globalPrivacyControl)) return;
+  if (choice() === YES || !asksFirst(zone)) return run();
   const answer = (value) => () => {
     remember(value);
     box.remove();
-    if (value === 'yes') run();
+    if (value === YES) run();
     redraw();
   };
   const box = h('section', { id: 'consent', 'aria-label': T.analytics.label },
     h('p', {}, T.analytics.ask),
     h('div', { className: 'row' },
-      h('button', { onclick: answer('yes') }, T.analytics.allow),
+      h('button', { onclick: answer(YES) }, T.analytics.allow),
       h('button', { onclick: answer('no') }, T.analytics.deny)));
   document.getElementById('app').before(box);
 }
@@ -101,8 +105,14 @@ export function countPage(name) {
   if (running && ready) sendPage();
 }
 
-export function count(name, details) {
-  if (running && ready) gtag('event', name, details);
+/**
+ * Something that happened. `type` and `id` say to what, such as 'lesson' and 'es 3'. Google Analytics shows these two
+ * (content_type, content_id) in its reports without any setting up.
+ */
+export function count(name, type = '', id = '', details = {}) {
+  const event = [name, { ...(type && { content_type: type, content_id: id }), ...details }];
+  if (running && ready) gtag('event', ...event);
+  else if (running) waiting.push(event);
 }
 
 /** A line for the footer, with a switch. Absent while analytics isn't set up. */
@@ -112,7 +122,7 @@ export function analyticsNote() {
   const draw = () => note.replaceChildren(
     running ? T.analytics.on : T.analytics.off,
     h('button', { className: 'link', onclick: () => {
-      remember(running ? 'no' : 'yes');
+      remember(running ? 'no' : YES);
       document.getElementById('consent')?.remove();
       if (running) stop();
       else run();

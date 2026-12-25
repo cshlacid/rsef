@@ -43,6 +43,11 @@ export const T = {
     private: 'Lo que escribes se queda en este navegador. No se guarda ni se envía.',
   },
 
+  install: {
+    title: 'Ponlo en tu pantalla de inicio', text: 'Se abrirá como una aplicación, sin tener que buscar la página.', textApple: 'Se abrirá como una aplicación, sin tener que buscar la página, y Safari dejará de borrar tu progreso tras una semana sin entrar.', add: 'Añadir a la pantalla de inicio',
+    steps: ['Toca el botón Compartir del navegador.', 'Elige «Añadir a pantalla de inicio».'], moves: 'El icono nuevo empieza sin tu progreso. Llévatelo con un enlace: ',
+  },
+
   carry: {
     title: 'Llévate tu progreso', teaser: 'Tu progreso se guarda solo en este navegador. Con un enlace puedes llevarlo a otro dispositivo o guardar una copia.',
     link: 'Obtener el enlace', linkNew: '¿Ya empezaste en otro dispositivo? Trae aquí tu progreso',
@@ -284,14 +289,14 @@ export const T = {
   },
 
   feedback: {
-    label: 'Opiniones', ask: '¿Te está ayudando el curso?', about: 'Son cuatro preguntas cortas, sin iniciar sesión. Se abren en Google Forms.',
+    label: 'Opiniones', ask: '¿Podemos contar tu visita y cómo te van las lecciones con Google Analytics: resultados, dónde se deja una lección y qué sonidos se confunden? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.', about: 'Son cuatro preguntas cortas, sin iniciar sesión. Se abren en Google Forms.',
     write: 'Danos tu opinión', no: 'No, gracias', footer: '¿Algo no se entiende o hay un error? ',
   },
 
   analytics: {
     label: 'Estadísticas de visitas', ask: '¿Podemos contar tu visita y los resultados de las lecciones con Google Analytics? Usa cookies y nos muestra qué lecciones hay que mejorar. El curso es el mismo en cualquier caso.',
     allow: 'Permitir', deny: 'No, gracias',
-    on: 'Contamos las visitas y los resultados de las lecciones, sin nombres, con Google Analytics y sus cookies. ', off: 'No estamos contando tus visitas. ',
+    on: 'Contamos las visitas y cómo van las lecciones (resultados, dónde se dejan, sonidos que se confunden), sin nombres, con Google Analytics y sus cookies. ', off: 'No estamos contando tus visitas. ',
     turnOff: 'Desactivar', turnOn: 'Permitir que se cuenten',
   },
 };

@@ -18,6 +18,7 @@ import { feedbackCard, feedbackNote } from './feedback.js';
 import { keyboardPage } from './keyboard.js';
 import { speakPage } from './speak.js';
 import { speedPage } from './speed.js';
+import { installBox } from './install.js';
 import { keepLesson, offlineBox, startOffline } from './offline.js';
 import * as store from './store.js';
 import { carryBox, carryPage, takeFromAddress } from './carry.js';
@@ -58,6 +59,10 @@ function begin(type, plan, more = {}) {
 function next() {
   session.step++;
   session.answered = false;
+  if (session.type === 'lesson') {
+    if (session.step === 1) count('lesson_start', 'lesson', `${LANG} ${session.id}`);
+    if (session.step === Math.round(session.steps.length / 2)) count('lesson_half', 'lesson', `${LANG} ${session.id}`);
+  }
   if (session.step < session.steps.length) return draw();
   const s = session;
   session = null;
@@ -77,6 +82,7 @@ function answer(word, ok, got, options = []) {
     s.asked++;
     if (!ok && got) {
       const pairs = mixUps(word, got);
+      if (pairs.length === 1) (s.mixed ??= []).push(pairs[0]);
       pairs.forEach((p) => store.noteMixUp(p, pairs.length > 1 ? 1 : 2));
     }
     if (ok) for (const o of options) if (mixUps(word, o).length === 1) store.noteMixUp(mixUps(word, o)[0], -1);
@@ -121,11 +127,16 @@ const onward = (id, main) => {
     : h('a', { className: `button${main}`, href: to('signs') }, T.signs.title);
 };
 
+/** Which sounds were taken for each other, to see what the lessons should explain better. */
+const countMixUps = ({ mixed = [] }) => [...new Set(mixed)].slice(0, 5).forEach((pair) => count('mix_up', 'mix_up', `${LANG} ${pair}`));
+
 function lessonDone(result) {
   const { id, percent, missed, wrong } = result, l = LESSONS[id - 1], shaky = percent < ENOUGH;
   recordAnswers(result);
   store.finishLesson(id, percent);
-  count('lesson_complete', { language: LANG, lesson: id, percent });
+  count('lesson_complete', 'lesson', `${LANG} ${id}`, { percent });
+  if (shaky) count('lesson_shaky', 'lesson', `${LANG} ${id}`, { percent });
+  countMixUps(result);
   const again = wrong.length > 0 && h('button', { className: shaky ? 'primary' : '', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length));
   const on = onward(id, shaky || !LESSONS[id] ? '' : ' primary');
   show(
@@ -183,7 +194,8 @@ function checkDone(result) {
   const { percent, missed, wrong, id } = result;
   recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });
   const lessons = LESSONS.filter((l) => missed.some((w) => WORDS[w].lesson === l.id));
-  count('check_complete', { language: LANG, percent });
+  count('check_complete', 'check', LANG, { percent });
+  countMixUps(result);
   show(
     h('h1', {}, T.lesson.result(percent)),
     missed.length ? h('p', {}, T.lesson.another, ko(missed.join(', ')), T.stop) : h('p', {}, T.check.perfect),
@@ -197,6 +209,7 @@ function checkDone(result) {
 
 function reviewDone(result) {
   recordAnswers(result);
+  count('review_complete', 'review', LANG, { percent: result.percent });
   const due = dueNow();
   show(
     h('h1', {}, T.review.result(result.percent)),
@@ -242,6 +255,7 @@ function lessonsPage() {
     })),
     h('p', {}, h('a', { href: to('chart') }, T.letters.chart), h('br'), h('a', { href: to('write') }, T.letters.sheets), h('br'), h('a', { href: to('name') }, T.name.title)),
     carryBox(),
+    installBox(),
     offlineBox(),
     h('footer', {},
       h('p', {}, T.lessons.scope),
@@ -304,6 +318,7 @@ function practice() {
 }
 
 function practiceDone(result) {
+  count('practice_complete', 'practice', `${LANG} ${result.choice.kind}`);
   Object.assign(choice, result.choice); // the page may have been reloaded since
   // Words from lessons not yet taken stay out of the review pile.
   recordAnswers({ ...result, seen: result.seen.filter((w) => store.scoreOf(WORDS[w].lesson) != null) });

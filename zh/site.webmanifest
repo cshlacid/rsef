@@ -3,9 +3,10 @@
   "short_name": "rsef",
   "description": "学会读、听、写韩文字母。",
   "lang": "zh-Hans",
+  "id": "/zh/",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#eef2f0",
   "theme_color": "#0b5d52",
   "icons": [
@@ -20,6 +21,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "../images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
