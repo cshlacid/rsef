@@ -45,11 +45,21 @@
     return next && !find.test(next.text) && find.test(`${row.text} ${next.text}`);
   });
 
+  /** The caption at this place, with the next line if the phrase runs into it, cut to whole words near the expression. */
+  const around = (rows, row, find, most = 20) => {
+    const text = find.test(row.text) ? row.text : `${row.text} ${rows[rows.indexOf(row) + 1]?.text ?? ''}`.trim();
+    const hit = find.exec(text);
+    if (!hit) return text;
+    const from = hit.index <= most ? 0 : text.indexOf(' ', hit.index - most) + 1, end = hit.index + hit[0].length + most;
+    const to = end >= text.length ? text.length : text.lastIndexOf(' ', end);
+    return text.slice(from > hit.index ? hit.index : from, Math.max(to, hit.index + hit[0].length)).trim();
+  };
+
   /** Where to listen for each expression in one video: at most three places, the shortest lines, as beginners need them.
-      Only the time and the expression's name come out, never the caption. */
+      Of the captions only the words around the expression come out. */
   const spots = (rows, most = 3) => EXPRESSIONS.flatMap(({ name, find }) => search(rows, find)
     .sort((a, b) => a.text.length - b.text.length || a.time - b.time).slice(0, most)
-    .map(({ time }) => ({ time, use: name }))).sort((a, b) => a.time - b.time);
+    .map(row => ({ time: row.time, use: name, text: around(rows, row, find) }))).sort((a, b) => a.time - b.time);
 
   const videoId = address => {
     const url = new URL(address);
@@ -66,5 +76,5 @@
             : end - start > 10 ? '구간이 10초보다 깁니다. 배울 표현이 든 부분만 남겨 주세요.'
               : !/[가-힣]/.test(say) ? '들리는 문장을 적어 주세요.' : null;
 
-  globalThis.rsefClips = { EXPRESSIONS, typed, seconds, stamp, search, spots, videoId, problem };
+  globalThis.rsefClips = { EXPRESSIONS, typed, seconds, stamp, search, around, spots, videoId, problem };
 })();

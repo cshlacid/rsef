@@ -914,10 +914,14 @@ test('the clip marker finds the expressions as captions write them', () => {
   assert.ok(typed('a.b(').test('A. b('));
 });
 
-test('while someone watches, the clip marker notes places and never the captions', () => {
+test('while someone watches, the clip marker notes places with only the words around the expression', () => {
   const { spots } = globalThis.rsefClips;
   const rows = ['정말 맛있는 커피 한 잔 주세요', '커피 주세요', '물 주세요', '여기 앉아 주세요 여러분', '안녕하세요'].map((text, i) => ({ time: i * 4, text }));
-  assert.deepEqual(spots(rows), [{ time: 4, use: '~ 주세요' }, { time: 8, use: '~ 주세요' }, { time: 12, use: '~ 주세요' }, { time: 16, use: '안녕하세요' }]);
+  assert.deepEqual(spots(rows).map(({ time, use, text }) => [time, use, text]),
+    [[4, '~ 주세요', '커피 주세요'], [8, '~ 주세요', '물 주세요'], [12, '~ 주세요', '여기 앉아 주세요 여러분'], [16, '안녕하세요', '안녕하세요']]);
+  assert.equal(spots([{ time: 1, text: '이거 얼마' }, { time: 3, text: '예요 네' }]).find(({ use }) => use === '얼마예요?').text, '이거 얼마예요 네'.replace('얼마예', '얼마 예'));
+  const long = `${'가나다 라마바 '.repeat(20)}물 좀 주세요 ${'사아자 차카타 '.repeat(20)}`.trim(), [{ text }] = spots([{ time: 0, text: long }]);
+  assert.ok(text.includes('물 좀 주세요') && text.length <= 50 && ` ${long} `.includes(` ${text} `), text);
 });
 
 test('the clip marker reads addresses and times, and keeps unfinished clips out', () => {

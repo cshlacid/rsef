@@ -1,8 +1,8 @@
 // The panel on a YouTube page. It reads the captions only from the transcript that YouTube itself shows for the open
-// video, when the person asks or while they watch with the switch on, and forgets them. Kept are the places (video, time and
-// expression) and what the person marks and types.
+// video, when the person asks or while they watch with the switch on, and forgets them. Kept are the places (video, time,
+// expression and the few words around it) and what the person marks and types.
 (() => {
-  const { EXPRESSIONS, typed, seconds, stamp, search, spots, videoId, problem } = globalThis.rsefClips;
+  const { EXPRESSIONS, typed, seconds, stamp, search, around, spots, videoId, problem } = globalThis.rsefClips;
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const el = (tag, props = {}, ...inside) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -81,14 +81,14 @@
   }, 1000);
   async function noteSpots(id) {
     const { scanned = {} } = await chrome.storage.local.get('scanned');
-    if (scanned[id]) return;
+    if (scanned[id] === 2) return; // 1: noted before the words were kept, so once more
     const wasOpen = shownRows().length > 0, read = await readTranscript();
     if (!wasOpen) document.querySelector('ytd-engagement-panel-section-list-renderer[target-id*="transcript"][visibility$="EXPANDED"] #visibility-button button')?.click();
     if (videoId(location.href) !== id || !read.some(row => /[가-힣]/.test(row.text))) return;
     const page = await about(id), places = page.embeds === false ? [] : spots(read);
     const kept = await chrome.storage.local.get(['spots', 'scanned']); // another tab may have added some
-    await chrome.storage.local.set({ scanned: { ...kept.scanned, [id]: 1 },
-      spots: [...kept.spots ?? [], ...places.map(place => ({ id, title: page.title, channel: page.channel, ...place }))] });
+    await chrome.storage.local.set({ scanned: { ...kept.scanned, [id]: 2 },
+      spots: [...(kept.spots ?? []).filter(spot => spot.id !== id), ...places.map(place => ({ id, title: page.title, channel: page.channel, ...place }))] });
     spotNote.textContent = page.embeds === false ? '이 영상은 다른 사이트에서 재생할 수 없어 건너뛰었습니다.' : `이 영상에서 ${places.length}곳을 적어 두었습니다.`;
   }
   const spotCount = el('h2'), spotNote = el('p', { className: 'muted' }), spotList = el('ul', { className: 'hits' });
@@ -108,11 +108,12 @@
     which.hidden = !names.length;
     const here = videoId(location.href);
     spotList.replaceChildren(...spotted.filter(spot => spot.use === which.value).map(spot => {
-      const label = `${stamp(spot.time).replace(/\.0$/, '')} ${spot.title}`;
+      const label = `${stamp(spot.time).replace(/\.0$/, '')} ${spot.text ?? spot.title}`;
       const drop = button('빼기', () => change(other => !(other.id === spot.id && other.time === spot.time && other.use === spot.use)));
       drop.setAttribute('aria-label', `${label} 빼기`);
-      const go = spot.id === here ? button(label, () => { use.value = spot.use; stopAt = null; video().currentTime = spot.time; video().play(); })
+      const go = spot.id === here ? button(label, () => goTo(spot.time, spot.use, spot.text))
         : el('a', { href: `https://www.youtube.com/watch?v=${spot.id}&t=${spot.time}s`, textContent: label });
+      go.title = spot.title;
       return el('li', { className: 'clip' }, go, drop);
     }));
   }
@@ -133,11 +134,7 @@
     if (!find) return found.textContent = chips.childElementCount ? `자막 ${rows.length}줄. 표현을 누르면 나오는 곳을 보여 줍니다.` : '배울 표현이 이 자막에는 없습니다.';
     const lines = search(rows, find);
     found.textContent = `${name}: ${lines.length}곳. 누르면 그 순간으로 갑니다.`;
-    hits.replaceChildren(...lines.map(line => el('li', {}, button(`${stamp(line.time).replace(/\.0$/, '')} ${line.text}`, () => {
-      stopAt = null;
-      video().currentTime = line.time;
-      video().play();
-    }))));
+    hits.replaceChildren(...lines.map(line => el('li', {}, button(`${stamp(line.time).replace(/\.0$/, '')} ${line.text}`, () => goTo(line.time, name, around(rows, line, find))))));
   }
 
   // 2. mark
@@ -166,6 +163,16 @@
       return b;
     }));
 
+  /** Plays from a place that was found, and fills in what the caption says there for the person to check by ear. */
+  function goTo(time, name, words = '') {
+    if (EXPRESSIONS.some(expression => expression.name === name)) use.value = name;
+    setMark('start'); setMark('end'); // they belonged to another place
+    say.value = words;
+    note.textContent = words ? '자막에서 가져온 문장입니다. 듣고 다르면 고쳐 주세요.' : '';
+    stopAt = null;
+    video().currentTime = time;
+    video().play();
+  }
   function hear(clip) {
     if (clip.start == null || clip.end == null) return note.textContent = '시작과 끝을 먼저 눌러 주세요.';
     if (ad()) return note.textContent = '광고가 끝난 뒤에 눌러 주세요.';
