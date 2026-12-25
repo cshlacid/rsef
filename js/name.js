@@ -11,6 +11,14 @@ const byWord = (one) => (text) => {
   const parts = text.trim().split(/[\s　]+/).filter(Boolean).map((part) => [part, one(part)]);
   return { hangul: parts.map(([, r]) => r).filter(Boolean).map((r) => [r].flat()), missing: parts.filter(([, r]) => !r).map(([part]) => part) };
 };
+/** Chinese names. Characters are looked up in a list of their own for each edition. */
+const fromCharacters = async (list) => {
+  const readings = readingsFrom((await list).READINGS);
+  return (text) => {
+    const r = chinese(text, readings);
+    return r ? { hangul: [[r.text]], missing: [], reading: r.reading } : { hangul: [], missing: [text.trim()] };
+  };
+};
 const ready = {
   en: async () => {
     const lists = await import('./names.en.js');
@@ -24,13 +32,8 @@ const ready = {
     return parts.length && parts.every(Boolean) ? parts.join('') : null;
   }),
   ja: async () => byWord(japanese),
-  zh: async () => {
-    const readings = readingsFrom((await import('./pinyin.js')).READINGS);
-    return (text) => {
-      const r = chinese(text, readings);
-      return r ? { hangul: [[r.text]], missing: [], reading: r.reading } : { hangul: [], missing: [text.trim()] };
-    };
-  },
+  zh: () => fromCharacters(import('./pinyin.js')),
+  tw: () => fromCharacters(import('./pinyin.tw.js')),
 }[LANG];
 
 /** The lesson after which every letter in this has been taught. ㅒ has no lesson of its own and is shown next to ㅖ. */

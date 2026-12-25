@@ -7,11 +7,12 @@
 // Someone arriving at rsef.net/ gets the language they used last or, on a first visit, the one their browser prefers.
 // Links to a certain page, and moves within the site (the language menu), are left alone.
 (() => {
-  const editions = ['en', 'es', 'ja', 'zh'];
+  const editions = ['en', 'es', 'ja', 'zh', 'tw'];
+  const editionFor = (l) => (/^zh.*-(hant|tw|hk|mo)\b/.test(l) && !/hans/.test(l) ? 'tw' : l.split('-')[0]); // zh-TW, zh-Hant-HK
   if (!['', '#lessons'].includes(location.hash) || document.referrer.startsWith(location.origin + '/')) return;
   let lang;
   try { lang = localStorage.getItem('rsef.language') || (localStorage.getItem('hangul-first.en.v1') && 'en'); } catch {}
-  if (!editions.includes(lang)) lang = navigator.languages.map((l) => l.toLowerCase().split('-')[0]).find((l) => editions.includes(l));
+  if (!editions.includes(lang)) lang = navigator.languages.map((l) => editionFor(l.toLowerCase())).find((l) => editions.includes(l));
   if (!lang || lang === 'en') return;
   try { if (document.referrer) sessionStorage.setItem('rsef.from', document.referrer); } catch {} // for the visit statistics
   window.leaving = true; // js/course.js then stops this page from starting
@@ -24,7 +25,8 @@
 <link rel="alternate" hreflang="en" href="https://rsef.net/">
 <link rel="alternate" hreflang="es" href="https://rsef.net/es/">
 <link rel="alternate" hreflang="ja" href="https://rsef.net/ja/">
-<link rel="alternate" hreflang="zh" href="https://rsef.net/zh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://rsef.net/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://rsef.net/tw/">
 <link rel="alternate" hreflang="x-default" href="https://rsef.net/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rsef">
@@ -90,7 +92,7 @@
 <body>
 <header><a id="brand" href="./" aria-label="rsef, home"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
 <nav id="menu" aria-label="Main"><a href="./" aria-current="true">Lessons</a><a href="how/">How it works</a><a href="letters/">Letters</a><a href="practice/">Practice</a><a href="signs/">Signs</a></nav>
-<details id="languages"><summary aria-label="Languages: English"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>English</summary><div><a href="./" lang="en" hreflang="en" aria-current="true">English</a><a href="es/" lang="es" hreflang="es">Español</a><a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="zh/" lang="zh" hreflang="zh">简体中文</a></div></details></header>
+<details id="languages"><summary aria-label="Languages: English"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>English</summary><div><a href="./" lang="en" hreflang="en" aria-current="true">English</a><a href="es/" lang="es" hreflang="es">Español</a><a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="tw/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div></details></header>
 <main id="app" tabindex="-1"><!-- from here: written by npm run pages -->
 <script>
 // Only a newcomer to the start page sees this first look. For anyone else another page is about to appear here.

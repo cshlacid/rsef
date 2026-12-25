@@ -3,7 +3,7 @@
 import { LANG } from './course.js';
 
 /** Where each edition lives, seen from js/. */
-const HOMES = { en: '../', es: '../es/', ja: '../ja/', zh: '../zh/' };
+const HOMES = { en: '../', es: '../es/', ja: '../ja/', zh: '../zh/', tw: '../tw/' };
 export const editionUrl = (lang) => new URL(HOMES[lang], import.meta.url).href;
 
 /** What belongs to one visitor has no file. It stays behind the # of the start page. */

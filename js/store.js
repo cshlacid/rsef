@@ -6,7 +6,7 @@ const DAY = 86400000;
 const GAPS = [0, 1, 3, 7, 16, 35]; // days until a word returns, by box
 
 /** Until 2026-12-24 the combined vowels were one lesson, with this number. Now they are two. */
-const SPLIT = { en: 12, es: 14, ja: 10, zh: 10 };
+const SPLIT = { en: 12, es: 14, ja: 10, zh: 10, tw: 10 };
 
 /** Progress saved before then: later lessons move up by one, and whoever did the old lesson has done both halves. */
 export function renumber(s, at) {

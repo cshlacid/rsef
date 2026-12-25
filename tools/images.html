@@ -6,6 +6,7 @@
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 100vw; height: 100vh; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #14211e; }
   body:lang(zh) { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  body:lang(zh-Hant) { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
   body:lang(ja) { font-family: "Yu Gothic UI", "Hiragino Sans", "Meiryo", sans-serif; }
   svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -31,8 +32,9 @@
     es: ['Aprende a leer hangul', 'Lecciones cortas en español, con voces coreanas reales'],
     ja: ['ハングルを読もう', '日本語話者のための短いレッスン。声は韓国語話者の録音'],
     zh: ['学会读韩文字母', '为中文母语者准备的短课程，韩语母语者真人录音'],
+    tw: ['學會讀韓文字母', '用注音和台語記發音，韓語母語者真人錄音'],
   }[lang];
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang === 'tw' ? 'zh-Hant' : lang;
   document.body.className = kind === 'icon-maskable' ? 'icon icon-maskable' : kind;
   document.body.innerHTML = kind.startsWith('icon')
     ? [...'ㄱㄴㄷㄹ'].map(letter).join('')

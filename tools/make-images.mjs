@@ -23,11 +23,13 @@ for (const [name, kind, width, height, scale] of [
   ['share-es', 'share-es', 1200, 630, 1],
   ['share-ja', 'share-ja', 1200, 630, 1],
   ['share-zh', 'share-zh', 1200, 630, 1],
+  ['share-tw', 'share-tw', 1200, 630, 1],
   ['icon-512', 'icon', 512, 512, 1],
   ['icon-maskable-512', 'icon-maskable', 512, 512, 1],
   ['icon-192', 'icon', 512, 512, 192 / 512],
   ['icon-180', 'icon', 512, 512, 180 / 512],
 ]) {
+  if (process.argv[2] && process.argv[2] !== name) continue; // npm run make-images share-tw
   const file = path.join(out, `${name}.png`);
   execFileSync(browser, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', `--force-device-scale-factor=${scale}`, '--no-first-run', `--user-data-dir=${profile}`,

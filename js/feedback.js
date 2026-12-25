@@ -1,4 +1,4 @@
-// Asking learners what they think. The answers go to a Google form, one per language edition.
+// Asking learners what they think. The answers go to a Google form, one per language (Chinese readers of both editions share one).
 import { LANG, LESSONS, T } from './course.js';
 import { h } from './ui.js';
 import { finished } from './store.js';
@@ -9,6 +9,7 @@ export const FORMS = {
   es: '1FAIpQLSc3VOBPgega792J5nfrnKfKmkGYs6rd0r4kHlpCqihYjiHLnA',
   ja: '1FAIpQLSf166sZaUXVZEd_8KJvOzJ8Yg0_rDi_d5YCU2q_xZogr_mz_g',
   zh: '1FAIpQLSctHbvM054N68gTwUarZLQ8hv3vDSZgZBceK22P9fUXo4uF5g',
+  tw: '1FAIpQLSctHbvM054N68gTwUarZLQ8hv3vDSZgZBceK22P9fUXo4uF5g',
 };
 const LESSONS_FIELD = 'entry.376819119'; // "Lessons you have finished"; the forms are copies, so they share it
 const KEY = 'rsef.feedback'; // set once the card has been shown

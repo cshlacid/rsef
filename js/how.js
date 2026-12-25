@@ -1,6 +1,6 @@
 // "How it works": the principles behind Hangul, each with something to try.
 import { to } from './address.js';
-import { LESSONS, WORDS, MOUTH, FAMILIES, VOWEL_ROWS, GUESSES, LAB, LANG, T } from './course.js';
+import { LESSONS, WORDS, MOUTH, FAMILIES, VOWEL_ROWS, GUESSES, LAB, T } from './course.js';
 import { join } from './hangul.js';
 import { h, ko, show, listenButtons, mark } from './ui.js';
 
@@ -37,7 +37,7 @@ export function blockLab() {
   const keyRow = (label, slot, values) => h('div', { className: 'lab-row', role: 'group', 'aria-label': label },
     h('span', { className: 'muted' }, label),
     h('div', { className: 'keys' }, values.map((value) => {
-      const el = h('button', { lang: value ? 'ko' : LANG, className: value ? '' : 'none', onclick: () => {
+      const el = h('button', { lang: value ? 'ko' : document.documentElement.lang, className: value ? '' : 'none', onclick: () => {
         now[slot] = value;
         draw();
       } }, value || T.lab.none);

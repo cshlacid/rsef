@@ -1,6 +1,6 @@
 // The letter chart, and the card that opens when a letter is tapped.
 import { to } from './address.js';
-import { LESSONS, LETTERS, BOTTOM, WORDS, CHART, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, DOUBLE_BOTTOMS, wordsWith, LANG, T } from './course.js';
+import { LESSONS, LETTERS, BOTTOM, WORDS, CHART, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, DOUBLE_BOTTOMS, wordsWith, T } from './course.js';
 import { play } from './audio.js';
 import { strokeOrder } from './strokes.js';
 import { NAMED, nameOf } from './typing.js';
@@ -64,7 +64,7 @@ export function letterRows(rows, heading = 'h3') {
 const soundGroup = ({ say, note, words }) => h('li', {},
   h('p', {}, h('b', {}, say), note && ' ' + note),
   Object.entries(words).map(([j, list]) => h('div', { className: 'by-letter' },
-    h('div', { className: 'group-letters', lang: /[ㄱ-ㅣ]/.test(j) ? 'ko' : LANG }, j),
+    h('div', { className: 'group-letters', lang: /[ㄱ-ㅣ]/.test(j) ? 'ko' : document.documentElement.lang }, j),
     h('div', {}, wordButtons(list)))));
 
 export function lettersPage() {

@@ -74,7 +74,7 @@ const history = { replaceState: (_, __, to) => { location.href = new URL(to, loc
 Object.assign(globalThis, {
   location, history,
   document: {
-    documentElement: { lang }, title: '',
+    documentElement: { lang: lang === 'tw' ? 'zh-Hant' : lang }, title: '',
     createElement: (tag) => new Node(tag),
     getElementById: (id) => others[id] ?? null,
     addEventListener() {},

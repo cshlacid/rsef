@@ -31,7 +31,7 @@ export function pack(state, lang) {
 }
 
 /** The packed text inside a link or message, or nothing. */
-export const findPacked = (text) => text.toLowerCase().match(/(?:en|es|ja|zh)1(?:\.[a-z0-9-]*){4}\.[a-z0-9]{5}(?![a-z0-9])/)?.[0] ?? null;
+export const findPacked = (text) => text.toLowerCase().match(/(?:en|es|ja|zh|tw)1(?:\.[a-z0-9-]*){4}\.[a-z0-9]{5}(?![a-z0-9])/)?.[0] ?? null;
 export const langOf = (packed) => packed.slice(0, 2);
 
 /** The progress in a packed text, or null when it is damaged. Words and lessons this course doesn't have are left out. */

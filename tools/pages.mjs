@@ -14,12 +14,13 @@ import { numberAt, STROKES } from '../js/strokes.js';
 import { chinese, english, japanese, readingsFrom, spanish } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
 import { READINGS } from '../js/pinyin.js';
+import { READINGS as TRADITIONAL } from '../js/pinyin.tw.js';
 import { globe } from '../js/languages.js';
 import { nameOf } from '../js/typing.js';
 import { COMMON } from './common-names.mjs';
 
 const root = new URL('../', import.meta.url), SITE = 'https://rsef.net/';
-export const EDITIONS = { en: ['', 'English', 'en'], es: ['es/', 'Español', 'es'], ja: ['ja/', '日本語', 'ja'], zh: ['zh/', '简体中文', 'zh-Hans'] };
+export const EDITIONS = { en: ['', 'English', 'en'], es: ['es/', 'Español', 'es'], ja: ['ja/', '日本語', 'ja'], zh: ['zh/', '简体中文', 'zh-Hans'], tw: ['tw/', '繁體中文', 'zh-Hant'] };
 
 /** Texts found only on the chart, the writing sheets and the page about names. */
 const TEXT = {
@@ -111,10 +112,32 @@ const TEXT = {
     blocks: '字母要拼成方块', blocksText: '韩文把一个音节写成一个方块，不是一个字母接一个字母地排。从左边选辅音，从上边选元音。选ㅇ时，方块直接从元音开始。下面还可以再放辅音（收音），比如한글。',
     next: '字母表适合用来查。想不看表也能读，就从课程开始：每次只学几个字母，而且总是放在真实的单词里。',
   },
+  tw: {
+    name: {
+      title: '你的名字用韓文怎麼寫？中文名字轉韓文', description: '輸入中文名字，馬上看到用韓文怎麼寫，並逐個方塊拆開字母。附台灣常見姓氏和名字的韓文對照表。',
+      list: '台灣常見姓名的韓文寫法', listText: '按照韓國官方的外來語標記法，根據國語讀音書寫。', first: '名字', last: '姓氏',
+      sound: '按讀音來寫', soundText: '韓文不標聲調，所以讀音只有聲調不同的姓，寫法也一樣：王和汪都是왕。ㄓ和ㄐ都寫成ㅈ，ㄔ、ㄘ和ㄑ都寫成ㅊ，因此張是장，江也是장。一個漢字有時要寫成兩三個方塊：蕭是샤오，劉卻只有一個：류。',
+      learn: '不只是認出來，而是讀出來', learnText: '你的名字只用到40個字母中的幾個。課程每次只教幾個字母，都放在有韓國人錄音的真實單字裡。',
+    },
+    write: {
+      title: '韓文40音書寫練習紙（附筆順，可免費列印）', h1: '書寫練習紙',
+      description: '免費列印的韓文字母手寫練習紙：全部字母的筆順編號、描寫格和真實的韓語單字。每課一頁。',
+      intro: '每課一頁。先按編號看筆順，再描灰色的字，然後寫滿空格。每寫一次，都把讀音念出來。',
+      last: '最後兩格，把左邊遮住，憑記憶寫。',
+      why: '為什麼要用手寫？', whyText: '一項研究讓42名成年人學習阿拉伯字母。用紙筆書寫的人，比用鍵盤打字或看影片的人學得更快，讀寫沒見過的單字也更好。據我們所知，還沒有人用韓文字母做過同樣的研究。', source: '了解這項研究（英文）',
+      all: '全部列印', one: '列印', from: '書寫練習紙（每課一頁）',
+    },
+    title: '韓文40音 – 字母表、注音對照和錄音', h1: '韓文40音字母表',
+    description: '一頁看完韓文40音：每個字母的名稱、用注音說明的發音，以及韓語母語者念的單字錄音。附子音和母音組合表，可免費列印。',
+    intro: '全部40個韓文字母的名稱和發音。點單字，聽韓語母語者的錄音。',
+    print: '列印字母表', learn: '跟著課程一步步學', letter: '字母', sound: '發音', word: '單字', hear: '聽',
+    blocks: '字母要拼成方塊', blocksText: '韓文把一個音節寫成一個方塊，不是一個字母接一個字母地排。從左邊選子音，從上邊選母音。選ㅇ時，方塊直接從母音開始。下面還可以再放子音（收尾音），例如한글。',
+    next: '字母表適合用來查。想不看表也能讀，就從課程開始：每次只學幾個字母，而且總是放在真實的單字裡。',
+  },
 };
 
 /** The name of the menu, as in each index.html. */
-const MENU = { en: 'Main', es: 'Principal', ja: 'メインメニュー', zh: '主菜单' };
+const MENU = { en: 'Main', es: 'Principal', ja: 'メインメニュー', zh: '主菜单', tw: '主選單' };
 
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 /** Korean inside a sentence gets its own language mark, for the right font and for screen readers. */
@@ -133,13 +156,14 @@ export function modulesOf(entry, lang, seen = new Set()) {
   if (entry === 'course.js') for (const file of [`lessons.${lang}.js`, `text.${lang}.js`]) modulesOf(file, lang, seen);
   return seen;
 }
-const NOSCRIPT = { en: 'This course needs JavaScript.', es: 'Este curso necesita JavaScript.', ja: 'このサイトを使うにはJavaScriptを有効にしてください。', zh: '请启用 JavaScript 后使用本网站。' };
+const NOSCRIPT = { en: 'This course needs JavaScript.', es: 'Este curso necesita JavaScript.', ja: 'このサイトを使うにはJavaScriptを有効にしてください。', zh: '请启用 JavaScript 后使用本网站。', tw: '請啟用 JavaScript 後使用本網站。' };
 /** Shown when the code can't be loaded or the browser is too old for it. The page that starts takes it away. */
 const STUCK = {
   en: 'This page didn’t start. <a href="">Load it again</a>. If that doesn’t help, update your browser.',
   es: 'Esta página no ha arrancado. <a href="">Cárgala otra vez</a>. Si no funciona, actualiza el navegador.',
   ja: 'ページを開始できませんでした。<a href="">もう一度読み込む</a>か、だめならブラウザーを更新してください。',
   zh: '页面没能启动。请<a href="">重新加载</a>；如果还不行，请更新浏览器。',
+  tw: '頁面沒能啟動。請<a href="">重新載入</a>；如果還是不行，請更新瀏覽器。',
 };
 const WATCH = `<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>`;
 
@@ -149,14 +173,14 @@ const preload = (files, up) => [...files].map((f) => `<link rel="modulepreload" 
 /** The header. `home` is the way to the start page and `other(path)` the way to the same page of another edition. */
 const header = (lang, T, home, here, other) => `<header><a id="brand" href="${home || './'}" aria-label="${esc(T.home)}">${[...'rsef'].map((k, i) => `<span class="flip" aria-hidden="true" style="--i: ${i}"><span class="front">${k}</span><span class="back" lang="ko">${'ㄱㄴㄷㄹ'[i]}</span></span>`).join('')}</a>
 <nav id="menu" aria-label="${MENU[lang]}">${Object.entries(T.menu).map(([entry, label]) => `<a href="${entry === 'lessons' ? home || './' : `${home}${entry}/`}"${entry === here ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('')}</nav>
-<details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}"><span class="globe">${globe}</span>${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name]]) => `<a href="${other(path)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>`;
+<details id="languages"><summary aria-label="${esc(`${T.languages}: ${EDITIONS[lang][1]}`)}"><span class="globe">${globe}</span>${EDITIONS[lang][1]}</summary><div>${Object.entries(EDITIONS).map(([l, [path, name, tag]]) => `<a href="${other(path)}" lang="${tag}" hreflang="${tag}"${l === lang ? ' aria-current="true"' : ''}>${name}</a>`).join('')}</div></details></header>`;
 
 /** What a page of its own needs, compared with a page of the site itself. */
 const OWN = {
   script: 'paper.js', css: ['style.css'],
   open: (page) => `<main id="app" class="${page}" data-page="${page}">`,
   close: (T) => `<footer><p>rsef.net · <a href="../credits/">${esc(T.lessons.sources)}</a></p></footer>\n`,
-  files: (page, lang) => (page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : [])]) : modulesOf('paper.js', lang)),
+  files: (page, lang) => (page === 'name' ? new Set([...modulesOf('paper.js', lang), ...modulesOf('name.js', lang), ...(lang === 'en' ? ['names.en.js'] : lang === 'zh' ? ['pinyin.js'] : lang === 'tw' ? ['pinyin.tw.js'] : [])]) : modulesOf('paper.js', lang)),
 };
 const SITES = {
   script: 'app.js', css: ['fonts.css', 'style.css'],
@@ -177,7 +201,7 @@ function frame(lang, T, page, { title, description }, main, here = 'letters', ki
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url(lang)}">
-${twins ? `${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).join('\n')}
+${twins ? `${Object.keys(EDITIONS).map((l) => `<link rel="alternate" hreflang="${EDITIONS[l][2]}" href="${url(l)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${url('en')}">
 ` : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="rsef">
@@ -294,7 +318,13 @@ ${course.LESSONS.map(sheet).join('\n')}
 }
 
 // ---------- names ----------
-const readings = readingsFrom(READINGS);
+const byCharacter = (list) => {
+  const readings = readingsFrom(list);
+  return (x) => {
+    const r = chinese(x, readings);
+    return [`${x} <span class="muted" lang="zh-Latn">${r.reading}</span>`, [r.text]];
+  };
+};
 /** A name as it is shown and its spellings in Hangul. */
 export const spellingsOf = {
   en: (x) => [esc(x), english(x, ENGLISH)],
@@ -303,10 +333,8 @@ export const spellingsOf = {
     const [kanji, kana] = x.split(':');
     return [kana ? `<ruby>${kanji}<rp>（</rp><rt>${kana}</rt><rp>）</rp></ruby>` : x, [japanese(kana ?? x)]];
   },
-  zh: (x) => {
-    const r = chinese(x, readings);
-    return [`${x} <span class="muted" lang="zh-Latn">${r.reading}</span>`, [r.text]];
-  },
+  zh: byCharacter(READINGS),
+  tw: byCharacter(TRADITIONAL),
 };
 const nameList = (lang, names) => `<ul class="name-list">
 ${names.map((x) => { const [shown, hangul] = spellingsOf[lang](x); return `<li><span>${shown}</span> <span lang="ko">${hangul.join(', ')}</span></li>`; }).join('\n')}
@@ -315,7 +343,7 @@ ${names.map((x) => { const [shown, hangul] = spellingsOf[lang](x); return `<li><
 function names(lang, course, T) {
   const my = TEXT[lang].name, [first, last] = COMMON[lang];
   const lists = [[my.first, first], [my.last, last]];
-  if (lang === 'ja' || lang === 'zh') lists.reverse(); // the surname comes first there
+  if (['ja', 'zh', 'tw'].includes(lang)) lists.reverse(); // the surname comes first there
   return frame(lang, T, 'name', my, `<h1>${text(T.name.title)}</h1>
 <p>${text(T.name.intro)}</p>
 <noscript><style>#ask { display: none; }</style></noscript>
@@ -375,7 +403,7 @@ const run = promisify(execFile);
 
 async function sitePages(lang, course, T) {
   const { stdout } = await run(process.execPath, [fileURLToPath(new URL('render.mjs', import.meta.url)), lang], { maxBuffer: 1e8 });
-  const [dir] = EDITIONS[lang], up = dir ? '../../' : '../', stop = lang === 'ja' || lang === 'zh' ? '。' : '. ';
+  const [dir] = EDITIONS[lang], up = dir ? '../../' : '../', stop = ['ja', 'zh', 'tw'].includes(lang) ? '。' : '. ';
   return Object.entries(JSON.parse(stdout)).map(([page, { title, html }]) => {
     const l = course.LESSONS.find((x) => `lesson-${x.id}` === page);
     const about = l ? [l.title, l.tip] : [title.split(' – ')[0], plain(html.match(/<p>(.*?)<\/p>/)[1])];

@@ -15,6 +15,7 @@ import { recordedIn } from '../js/lines.js';
 import { chinese, english, japanese, listFrom, readingsFrom, spanish } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
 import { READINGS } from '../js/pinyin.js';
+import { READINGS as TRADITIONAL } from '../js/pinyin.tw.js';
 import { lessonFor } from '../js/name.js';
 import { STROKES } from '../js/strokes.js';
 import { FACES, faceBlocks } from '../js/faces.js';
@@ -24,7 +25,7 @@ import { FORMS, formLink } from '../js/feedback.js';
 import { speakers, sourcePage } from '../js/credits.js';
 
 const COURSES = {};
-for (const lang of ['en', 'es', 'ja', 'zh'])
+for (const lang of ['en', 'es', 'ja', 'zh', 'tw'])
   COURSES[lang] = {
     ...(await import(`../js/lessons.${lang}.js`)), ...(await import(`../js/words.${lang}.js`)), ...(await import(`../js/text.${lang}.js`)),
   };
@@ -96,9 +97,9 @@ test('mix-ups name the sounds, wherever they are in the word', () => {
   assert.deepEqual(mixUps('고기', '고'), []);
 });
 
-test('every edition has its own feedback form, with the finished lessons filled in', () => {
+test('every language has its own feedback form, with the finished lessons filled in', () => {
   assert.deepEqual(Object.keys(FORMS).sort(), Object.keys(COURSES).sort());
-  assert.equal(new Set(Object.values(FORMS)).size, Object.keys(COURSES).length);
+  assert.equal(new Set(Object.values(FORMS)).size, Object.keys(COURSES).length - 1); // both Chinese editions share one
   const url = new URL(formLink('ja', [1, 2, 5], 16));
   assert.equal(url.pathname, `/forms/d/e/${FORMS.ja}/viewform`);
   assert.ok([...url.searchParams.values()].includes('1, 2, 5 / 16'));
@@ -172,11 +173,12 @@ test('progress from two devices is combined without losing any', () => {
 });
 
 // Mostly the examples in the official rules (외래어 표기법), then well-known names.
-const readings = readingsFrom(READINGS);
+const readings = readingsFrom(READINGS), traditional = readingsFrom(TRADITIONAL);
 for (const [lang, write, examples] of [
   ['es', spanish, `biz 비스, blandon 블란돈, braceo 브라세오, colcren 콜크렌, Cecilia 세실리아, coccion 콕시온, bistec 비스텍, dictado 딕타도, chicharra 치차라, felicidad 펠리시다드, fuga 푸가, fran 프란, ganga 강가, geologia 헤올로히아, yungla 융글라, hipo 이포, quehacer 케아세르, jueves 후에베스, reloj 렐로, kapok 카포크, lacrar 라크라르, Lulio 룰리오, ocal 오칼, llama 야마, lluvia 유비아, membrete 멤브레테, noche 노체, flan 플란, ñoñez 뇨녜스, mañana 마냐나, pepsina 펩시나, plantón 플란톤, quisquilla 키스키야, rascador 라스카도르, sastreria 사스트레리아, tetraetro 테트라에트로, viudedad 비우데다드, xenón 세논, laxante 락산테, yuxta 육스타, zagal 사갈, liquidez 리키데스, walkirias 왈키리아스, guerra 게라, queso 케소, Guipuzcoa 기푸스코아, antiguo 안티구오, Quórum 쿠오룸, Nicaragua 니카라과, Quarai 콰라이, carrera 카레라, carretera 카레테라, accion 악시온, cifra 시프라, georgico 헤오르히코, giganta 히간타, coquito 코키토, gato 가토, xilofono 실로포노, blanco 블랑코, José 호세, Juan 후안, Javier 하비에르, Francisco 프란시스코, Guillermo 기예르모, Miguel 미겔, Ángel 앙헬, Víctor 빅토르, Héctor 엑토르, Raúl 라울, Guadalupe 과달루페, Sofía 소피아, Begoña 베고냐, Íñigo 이니고, Enrique 엔리케, Eloy 엘로이, Sánchez 산체스, Agüero 아구에로, Elizabeth 엘리사베트, Carlos 카를로스, Rodríguez 로드리게스, Barranquilla 바랑키야, Cruz 크루스, Wendy 웬디`],
   ['ja', japanese, `サッポロ 삿포로, トットリ 돗토리, ヨッカイチ 욧카이치, キュウシュウ 규슈, ニイガタ 니가타, トウキョウ 도쿄, オオサカ 오사카, さとう 사토, たろう 다로, いのうえ 이노우에, いしい 이시이, ふじい 후지이, まつうら 마쓰우라, おおうち 오우치, おおおか 오오카, ひろおか 히로오카, やまのうち 야마노우치, かのう 가노, しんいち 신이치, けんた 겐타, じゅん 준, ちひろ 지히로, しょうた 쇼타, りょう 료, きょうこ 교코, つよし 쓰요시, みつき 미쓰키, はっとり 핫토리, ゆうこ 유코, いいだ 이다, けいこ 게이코, たいち 다이치, まちだ 마치다, しずか 시즈카, カンダ 간다, ちゃや 자야, かとう 가토, わたなべ 와타나베, えいいち 에이이치`],
   ['zh', (s) => chinese(s, readings)?.text, `毛泽东 마오쩌둥, 习近平 시진핑, 邓小平 덩샤오핑, 王小明 왕샤오밍, Li Xiaolong 리샤오룽, 张艺谋 장이머우, 巩俐 궁리, 周杰伦 저우제룬, 曾国强 쩡궈창, xi'an 시안, 江泽民 장쩌민, 胡锦涛 후진타오, 温家宝 원자바오, 朱镕基 주룽지, 刘德华 류더화, 陈凯歌 천카이거, 章子怡 장쯔이, 郎朗 랑랑, 吕 뤼, lü 뤼, 徐静蕾 쉬징레이, 薛 쉐, 袁隆平 위안룽핑, 曹雪芹 차오쉐친, 任正非 런정페이, 马云 마윈, 谢霆锋 셰팅펑, 欧阳娜娜 어우양나나, 钱学森 첸쉐썬, 琼 충, 熊 슝, 军 쥔, 娟 쥐안, 日 르, 儿 얼, Wáng Fāng 왕팡, 哈尔滨 하얼빈`],
+  ['tw', (s) => chinese(s, traditional)?.text, `陳家豪 천자하오, 蔡英文 차이잉원, 馬英九 마잉주, 賴清德 라이칭더, 周杰倫 저우제룬, 蔡依林 차이이린, 張惠妹 장후이메이, 鄧麗君 덩리쥔, 林志玲 린즈링, 侯孝賢 허우샤오셴, 楊德昌 양더창, 李安 리안, 曾雅妮 쩡야니, 戴資穎 다이쯔잉, 歐陽娜娜 어우양나나, 臺北 타이베이, 台北 타이베이, 高雄 가오슝, 單 산, 長孫 장쑨, Chen Jiahao 천자하오`],
 ])
   test(`${lang}: names are written by the official rules`, () => {
     for (const pair of examples.split(', ')) {
@@ -208,6 +210,7 @@ for (const [lang, { LESSONS }] of Object.entries(COURSES))
     const all = {
       en: () => [...listFrom(ENGLISH.NAMES).values(), ...ENGLISH.SPANISH.map((n) => english(n, ENGLISH))].flat(), es: () => ['José', 'Ñuño', 'Guadalupe', 'Yolanda', 'Wenceslao', 'Xochitl', 'Llanos'].map(spanish),
       ja: () => ['さとう', 'しょうた', 'きょうへい', 'ゆい', 'りゅう', 'わかな', 'はっとり', 'つばさ'].map(japanese), zh: () => READINGS.match(/[a-zêü]+/g).map((p) => chinese(p, readings)?.text).filter(Boolean),
+      tw: () => [...traditional.values()].map((p) => chinese(p, readings)?.text).filter(Boolean),
     }[lang]();
     for (const x of all) assert.ok(lessonFor(x, LESSONS) <= LESSONS.length, x);
   });
@@ -311,12 +314,12 @@ test('every edition has the same interface texts, of the same kind', () => {
   for (const other of others) assert.deepEqual(shape(other), shape(en));
 });
 
-for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png'], ['ja', 'ja/index.html', /(\d+)の短いレッスン/, 'share-ja.png'], ['zh', 'zh/index.html', /(\d+)节短课程/, 'share-zh.png']])
+for (const [lang, page, count, image] of [['en', 'index.html', /(\d+) short lessons/, 'share.png'], ['es', 'es/index.html', /(\d+) lecciones cortas/, 'share-es.png'], ['ja', 'ja/index.html', /(\d+)の短いレッスン/, 'share-ja.png'], ['zh', 'zh/index.html', /(\d+)节短课程/, 'share-zh.png'], ['tw', 'tw/index.html', /(\d+)節短課程/, 'share-tw.png']])
   test(`${lang}: the page head has the right language and lesson count, and every linked file exists`, () => {
     const at = new URL(`../${page}`, import.meta.url), html = fs.readFileSync(at, 'utf8');
-    assert.ok(html.includes(`<html lang="${lang === 'zh' ? 'zh-Hans' : lang}">`));
+    assert.ok(html.includes(`<html lang="${EDITIONS[lang][2]}">`));
     assert.equal(Number(html.match(count)[1]), COURSES[lang].LESSONS.length);
-    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['ja', 'https://rsef.net/ja/'], ['zh', 'https://rsef.net/zh/'], ['x-default', 'https://rsef.net/']])
+    for (const [l, url] of [['en', 'https://rsef.net/'], ['es', 'https://rsef.net/es/'], ['ja', 'https://rsef.net/ja/'], ['zh-Hans', 'https://rsef.net/zh/'], ['zh-Hant', 'https://rsef.net/tw/'], ['x-default', 'https://rsef.net/']])
       assert.ok(html.includes(`<link rel="alternate" hreflang="${l}" href="${url}">`), l);
     const linked = [...html.matchAll(/(?:href|src|content)="([^"\s]+\.(?:css|js|png|webmanifest))"/g)].map((m) => m[1].replace('https://rsef.net/', page === 'index.html' ? '' : '../'));
     assert.ok(linked.some((f) => f.endsWith(`images/${image}`)));
@@ -392,7 +395,8 @@ test('rsef.net/ opens the language used last, or the one the browser prefers', (
   assert.equal(goes({ prefers: ['es-MX', 'en'] }), 'es/');
   assert.equal(goes({ prefers: ['ca', 'ES-es', 'en'] }), 'es/', 'the first one we have');
   assert.equal(goes({ prefers: ['en-GB', 'ja'] }), null);
-  assert.equal(goes({ prefers: ['zh-TW', 'en'] }), 'zh/');
+  for (const l of ['zh-TW', 'zh-HK', 'zh-Hant', 'zh-Hant-TW', 'zh-MO']) assert.equal(goes({ prefers: [l, 'en'] }), 'tw/', l);
+  for (const l of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans-HK']) assert.equal(goes({ prefers: [l, 'en'] }), 'zh/', l);
   assert.equal(goes({ prefers: ['ko-KR'] }), null, 'no edition: English');
   assert.equal(goes({ prefers: ['ja'], blocked: true }), 'ja/');
   // later visits

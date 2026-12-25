@@ -1,6 +1,6 @@
 # Hangul First
 
-한글을 읽고, 듣고, 쓰게 하는 사이트. 영어판(https://rsef.net/, 레슨 14개), 스페인어판(https://rsef.net/es/, 레슨 16개), 일본어판(https://rsef.net/ja/, 레슨 16개), 중국어 간체판(https://rsef.net/zh/, 레슨 16개)이 있고, 번역이 아니라 모국어에 맞춰 순서와 설명을 따로 짠다. 메뉴에서 레슨, 한글의 원리, 글자표, 자유 연습, 간판 읽기를 자유롭게 오간다. 서버와 빌드 과정이 없는 정적 사이트라 GitHub Pages에 그대로 올릴 수 있다.
+한글을 읽고, 듣고, 쓰게 하는 사이트. 영어판(https://rsef.net/, 레슨 15개), 스페인어판(https://rsef.net/es/, 레슨 17개), 일본어판(https://rsef.net/ja/, 레슨 17개), 중국어 간체판(https://rsef.net/zh/, 레슨 17개), 대만에 맞춘 번체판(https://rsef.net/tw/, 레슨 17개)이 있고, 번역이 아니라 모국어에 맞춰 순서와 설명을 따로 짠다. 메뉴에서 레슨, 한글의 원리, 글자표, 자유 연습, 간판 읽기를 자유롭게 오간다. 서버와 빌드 과정이 없는 정적 사이트라 GitHub Pages에 그대로 올릴 수 있다.
 
 이름 rsef는 한글 자판(두벌식)에서 ㄱㄴㄷㄹ이 되는 네 글쇠다. 주소는 https://rsef.net 이고, 이 도메인은 `CNAME` 파일로 GitHub Pages에 연결한다.
 
@@ -8,9 +8,9 @@
 - 테스트: `npm test`
 
 ## 구조
-- `index.html`(영어), `es/index.html`(스페인어), `ja/index.html`(일본어), `zh/index.html`(중국어). `<html lang>`이 언어를 정하고, `js/course.js`가 그 언어의 레슨과 문구를 불러온다.
+- `index.html`(영어), `es/index.html`(스페인어), `ja/index.html`(일본어), `zh/index.html`(중국어 간체), `tw/index.html`(번체). `<html lang>`이 언어를 정하고(`zh-Hant`는 `tw`), `js/course.js`가 그 언어의 레슨과 문구를 불러온다.
 - 언어별 파일: `js/lessons.*.js` 레슨 순서와 설명, `js/words.*.js` 레슨 밖의 추가 단어와 듣기 전용 단어, `js/text.*.js` 화면 문구(모든 언어의 항목이 같아야 하고, 테스트가 확인한다)
-- 언어를 추가할 때: 위 세 파일과 `<언어>/index.html`, `<언어>/site.webmanifest`를 만들고, `js/languages.js`의 `EDITIONS`, 각 페이지의 `hreflang`, `sitemap.xml`, `tools/fetch-fonts.mjs`, 테스트의 언어 목록에 넣는다. 언어별 근거와 계획은 `research/languages.md`에 있다.
+- 언어를 추가할 때: 위 세 파일과 `<언어>/index.html`, `<언어>/site.webmanifest`를 만들고, `js/languages.js`의 `EDITIONS`, 각 `index.html`의 `hreflang`, `js/address.js`, `js/feedback.js`, `js/name.js`, `js/pack.js`, `js/store.js`, `sw.js`의 `INSIDE`, `tools/`의 `pages.mjs`·`offline.mjs`·`fetch-fonts.mjs`·`common-names.mjs`·`images.html`·`make-images.mjs`, `404.html`, 테스트의 언어 목록에 넣는다. 언어별 근거와 계획은 `research/languages.md`에 있다.
 - `js/make-course.js` 레슨 목록을 단어 사전으로 바꾸는 공통 코드
 - `js/app.js` 메뉴, 페이지 이동, 진행 중인 레슨 이어하기. 레슨, 복습, 연습은 한 문제마다 저장되어 브라우저를 닫아도 7일 안에는 이어서 할 수 있다.
 - `js/plan.js` 레슨에서 무엇을 어떤 순서로 물을지 정한다. 방금 보여준 단어는 바로 묻지 않고, 배운 글자는 다음 세 레슨 안에 반드시 다시 나온다(테스트가 확인한다). 단어가 적은 글자(ㅉ, ㅠ, ㅙ 등)는 그 뒤에도 차례를 정해 레슨마다 한두 개씩 돌아온다. `checkPlan`은 모든 글자를 한 번씩 묻는 확인으로, 마지막 레슨 뒤와 연습 메뉴에 있다. 정답률이 70%보다 낮으면 다음 레슨보다 틀린 문제 연습을 먼저 권한다.
@@ -18,9 +18,9 @@
 - `js/signs.js` 간판·메뉴판 읽기와 글꼴 비교, `js/faces.js` 글꼴
 - `fonts/` 간판용 글꼴 6종(SIL OFL, 라이선스 문서 포함). 사이트에 나오는 글자만 들어 있어, 단어나 간판을 추가하면 `npm run fetch-fonts`를 다시 실행한다. `css/fonts.css`도 이 도구가 만든다.
 - `js/how.js` 한글의 원리, `js/letters.js` 글자표
-- `rsef.net/`으로 들어오면 마지막에 쓴 언어로, 첫 방문이면 브라우저의 선호 언어로 연다(`index.html`의 스크립트). 특정 페이지 링크(`letters/`, 예전 주소 `#letters` 등)와 사이트 안에서의 이동은 그대로 둔다. 언어를 추가하면 이 스크립트의 `editions`에도 넣는다.
+- `rsef.net/`으로 들어오면 마지막에 쓴 언어로, 첫 방문이면 브라우저의 선호 언어로 연다(`index.html`의 스크립트). 특정 페이지 링크(`letters/`, 예전 주소 `#letters` 등)와 사이트 안에서의 이동은 그대로 둔다. `zh-TW`, `zh-HK`, `zh-Hant`는 번체판으로, 다른 중국어는 간체판으로 간다. 언어를 추가하면 이 스크립트의 `editions`에도 넣는다.
 - `js/brand.js` 상단 이름(rsef ↔ ㄱㄴㄷㄹ), `js/languages.js` 상단 언어 메뉴
-- `js/feedback.js` 레슨을 3개 마친 사람에게 의견 카드를 한 번 보여주고, 언어별 Google 설문지로 연결한다. 마친 레슨 번호가 미리 채워진다. 응답은 설문지를 만든 Google 계정에서 본다(문서 이름 `rsef feedback - 언어`).
+- `js/feedback.js` 레슨을 3개 마친 사람에게 의견 카드를 한 번 보여주고, 언어별 Google 설문지로 연결한다(중국어 두 판은 같은 설문지). 마친 레슨 번호가 미리 채워진다. 응답은 설문지를 만든 Google 계정에서 본다(문서 이름 `rsef feedback - 언어`).
 - `js/analytics.js` 구글 애널리틱스(GA4). rsef.net이 아니면(로컬 실행 포함) 아무것도 불러오지 않는다. 유럽 시간대 방문자에게는 먼저 동의를 묻는다. `#progress`처럼 `#` 뒤에 있는 화면은 경로로 바꿔 보낸다. 구글 태그가 시작할 때 스스로 보내는 방문은 중복이라 막는다. 세는 일: `lesson_start`(첫 문제를 넘김), `lesson_half`, `lesson_complete`, `lesson_shaky`(70% 미만), `mix_up`(혼동한 소리 쌍), `check_complete`, `review_complete`, `practice_complete`, `install`, `feedback_open`. 대상은 따로 설정하지 않아도 보고서에 나오는 `content_type`과 `content_id`(예: `lesson`, `es 3`)에 담는다. 세는 내용을 늘리면 동의 문구도 고치고 `YES`의 숫자를 올려 다시 묻는다.
 - `js/pitch.js` 비교 문제에 그리는 음높이 곡선. `python tools/pitch.py`(numpy, scipy, soundfile 필요)가 `audio/`의 녹음에서 재서 만든다. 평음이 들어간 비교에만 그리고, 평음이 실제로 낮게 시작하는지 테스트가 확인한다.
 - `js/strokes.js` 40자의 표준 획순과 애니메이션
@@ -34,7 +34,7 @@
 - `js/carry.js` 학습 기록 옮기기(`#progress`): 기록을 링크 하나에 담아 다른 기기에서 열거나 보관한다. 서버는 없다. 기록은 주소의 `#` 뒤에 있어 전송되지 않고, 애널리틱스가 시작하기 전에 주소에서 지운다. Safari는 7일 동안 쓰면서 이 사이트에 오지 않으면 저장된 기록을 지운다([WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). `js/pack.js`가 링크의 형식이다. 이미 나간 링크가 계속 열려야 하므로 형식을 바꾸면 버전 숫자(`en1`의 1)를 올리고 옛 버전도 읽게 한다. 레슨 번호를 바꿀 때도 마찬가지다.
 - `name/`, `es/name/` … 내 이름을 한글로. 흔한 이름 표(`tools/common-names.mjs`)가 담긴 페이지를 `tools/pages.mjs`가 만들고, 입력 칸은 `js/name.js`가 움직인다. 예전 주소 `#name`은 여기로 넘긴다. 입력한 이름은 저장하지도 보내지도 않는다. 변환은 `js/names.js`: 스페인어·일본어·중국어는 [외래어 표기법](https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0003)의 표와 조항을 따르고, 규정의 예시 단어가 테스트에 들어 있다. 규정으로 갈리지 않는 일본 이름(이시이와 이다, 이노우에의 우)은 이름의 짜임으로 구별한다. 영어는 철자로 소리를 알 수 없어 `js/names.en.js`의 목록에서 찾는다(공식 표기 먼저, 흔한 표기 다음). 1950년 이후 미국 출생아의 약 90%가 이 목록에 있고, 스페인어계 이름은 스페인어 규칙으로 바꾼다. 목록에 없는 이름은 추측하지 않는다. `js/pinyin.js`는 유니코드 Unihan 자료로 만든 한자 읽기다.
 - 첫 방문 속도: 각 `index.html`의 머리글과 파일 목록(`modulepreload`)도 `tools/pages.mjs`가 쓴다. 코드를 한꺼번에, 스타일보다 낮은 우선순위로 받게 하고, 메뉴가 나중에 나타나 화면을 미는 일을 막는다. 코드 파일을 더하거나 빼면 `npm run offline`이 목록을 고친다.
-- 코드를 불러오지 못하거나 브라우저가 너무 오래되면 `#stuck` 안내가 나타난다(`tools/pages.mjs`의 `WATCH`, 시작 화면은 네 `index.html`에 직접). 앱이 시작되면 저절로 사라진다. 다른 탭에서 배운 기록은 `js/store.js`가 `storage` 이벤트로 받아 덮어쓰지 않는다.
+- 코드를 불러오지 못하거나 브라우저가 너무 오래되면 `#stuck` 안내가 나타난다(`tools/pages.mjs`의 `WATCH`, 시작 화면은 다섯 `index.html`에 직접). 앱이 시작되면 저절로 사라진다. 다른 탭에서 배운 기록은 `js/store.js`가 `storage` 이벤트로 받아 덮어쓰지 않는다.
 - `js/lines.js` 한 줄 읽기(`lines/`): 문자 메시지, 지하철 안내 같은 줄 열 개. 문법을 몰라도 외래어, 지명, 한자어를 읽어 내면 답할 수 있다. 줄은 `lessons.xx.js`의 `LINES`에 언어마다 따로 있다. 줄 전체의 녹음은 아직 없고, 안에 든 단어에 녹음이 있으면 들려준다.
 - `js/speed.js` 빠르게 읽기(`speed/`): 아는 단어 10개를 시간을 재며 세 번 읽는다. 기록에는 새 목록을 처음 읽은 속도만 남긴다(이유는 `research/languages.md`).
 - `js/speak.js` 발음 녹음 화면(`speak/`): 녹음하면 한국인 목소리와 자기 목소리를 이어서 들려주고, 평음·격음·경음 짝은 첫 음의 높이를 재서 비교한다. `js/recorder.js` 마이크와 재생(녹음은 브라우저 메모리에만 있고 어디에도 보내거나 저장하지 않는다), `js/voice.js` 음높이 측정(`tools/pitch.py`와 같은 방식).

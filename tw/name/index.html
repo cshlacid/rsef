@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Written by npm run pages. Change tools/pages.mjs or the lessons instead. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的名字用韓文怎麼寫？中文名字轉韓文</title>
+<meta name="description" content="輸入中文名字，馬上看到用韓文怎麼寫，並逐個方塊拆開字母。附台灣常見姓氏和名字的韓文對照表。">
+<link rel="canonical" href="https://rsef.net/tw/name/">
+<link rel="alternate" hreflang="en" href="https://rsef.net/name/">
+<link rel="alternate" hreflang="es" href="https://rsef.net/es/name/">
+<link rel="alternate" hreflang="ja" href="https://rsef.net/ja/name/">
+<link rel="alternate" hreflang="zh-Hans" href="https://rsef.net/zh/name/">
+<link rel="alternate" hreflang="zh-Hant" href="https://rsef.net/tw/name/">
+<link rel="alternate" hreflang="x-default" href="https://rsef.net/name/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rsef">
+<meta property="og:url" content="https://rsef.net/tw/name/">
+<meta property="og:title" content="你的名字用韓文怎麼寫？中文名字轉韓文">
+<meta property="og:description" content="輸入中文名字，馬上看到用韓文怎麼寫，並逐個方塊拆開字母。附台灣常見姓氏和名字的韓文對照表。">
+<meta property="og:image" content="https://rsef.net/images/share-tw.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2724" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b5d52'/><path d='M8 9.5h15v15' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<link rel="apple-touch-icon" href="../../images/icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="modulepreload" fetchpriority="low" href="../../js/paper.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/analytics.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/address.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/course.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/lessons.tw.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/make-course.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/hangul.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/shuffle.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/words.tw.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/text.tw.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/ui.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/audio.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.extra.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.es.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.ja.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/recordings.zh.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/languages.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/offline.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/sizes.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/name.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/names.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/store.js">
+<link rel="modulepreload" fetchpriority="low" href="../../js/pinyin.tw.js">
+</head>
+<body>
+<header><a id="brand" href="../" aria-label="rsef，首頁"><span class="flip" aria-hidden="true" style="--i: 0"><span class="front">r</span><span class="back" lang="ko">ㄱ</span></span><span class="flip" aria-hidden="true" style="--i: 1"><span class="front">s</span><span class="back" lang="ko">ㄴ</span></span><span class="flip" aria-hidden="true" style="--i: 2"><span class="front">e</span><span class="back" lang="ko">ㄷ</span></span><span class="flip" aria-hidden="true" style="--i: 3"><span class="front">f</span><span class="back" lang="ko">ㄹ</span></span></a>
+<nav id="menu" aria-label="主選單"><a href="../">課程</a><a href="../how/">原理</a><a href="../letters/">字母</a><a href="../practice/" aria-current="true">練習</a><a href="../signs/">招牌</a></nav>
+<details id="languages"><summary aria-label="語言: 繁體中文"><span class="globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>繁體中文</summary><div><a href="../../name/" lang="en" hreflang="en">English</a><a href="../../es/name/" lang="es" hreflang="es">Español</a><a href="../../ja/name/" lang="ja" hreflang="ja">日本語</a><a href="../../zh/name/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../../tw/name/" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁體中文</a></div></details></header>
+<main id="app" class="name" data-page="name">
+<h1>用韓文寫你的名字</h1>
+<p>韓語按照國語的讀音來寫台灣人的名字。輸入你的名字，就能看到每個方塊和裡面的字母。</p>
+<noscript><style>#ask { display: none; }</style></noscript>
+<div id="ask">
+<div class="link-row"><label for="name">你的名字</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="陳家豪"><p class="muted">輸入漢字就可以。結果上方的漢語拼音是我們採用的讀音，如果有破音字念錯了，請直接輸入漢語拼音。</p></div>
+<div id="my-name" class="my-name" aria-live="polite"></div>
+<p class="muted">這裡按照韓國的官方規則（外來語標記法）書寫。韓國人有時也用韓語的漢字音來念台灣人的名字，寫法會完全不同。</p>
+<p class="muted">你輸入的名字只留在這個瀏覽器裡，不會儲存，也不會傳送。</p>
+</div>
+<section>
+<h2>台灣常見姓名的韓文寫法</h2>
+<p>按照韓國官方的外來語標記法，根據國語讀音書寫。</p>
+<h3>姓氏</h3>
+<ul class="name-list">
+<li><span>陳 <span class="muted" lang="zh-Latn">chen</span></span> <span lang="ko">천</span></li>
+<li><span>林 <span class="muted" lang="zh-Latn">lin</span></span> <span lang="ko">린</span></li>
+<li><span>黃 <span class="muted" lang="zh-Latn">huang</span></span> <span lang="ko">황</span></li>
+<li><span>張 <span class="muted" lang="zh-Latn">zhang</span></span> <span lang="ko">장</span></li>
+<li><span>李 <span class="muted" lang="zh-Latn">li</span></span> <span lang="ko">리</span></li>
+<li><span>王 <span class="muted" lang="zh-Latn">wang</span></span> <span lang="ko">왕</span></li>
+<li><span>吳 <span class="muted" lang="zh-Latn">wu</span></span> <span lang="ko">우</span></li>
+<li><span>劉 <span class="muted" lang="zh-Latn">liu</span></span> <span lang="ko">류</span></li>
+<li><span>蔡 <span class="muted" lang="zh-Latn">cai</span></span> <span lang="ko">차이</span></li>
+<li><span>楊 <span class="muted" lang="zh-Latn">yang</span></span> <span lang="ko">양</span></li>
+<li><span>許 <span class="muted" lang="zh-Latn">xu</span></span> <span lang="ko">쉬</span></li>
+<li><span>鄭 <span class="muted" lang="zh-Latn">zheng</span></span> <span lang="ko">정</span></li>
+<li><span>謝 <span class="muted" lang="zh-Latn">xie</span></span> <span lang="ko">셰</span></li>
+<li><span>洪 <span class="muted" lang="zh-Latn">hong</span></span> <span lang="ko">훙</span></li>
+<li><span>郭 <span class="muted" lang="zh-Latn">guo</span></span> <span lang="ko">궈</span></li>
+<li><span>邱 <span class="muted" lang="zh-Latn">qiu</span></span> <span lang="ko">추</span></li>
+<li><span>曾 <span class="muted" lang="zh-Latn">zeng</span></span> <span lang="ko">쩡</span></li>
+<li><span>廖 <span class="muted" lang="zh-Latn">liao</span></span> <span lang="ko">랴오</span></li>
+<li><span>賴 <span class="muted" lang="zh-Latn">lai</span></span> <span lang="ko">라이</span></li>
+<li><span>徐 <span class="muted" lang="zh-Latn">xu</span></span> <span lang="ko">쉬</span></li>
+<li><span>周 <span class="muted" lang="zh-Latn">zhou</span></span> <span lang="ko">저우</span></li>
+<li><span>葉 <span class="muted" lang="zh-Latn">ye</span></span> <span lang="ko">예</span></li>
+<li><span>蘇 <span class="muted" lang="zh-Latn">su</span></span> <span lang="ko">쑤</span></li>
+<li><span>莊 <span class="muted" lang="zh-Latn">zhuang</span></span> <span lang="ko">좡</span></li>
+<li><span>呂 <span class="muted" lang="zh-Latn">lü</span></span> <span lang="ko">뤼</span></li>
+<li><span>江 <span class="muted" lang="zh-Latn">jiang</span></span> <span lang="ko">장</span></li>
+<li><span>何 <span class="muted" lang="zh-Latn">he</span></span> <span lang="ko">허</span></li>
+<li><span>蕭 <span class="muted" lang="zh-Latn">xiao</span></span> <span lang="ko">샤오</span></li>
+<li><span>羅 <span class="muted" lang="zh-Latn">luo</span></span> <span lang="ko">뤄</span></li>
+<li><span>高 <span class="muted" lang="zh-Latn">gao</span></span> <span lang="ko">가오</span></li>
+<li><span>潘 <span class="muted" lang="zh-Latn">pan</span></span> <span lang="ko">판</span></li>
+<li><span>簡 <span class="muted" lang="zh-Latn">jian</span></span> <span lang="ko">젠</span></li>
+<li><span>朱 <span class="muted" lang="zh-Latn">zhu</span></span> <span lang="ko">주</span></li>
+<li><span>鍾 <span class="muted" lang="zh-Latn">zhong</span></span> <span lang="ko">중</span></li>
+<li><span>彭 <span class="muted" lang="zh-Latn">peng</span></span> <span lang="ko">펑</span></li>
+<li><span>游 <span class="muted" lang="zh-Latn">you</span></span> <span lang="ko">유</span></li>
+<li><span>詹 <span class="muted" lang="zh-Latn">zhan</span></span> <span lang="ko">잔</span></li>
+<li><span>胡 <span class="muted" lang="zh-Latn">hu</span></span> <span lang="ko">후</span></li>
+<li><span>施 <span class="muted" lang="zh-Latn">shi</span></span> <span lang="ko">스</span></li>
+<li><span>沈 <span class="muted" lang="zh-Latn">shen</span></span> <span lang="ko">선</span></li>
+<li><span>余 <span class="muted" lang="zh-Latn">yu</span></span> <span lang="ko">위</span></li>
+<li><span>盧 <span class="muted" lang="zh-Latn">lu</span></span> <span lang="ko">루</span></li>
+<li><span>梁 <span class="muted" lang="zh-Latn">liang</span></span> <span lang="ko">량</span></li>
+<li><span>趙 <span class="muted" lang="zh-Latn">zhao</span></span> <span lang="ko">자오</span></li>
+<li><span>顏 <span class="muted" lang="zh-Latn">yan</span></span> <span lang="ko">옌</span></li>
+<li><span>柯 <span class="muted" lang="zh-Latn">ke</span></span> <span lang="ko">커</span></li>
+<li><span>翁 <span class="muted" lang="zh-Latn">weng</span></span> <span lang="ko">웡</span></li>
+<li><span>魏 <span class="muted" lang="zh-Latn">wei</span></span> <span lang="ko">웨이</span></li>
+<li><span>孫 <span class="muted" lang="zh-Latn">sun</span></span> <span lang="ko">쑨</span></li>
+<li><span>戴 <span class="muted" lang="zh-Latn">dai</span></span> <span lang="ko">다이</span></li>
+<li><span>范 <span class="muted" lang="zh-Latn">fan</span></span> <span lang="ko">판</span></li>
+<li><span>方 <span class="muted" lang="zh-Latn">fang</span></span> <span lang="ko">팡</span></li>
+<li><span>宋 <span class="muted" lang="zh-Latn">song</span></span> <span lang="ko">쑹</span></li>
+<li><span>鄧 <span class="muted" lang="zh-Latn">deng</span></span> <span lang="ko">덩</span></li>
+<li><span>杜 <span class="muted" lang="zh-Latn">du</span></span> <span lang="ko">두</span></li>
+<li><span>傅 <span class="muted" lang="zh-Latn">fu</span></span> <span lang="ko">푸</span></li>
+<li><span>侯 <span class="muted" lang="zh-Latn">hou</span></span> <span lang="ko">허우</span></li>
+<li><span>曹 <span class="muted" lang="zh-Latn">cao</span></span> <span lang="ko">차오</span></li>
+<li><span>薛 <span class="muted" lang="zh-Latn">xue</span></span> <span lang="ko">쉐</span></li>
+<li><span>丁 <span class="muted" lang="zh-Latn">ding</span></span> <span lang="ko">딩</span></li>
+<li><span>卓 <span class="muted" lang="zh-Latn">zhuo</span></span> <span lang="ko">줘</span></li>
+<li><span>馬 <span class="muted" lang="zh-Latn">ma</span></span> <span lang="ko">마</span></li>
+<li><span>阮 <span class="muted" lang="zh-Latn">ruan</span></span> <span lang="ko">롼</span></li>
+<li><span>董 <span class="muted" lang="zh-Latn">dong</span></span> <span lang="ko">둥</span></li>
+<li><span>唐 <span class="muted" lang="zh-Latn">tang</span></span> <span lang="ko">탕</span></li>
+<li><span>溫 <span class="muted" lang="zh-Latn">wen</span></span> <span lang="ko">원</span></li>
+<li><span>藍 <span class="muted" lang="zh-Latn">lan</span></span> <span lang="ko">란</span></li>
+<li><span>蔣 <span class="muted" lang="zh-Latn">jiang</span></span> <span lang="ko">장</span></li>
+<li><span>石 <span class="muted" lang="zh-Latn">shi</span></span> <span lang="ko">스</span></li>
+<li><span>古 <span class="muted" lang="zh-Latn">gu</span></span> <span lang="ko">구</span></li>
+<li><span>紀 <span class="muted" lang="zh-Latn">ji</span></span> <span lang="ko">지</span></li>
+<li><span>姚 <span class="muted" lang="zh-Latn">yao</span></span> <span lang="ko">야오</span></li>
+<li><span>連 <span class="muted" lang="zh-Latn">lian</span></span> <span lang="ko">롄</span></li>
+<li><span>馮 <span class="muted" lang="zh-Latn">feng</span></span> <span lang="ko">펑</span></li>
+<li><span>歐 <span class="muted" lang="zh-Latn">ou</span></span> <span lang="ko">어우</span></li>
+<li><span>程 <span class="muted" lang="zh-Latn">cheng</span></span> <span lang="ko">청</span></li>
+<li><span>湯 <span class="muted" lang="zh-Latn">tang</span></span> <span lang="ko">탕</span></li>
+<li><span>田 <span class="muted" lang="zh-Latn">tian</span></span> <span lang="ko">톈</span></li>
+<li><span>康 <span class="muted" lang="zh-Latn">kang</span></span> <span lang="ko">캉</span></li>
+<li><span>姜 <span class="muted" lang="zh-Latn">jiang</span></span> <span lang="ko">장</span></li>
+<li><span>白 <span class="muted" lang="zh-Latn">bai</span></span> <span lang="ko">바이</span></li>
+<li><span>汪 <span class="muted" lang="zh-Latn">wang</span></span> <span lang="ko">왕</span></li>
+<li><span>鄒 <span class="muted" lang="zh-Latn">zou</span></span> <span lang="ko">쩌우</span></li>
+<li><span>尤 <span class="muted" lang="zh-Latn">you</span></span> <span lang="ko">유</span></li>
+<li><span>巫 <span class="muted" lang="zh-Latn">wu</span></span> <span lang="ko">우</span></li>
+<li><span>鐘 <span class="muted" lang="zh-Latn">zhong</span></span> <span lang="ko">중</span></li>
+<li><span>涂 <span class="muted" lang="zh-Latn">tu</span></span> <span lang="ko">투</span></li>
+<li><span>龔 <span class="muted" lang="zh-Latn">gong</span></span> <span lang="ko">궁</span></li>
+<li><span>嚴 <span class="muted" lang="zh-Latn">yan</span></span> <span lang="ko">옌</span></li>
+<li><span>韓 <span class="muted" lang="zh-Latn">han</span></span> <span lang="ko">한</span></li>
+<li><span>袁 <span class="muted" lang="zh-Latn">yuan</span></span> <span lang="ko">위안</span></li>
+</ul>
+<h3>名字</h3>
+<ul class="name-list">
+<li><span>家豪 <span class="muted" lang="zh-Latn">jia hao</span></span> <span lang="ko">자하오</span></li>
+<li><span>志明 <span class="muted" lang="zh-Latn">zhi ming</span></span> <span lang="ko">즈밍</span></li>
+<li><span>俊傑 <span class="muted" lang="zh-Latn">jun jie</span></span> <span lang="ko">쥔제</span></li>
+<li><span>建宏 <span class="muted" lang="zh-Latn">jian hong</span></span> <span lang="ko">젠훙</span></li>
+<li><span>俊宏 <span class="muted" lang="zh-Latn">jun hong</span></span> <span lang="ko">쥔훙</span></li>
+<li><span>志豪 <span class="muted" lang="zh-Latn">zhi hao</span></span> <span lang="ko">즈하오</span></li>
+<li><span>志偉 <span class="muted" lang="zh-Latn">zhi wei</span></span> <span lang="ko">즈웨이</span></li>
+<li><span>文雄 <span class="muted" lang="zh-Latn">wen xiong</span></span> <span lang="ko">원슝</span></li>
+<li><span>淑芬 <span class="muted" lang="zh-Latn">shu fen</span></span> <span lang="ko">수펀</span></li>
+<li><span>淑惠 <span class="muted" lang="zh-Latn">shu hui</span></span> <span lang="ko">수후이</span></li>
+<li><span>美玲 <span class="muted" lang="zh-Latn">mei ling</span></span> <span lang="ko">메이링</span></li>
+<li><span>雅婷 <span class="muted" lang="zh-Latn">ya ting</span></span> <span lang="ko">야팅</span></li>
+<li><span>美惠 <span class="muted" lang="zh-Latn">mei hui</span></span> <span lang="ko">메이후이</span></li>
+<li><span>麗華 <span class="muted" lang="zh-Latn">li hua</span></span> <span lang="ko">리화</span></li>
+<li><span>淑娟 <span class="muted" lang="zh-Latn">shu juan</span></span> <span lang="ko">수쥐안</span></li>
+<li><span>淑貞 <span class="muted" lang="zh-Latn">shu zhen</span></span> <span lang="ko">수전</span></li>
+<li><span>怡君 <span class="muted" lang="zh-Latn">yi jun</span></span> <span lang="ko">이쥔</span></li>
+<li><span>雅雯 <span class="muted" lang="zh-Latn">ya wen</span></span> <span lang="ko">야원</span></li>
+<li><span>承恩 <span class="muted" lang="zh-Latn">cheng en</span></span> <span lang="ko">청언</span></li>
+<li><span>宥廷 <span class="muted" lang="zh-Latn">you ting</span></span> <span lang="ko">유팅</span></li>
+<li><span>品睿 <span class="muted" lang="zh-Latn">pin rui</span></span> <span lang="ko">핀루이</span></li>
+<li><span>宥辰 <span class="muted" lang="zh-Latn">you chen</span></span> <span lang="ko">유천</span></li>
+<li><span>品妍 <span class="muted" lang="zh-Latn">pin yan</span></span> <span lang="ko">핀옌</span></li>
+<li><span>詠晴 <span class="muted" lang="zh-Latn">yong qing</span></span> <span lang="ko">융칭</span></li>
+<li><span>子晴 <span class="muted" lang="zh-Latn">zi qing</span></span> <span lang="ko">쯔칭</span></li>
+<li><span>冠宇 <span class="muted" lang="zh-Latn">guan yu</span></span> <span lang="ko">관위</span></li>
+<li><span>宗翰 <span class="muted" lang="zh-Latn">zong han</span></span> <span lang="ko">쭝한</span></li>
+<li><span>家瑋 <span class="muted" lang="zh-Latn">jia wei</span></span> <span lang="ko">자웨이</span></li>
+<li><span>彥廷 <span class="muted" lang="zh-Latn">yan ting</span></span> <span lang="ko">옌팅</span></li>
+<li><span>承翰 <span class="muted" lang="zh-Latn">cheng han</span></span> <span lang="ko">청한</span></li>
+<li><span>柏翰 <span class="muted" lang="zh-Latn">bo han</span></span> <span lang="ko">보한</span></li>
+<li><span>冠廷 <span class="muted" lang="zh-Latn">guan ting</span></span> <span lang="ko">관팅</span></li>
+<li><span>欣怡 <span class="muted" lang="zh-Latn">xin yi</span></span> <span lang="ko">신이</span></li>
+<li><span>雅筑 <span class="muted" lang="zh-Latn">ya zhu</span></span> <span lang="ko">야주</span></li>
+<li><span>佳穎 <span class="muted" lang="zh-Latn">jia ying</span></span> <span lang="ko">자잉</span></li>
+<li><span>怡婷 <span class="muted" lang="zh-Latn">yi ting</span></span> <span lang="ko">이팅</span></li>
+<li><span>佩珊 <span class="muted" lang="zh-Latn">pei shan</span></span> <span lang="ko">페이산</span></li>
+<li><span>詩涵 <span class="muted" lang="zh-Latn">shi han</span></span> <span lang="ko">스한</span></li>
+</ul>
+</section>
+<section>
+<h2>按讀音來寫</h2>
+<p>韓文不標聲調，所以讀音只有聲調不同的姓，寫法也一樣：王和汪都是<span lang="ko">왕</span>。ㄓ和ㄐ都寫成<span lang="ko">ㅈ</span>，ㄔ、ㄘ和ㄑ都寫成<span lang="ko">ㅊ</span>，因此張是<span lang="ko">장</span>，江也是<span lang="ko">장</span>。一個漢字有時要寫成兩三個方塊：蕭是<span lang="ko">샤오</span>，劉卻只有一個：<span lang="ko">류</span>。</p>
+</section>
+<section>
+<h2>不只是認出來，而是讀出來</h2>
+<p>你的名字只用到40個字母中的幾個。課程每次只教幾個字母，都放在有韓國人錄音的真實單字裡。</p>
+<div class="row"><a class="button primary" href="../lesson-1/">直接上第1課</a><a class="button" href="../chart/">韓文40音字母表</a></div>
+</section>
+<footer><p>rsef.net · <a href="../credits/">來源和授權</a></p></footer>
+</main>
+<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>
+<script type="module" src="../../js/paper.js"></script>
+</body>
+</html>

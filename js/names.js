@@ -163,9 +163,10 @@ function syllables(p, first = true) {
 }
 
 /** Surnames that are read differently from the everyday word. */
-const SURNAMES = { 曾: 'zeng', 单: 'shan', 解: 'xie', 仇: 'qiu', 区: 'ou', 查: 'zha', 盖: 'ge', 朴: 'piao', 乐: 'yue', 尉迟: 'yu chi', 万俟: 'mo qi', 长孙: 'zhang sun', 缪: 'miao', 折: 'she', 员: 'yun', 种: 'chong', 覃: 'qin', 令狐: 'ling hu', 宁: 'ning', 召: 'shao', 洗: 'xian', 冼: 'xian', 黑: 'he', 逄: 'pang', 都: 'du' };
+const SURNAMES = { 曾: 'zeng', 单: 'shan', 解: 'xie', 仇: 'qiu', 区: 'ou', 查: 'zha', 盖: 'ge', 朴: 'piao', 乐: 'yue', 尉迟: 'yu chi', 万俟: 'mo qi', 长孙: 'zhang sun', 缪: 'miao', 折: 'she', 员: 'yun', 种: 'chong', 覃: 'qin', 令狐: 'ling hu', 宁: 'ning', 召: 'shao', 洗: 'xian', 冼: 'xian', 黑: 'he', 逄: 'pang', 都: 'du',
+  單: 'shan', 區: 'ou', 蓋: 'ge', 樂: 'yue', 尉遲: 'yu chi', 萬俟: 'mo qi', 長孫: 'zhang sun', 繆: 'miao', 員: 'yun', 種: 'chong', 寧: 'ning', 甯: 'ning' };
 
-/** { text, reading } from characters or pinyin. `readings` comes from js/pinyin.js. Family and given name are written together. */
+/** { text, reading } from characters or pinyin. `readings` comes from js/pinyin.js or js/pinyin.tw.js. Family and given name are written together. */
 export function chinese(name, readings) {
   const s = name.normalize('NFKC').trim();
   let parts;
