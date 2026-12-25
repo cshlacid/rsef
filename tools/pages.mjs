@@ -147,11 +147,11 @@ const TEXT = {
   },
   tw: {
     compare: {
-      title: 'ㅓ和ㅗ、ㅐ和ㅔ、平音激音硬音的差別 – 對比聽音', h1: '容易搞混的韓文發音',
+      title: 'ㅓ和ㅗ、ㅐ和ㅔ、平音激音硬音的差別 – 比較聽聽看', h1: '容易搞混的韓文發音',
       description: '把ㅓ和ㅗ、ㅡ和ㅜ、ㄱㅋㄲ、收尾音ㄴㅁㅇ放在一起聽：每組單字只差一個字母，由同一位韓國人念。附聽力小測驗，以及現在大多數韓國人已經不分的字母。',
       intro: '每組單字只差一個字母，而且是同一個人念的，所以只需要聽那一個字母。點單字就能聽到錄音。',
       head: (l) => `${l}的差別`, bottom: (l) => `收尾音${l}的差別`, same: (l) => `${l}：現在幾乎一樣`, and: '和', comma: '、',
-      quiz: '測測耳朵', next: '再來一題', right: '對，是{word}。', wrong: '不對，是{word}。', score: '{all}題答對{right}題',
+      quiz: '考考耳朵', next: '再來一題', right: '對，是{word}。', wrong: '不對，是{word}。', score: '{all}題答對{right}題',
       learn: '想連續練幾天，就用「練習」：聽錯的組合會再次出現。',
     },
     name: {
@@ -204,7 +204,7 @@ const STUCK = {
   es: 'Esta página no ha arrancado. <a href="">Cárgala otra vez</a>. Si no funciona, actualiza el navegador.',
   ja: 'ページを開始できませんでした。<a href="">もう一度読み込む</a>か、だめならブラウザーを更新してください。',
   zh: '页面没能启动。请<a href="">重新加载</a>；如果还不行，请更新浏览器。',
-  tw: '頁面沒能啟動。請<a href="">重新載入</a>；如果還是不行，請更新瀏覽器。',
+  tw: '頁面無法啟動。請<a href="">重新載入</a>；如果還是不行，請更新瀏覽器。',
 };
 const WATCH = `<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>`;
 

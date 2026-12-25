@@ -104,7 +104,7 @@ const lessons = [
   },
   {
     title: 'ㅡ, la vocal de relleno', fresh: 'ㅡ',
-    tip: 'Di «u» y sonríe. Esta vocal también sirve de relleno: al español le cuesta empezar por s + consonante y añade una e («estrés»); el coreano separa las consonantes juntas con ㅡ. Así, Grecia es 그리스, ge-ri-se.',
+    tip: 'Di «u» y sonríe. Esta vocal también sirve de relleno: al español le cuesta empezar por s + consonante y añade una e («estrés»); el coreano separa las consonantes juntas con ㅡ. Así, Grecia es 그리스: tres sílabas, con ㅡ después de la g y de la s.',
     words: [['그', 'ese; él'], ['그리고', 'y (entre frases)'], ['그러나', 'pero'], ['누르다', 'pulsar'], ['부르다', 'llamar'], ['자르다', 'cortar'], ['그리스', 'Grecia', true], ['라오스', 'Laos', true], ['세르비아', 'Serbia', true], ['브루나이', 'Brunéi', true]],
     sets: [['그', '구'], ['이르다', '이루다']],
   },
@@ -181,7 +181,7 @@ const lessons = [
   },
   {
     title: 'Se dice por la nariz', fresh: '', changes: true, sample: '국민 → 궁민',
-    tip: 'ㄴ y ㅁ se dicen por la nariz y arrastran a la letra que tienen delante. La ㄱ cortada pasa a ㅇ (ng), la ㅂ cortada a ㅁ y la “t” cortada a ㄴ. Di 국민 deprisa y te saldrá 궁민. En español pasa algo parecido: «un beso» suena «um beso». Como no se ve en la escritura, es fácil pasarlo por alto. En un estudio, principiantes chinos lo hicieron el 7 % de las veces; los coreanos, siempre.',
+    tip: 'ㄴ y ㅁ se dicen por la nariz y arrastran a la letra que tienen delante. La ㄱ cortada pasa a ㅇ (ng), la ㅂ cortada a ㅁ y la «t» cortada a ㄴ. Di 국민 deprisa y te saldrá 궁민. En español pasa algo parecido: «un beso» suena «um beso». Como no se ve en la escritura, es fácil pasarlo por alto. En un estudio, principiantes chinos lo hicieron el 7 % de las veces; los coreanos, siempre.',
     words: [['국민', 'el pueblo, los ciudadanos'], ['학년', 'curso escolar'], ['식물', 'planta'], ['낱말', 'palabra'], ['업무', 'trabajo, tareas'], ['한국말', 'coreano (la lengua hablada)'], ['박물관', 'museo'], ['끝나다', 'terminar'], ['감사합니다', 'gracias']],
   },
   {

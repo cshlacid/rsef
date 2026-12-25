@@ -86,7 +86,7 @@ export const T = {
     noMistakes: 'Sin errores. Las palabras de hoy vuelven para repasarlas a partir de mañana.',
     missed: (n) => (n === 1 ? 'Practicar la que fallaste' : `Practicar las ${n} que fallaste`),
     shaky: 'Todavía hay cosas que no están firmes. Si repasas las preguntas que fallaste, lo que viene te costará menos.',
-    last: 'Era la última lección. Ahora prueba a leer letreros y cartas de verdad.',
+    last: 'Era la última lección. Ahora prueba a leer letreros y menús de verdad.',
     nextUp: (title) => `Siguiente: ${title}`, again: 'Repetir', all: 'Todas las lecciones', start: 'Empezar',
     inside: 'Todas sus letras y palabras',
   },

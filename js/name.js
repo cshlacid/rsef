@@ -54,7 +54,10 @@ function uses(name, words) {
   const note = h('p', { className: 'muted note', role: 'status' }), send = canSend();
   const drawing = import('./name-picture.js'); // fetched now: Safari shares only right after the tap
   const copy = async () => {
-    note.textContent = await navigator.clipboard.writeText(words.join(' ')).then(() => T.name.copied, () => T.name.copyFailed);
+    try { // some browsers inside other apps have no clipboard at all
+      await navigator.clipboard.writeText(words.join(' '));
+      note.textContent = T.name.copied;
+    } catch { note.textContent = T.name.copyFailed; }
   };
   const picture = async () => {
     const { pictureOf } = await drawing, file = await pictureOf(name, words, T.name.caption);

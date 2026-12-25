@@ -120,7 +120,7 @@ export const T = {
   // ---------- 問題 ----------
   step: {
     meet: '聞きながら、全体の形を見る', apart: '分けて見る',
-    which: 'どちらが聞こえましたか？',
+    which: '聞こえたのはどれですか？',
     yesMeans: (word, means) => ['正解。', word, `は「${means}」です。`],
     itIs: (word) => ['正解は', word, '。'],
     withBottom: (letter) => ['下に', letter, 'があります。'], noBottom: (letter) => ['下に', letter, 'はありません。'],
