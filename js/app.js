@@ -273,12 +273,14 @@ function lessonsPage() {
 const pairLabel = (pair) => pair.split('/').map((j) => (j[0] === '_' ? join('ㄱ', 'ㅏ', j.slice(1)) : j)).join('/');
 const mixUpBox = () => {
   const pairs = store.mixedUp();
+  const shown = pairs.find((pair) => Object.values(CONTRASTS).flat().some((set) => set.some((a) => set.some((b) => mixUps(a, b).join() === pair)))); // compare/ has a place for it
   return pairs.length > 0 && !session && h('section', { className: 'notice' },
     h('p', {}, T.practice.mixUps, ko(pairs.map(pairLabel).join(', '))),
     h('button', { className: 'primary', onclick: () => {
       choice.kind = 'mixUps';
       practice();
-    } }, T.practice.mixUpsStart));
+    } }, T.practice.mixUpsStart),
+    shown && h('p', {}, h('a', { href: `${to('compare')}#${shown.replace('/', '')}` }, T.letters.compare)));
 };
 
 const ROUND = 10;

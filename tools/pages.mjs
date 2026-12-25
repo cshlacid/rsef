@@ -396,7 +396,7 @@ function compare(lang, course, T) {
 <p>${text(my.intro)}</p>
 <ul class="jump">${[...groups, ...same].map((g) => `<li><a href="#${g.id}"${g.bottom ? ` aria-label="${esc(g.title)}"` : ''}>${text(`${g.bottom ? '…' : ''}${g.letters.join(' ')}`)}</a></li>`).join('')}</ul>
 <p class="muted note" id="note" role="status"></p>
-${groups.map((g) => `<section id="${g.id}">
+${groups.map((g) => `<section id="${g.id}" data-letters="${g.letters.join('')}"${g.bottom ? ' data-bottom' : ''}>
 <h2>${text(g.title)}</h2>
 <ul class="hints">${g.letters.map((j) => `<li><span lang="ko">${j}</span><span>${text(g.bottom ? BOTTOM[j] : LETTERS[j])}${g.kind === 'strength' ? `<br><span class="muted">${text(CUES[j])}</span>` : ''}</span></li>`).join('')}</ul>
 <ul class="pairs">

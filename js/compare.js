@@ -37,4 +37,7 @@ export function startCompare(main, note, failedText) {
       note.textContent = (await play(word, 1, by)) === 'failed' ? failedText : '';
     });
   }
+  // The start page sends learners to a pair they mix up: #ㅓㅗ, or #_ㄴ_ㅇ at the bottom of a block.
+  const asked = decodeURIComponent(location.hash.slice(1)), pair = asked.match(/[ㄱ-ㅣ]/g);
+  if (pair) [...main.querySelectorAll('section[data-letters]')].find((s) => pair.every((j) => s.dataset.letters.includes(j)) && 'bottom' in s.dataset === asked.startsWith('_'))?.scrollIntoView();
 }
