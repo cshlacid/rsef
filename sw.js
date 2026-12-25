@@ -5,10 +5,10 @@
 // The list is written by `npm run offline`; the tests fail when it is out of date.
 const PAGES = 'rsef-pages', SOUNDS = 'rsef-sounds';
 const FILES = {
-  '': 'e1129678bf',
-  'es/': 'bfee5b315d',
-  'ja/': 'd6015fee1b',
-  'zh/': '7686d7afa8',
+  '': '63654187c9',
+  'es/': 'd848df76ff',
+  'ja/': 'ccba7c27a1',
+  'zh/': '199958f9f2',
   'chart/': '670f7e0acb',
   'es/chart/': '6c4b4d69d7',
   'ja/chart/': 'f15fb3b6b0',
@@ -22,7 +22,7 @@ const FILES = {
   'ja/name/': '37150c5604',
   'zh/name/': 'e95c9a385f',
   'css/fonts.css': 'a36125ff8a',
-  'css/style.css': '1669350529',
+  'css/style.css': 'fe4d09664c',
   'fonts/brush.woff2': 'a16c374aeb',
   'fonts/pen.woff2': '58d436ae20',
   'fonts/road.woff2': '59fea0ac5b',
@@ -31,11 +31,11 @@ const FILES = {
   'fonts/sign.woff2': '15983d9ad0',
   'js/address.js': '77e24d7969',
   'js/analytics.js': '6573986aea',
-  'js/app.js': '2b8a65c392',
+  'js/app.js': '7d6b5e1a33',
   'js/audio.js': 'faa6448d97',
   'js/brand.js': '8458382469',
   'js/carry.js': '5f3ac9e0c3',
-  'js/course.js': '0ae13a3b19',
+  'js/course.js': 'b709381453',
   'js/credits.js': 'e103253a28',
   'js/faces.js': '364a3dd870',
   'js/feedback.js': 'afb67f10c3',
@@ -44,11 +44,12 @@ const FILES = {
   'js/install.js': 'f111626400',
   'js/keyboard.js': 'a71f5119c6',
   'js/languages.js': '444ec50bc8',
-  'js/lessons.en.js': '6011dba1e0',
-  'js/lessons.es.js': '0ea5e0b12a',
-  'js/lessons.ja.js': '5a6f031dda',
-  'js/lessons.zh.js': 'e0cd326261',
+  'js/lessons.en.js': '8aca4f48d9',
+  'js/lessons.es.js': 'ba21d271e9',
+  'js/lessons.ja.js': '46199a26fa',
+  'js/lessons.zh.js': 'a749b89d88',
   'js/letters.js': '03f2c34470',
+  'js/lines.js': '830df4df2b',
   'js/make-course.js': '1e211b5407',
   'js/name.js': 'cf66fa31df',
   'js/names.en.js': '9b9f68084a',
@@ -66,17 +67,17 @@ const FILES = {
   'js/recordings.js': '46594b5599',
   'js/recordings.zh.js': 'f40e7050b0',
   'js/shuffle.js': '3cbe7ec8da',
-  'js/signs.js': 'def8feb848',
+  'js/signs.js': '10a0f1427d',
   'js/sizes.js': '780ddedb53',
   'js/speak.js': '9070b0b048',
   'js/speed.js': 'f4f4cefc09',
   'js/steps.js': 'e51d948cca',
   'js/store.js': 'ebe187bcb9',
   'js/strokes.js': '63633bd88a',
-  'js/text.en.js': '03736b0db8',
-  'js/text.es.js': '996ba1cff4',
-  'js/text.ja.js': '787018cea8',
-  'js/text.zh.js': '2510560061',
+  'js/text.en.js': 'a8c099813b',
+  'js/text.es.js': 'ac4f3b0d5d',
+  'js/text.ja.js': '0b6ad69711',
+  'js/text.zh.js': '48b29263bf',
   'js/typing.js': 'f132062faa',
   'js/ui.js': '726cf91ae9',
   'js/voice.js': '30654cf862',
@@ -147,7 +148,7 @@ async function sound(request) {
 self.addEventListener('install', (e) => e.waitUntil(install()));
 self.addEventListener('activate', (e) => e.waitUntil(activate()));
 /** The other addresses of the site (es/lesson-3/): the start page, which is stored, knows them all behind its #. */
-const INSIDE = /^((?:es|ja|zh)\/)?((?:how|letters|practice|signs|keyboard|speak|speed|credits|lesson-\d+))\/?$/;
+const INSIDE = /^((?:es|ja|zh)\/)?((?:how|letters|practice|signs|keyboard|speak|speed|lines|credits|lesson-\d+))\/?$/;
 
 self.addEventListener('fetch', (e) => {
   const { request } = e, url = request.url.split(/[?#]/)[0];

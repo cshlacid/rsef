@@ -9,7 +9,7 @@ export const {
   LESSONS, WORDS, wordsWith, knownAt, bottomsAt, RANGES,
   LETTERS, BOTTOM, CHART, LAB, MOUTH, FAMILIES, VOWEL_ROWS, GUESSES,
   SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, DOUBLE_BOTTOMS, LOAN_HINTS,
-  CONTRASTS, CUES, SCENES, LOOKS,
+  CONTRASTS, CUES, SCENES, LINES, LOOKS,
 } = await import(`./lessons.${LANG}.js`);
 
 export const { T } = await import(`./text.${LANG}.js`);

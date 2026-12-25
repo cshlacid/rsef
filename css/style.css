@@ -307,6 +307,14 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
 }
 
 /* Reading faster */
+/* Whole lines */
+.lines { scroll-margin-top: 6.5rem; }
+.line { font-size: clamp(1.6rem, 7vw, 2.4rem); font-weight: 600; line-height: 1.5; word-break: keep-all; margin: 0; }
+.line:focus { outline: none; }
+.lines .choices { grid-template-columns: 1fr; }
+.line-parts { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 1px solid var(--line); }
+.line-parts li { display: grid; grid-template-columns: minmax(6.5rem, auto) 1fr auto; gap: 0 .75rem; align-items: center; min-height: 48px; padding: .25rem 0; border-bottom: 1px solid var(--line); }
+.line-parts button { min-height: 44px; padding: .3rem .8rem; }
 .speed { scroll-margin-top: 6.5rem; }
 .speed .wide { width: 100%; min-height: 4.5rem; font-size: 1.1rem; }
 .speed h2:focus { outline: none; }

@@ -299,6 +299,20 @@ export const LOOKS = [
 ];
 
 /** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
+/** Whole lines to read: [where, line, question, answers (the right one first), meaning, its parts, what to know about the sound]. */
+export const LINES = [
+  ['En la cafetería', '카페라떼 두 잔 주세요.', '¿Qué pide el cliente?', ['Café con leche', 'Café americano', 'Limonada'], 'Dos cafés con leche, por favor.', [['카페라떼', 'café con leche (caffè latte)'], ['두 잔', 'dos tazas'], ['주세요', 'deme, por favor']]],
+  ['Un mensaje', '호텔 로비에서 만나요.', '¿Dónde quedan?', ['En el vestíbulo del hotel', 'En el bar del hotel', 'En una cafetería'], 'Nos vemos en el vestíbulo del hotel.', [['호텔', 'hotel'], ['로비에서', 'en el vestíbulo (del inglés lobby)'], ['만나요', 'nos vemos']]],
+  ['Plan de viaje', '마드리드에서 바르셀로나까지 버스로 가요.', '¿Qué viaje es?', ['De Madrid a Barcelona en autobús', 'De Madrid a Barcelona en taxi', 'De Málaga a Barcelona en autobús'], 'Voy de Madrid a Barcelona en autobús.', [['마드리드에서', 'desde Madrid'], ['바르셀로나까지', 'hasta Barcelona'], ['버스로', 'en autobús'], ['가요', 'voy']]],
+  ['En el metro', '이번 역은 명동, 명동역입니다.', '¿Qué estación es?', ['Myeongdong', 'Hongdae', 'Gangnam'], 'Próxima estación: Myeongdong.', [['이번 역은', 'esta estación'], ['명동', 'Myeongdong'], ['명동역', 'estación de Myeongdong'], ['입니다', 'es']], 'Verás 입니다 por todas partes. Se dice 임니다: delante de ㄴ, la ㅂ se convierte en m.'],
+  ['Una presentación', '카르멘은 멕시코 사람이에요.', '¿De dónde es Carmen?', ['De México', 'De Marruecos', 'De Mónaco'], 'Carmen es mexicana.', [['카르멘은', 'Carmen'], ['멕시코', 'México'], ['사람', 'persona'], ['이에요', 'es']]],
+  ['En la puerta de un restaurante', '오늘의 메뉴: 토마토 파스타', '¿Qué hay hoy?', ['Pasta con tomate', 'Pizza con tomate', 'Pasta con marisco'], 'Menú de hoy: pasta con tomate', [['오늘의', 'de hoy'], ['메뉴', 'menú'], ['토마토', 'tomate'], ['파스타', 'pasta']], 'La 의 de 오늘의 significa «de». Con ese significado casi todos la dicen como 에.'],
+  ['Partido de fútbol', '스페인 대 브라질, 2 대 1', '¿Quiénes juegan?', ['España y Brasil', 'España y Bolivia', 'Suecia y Brasil'], 'España contra Brasil, 2 a 1', [['스페인', 'España (del inglés Spain)'], ['대', 'contra; en el resultado, «a»'], ['브라질', 'Brasil']]],
+  ['En el hostal', '와이파이 비밀번호는 카운터에 있습니다.', '¿Qué te dan en el mostrador?', ['La contraseña del wifi', 'Un billete de autobús', 'Una toalla'], 'La contraseña del wifi está en el mostrador.', [['와이파이', 'wifi (se dice como en inglés: «uaifai»)'], ['비밀번호는', 'la contraseña'], ['카운터에', 'en el mostrador (del inglés counter)'], ['있습니다', 'está, hay']], 'Una ㅆ debajo suena como una ㅅ debajo: la lengua corta el aire.'],
+  ['En redes sociales', '주말에 제주에서 테니스를 쳤어요.', '¿A qué jugaron en Jeju?', ['Al tenis', 'Al golf', 'Al baloncesto'], 'El fin de semana jugué al tenis en Jeju.', [['주말에', 'el fin de semana'], ['제주에서', 'en Jeju'], ['테니스를', 'tenis'], ['쳤어요', 'jugué']]],
+  ['Lista de música', '친구하고 페루 음악을 들어요.', '¿Qué música escuchan?', ['Música de Perú', 'Música de Cuba', 'Música de Panamá'], 'Escucho música peruana con un amigo.', [['친구하고', 'con un amigo'], ['페루', 'Perú'], ['음악을', 'música'], ['들어요', 'escucho']]],
+];
+
 export const SCENES = [
   { name: 'Calle', thing: 'estos letreros', face: 'sign', intro: 'Buscas unos cuantos sitios. Todos los letreros son palabras que ya conoces.',
     items: [['버스', 'bus'], ['택시', 'taxi'], ['호텔', 'hotel'], ['카페', 'café'], ['클럽', 'club'], ['피자', 'pizza']] },

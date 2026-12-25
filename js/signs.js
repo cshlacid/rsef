@@ -81,5 +81,5 @@ export function signsPage() {
         h('p', {}, h('b', {}, ko(l.letter)), ' ', l.note),
         h('div', { className: 'looks' }, Object.keys(FACES).map((name) =>
           h('figure', {}, h('div', { className: 'look' }, inFace(l.sample, name)), h('figcaption', {}, T.signs.faces[name])))))))),
-    h('div', { className: 'row' }, h('a', { className: 'button primary', href: to('practice-faces') }, T.signs.practise)));
+    h('div', { className: 'row' }, h('a', { className: 'button primary', href: to('practice-faces') }, T.signs.practise), h('a', { className: 'button', href: to('lines') }, T.lines.link)));
 }

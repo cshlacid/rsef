@@ -95,7 +95,7 @@ location.href = home;
 await import('../js/app.js');
 const { LESSONS } = await import('../js/course.js');
 const out = {};
-for (const page of ['how', 'letters', 'practice', 'signs', 'keyboard', 'speak', 'speed', 'credits', ...LESSONS.map((l) => `lesson-${l.id}`)]) {
+for (const page of ['how', 'letters', 'practice', 'signs', 'keyboard', 'speak', 'speed', 'lines', 'credits', ...LESSONS.map((l) => `lesson-${l.id}`)]) {
   location.href = `${home}${page}/`;
   events.popstate();
   if (location.href !== `${home}${page}/`) throw new Error(`${page} is not a page of its own`);

@@ -17,6 +17,7 @@ export const T = {
     keyboard: 'Practise typing on the Korean keyboard – Hangul',
     speak: 'Say Korean words aloud and compare – Hangul',
     speed: 'Read Hangul faster',
+    lines: 'Read whole Korean lines – Hangul',
     carry: 'Your progress – Hangul',
   },
 
@@ -281,6 +282,15 @@ export const T = {
     looks: 'The same letter in different lettering', looksText: 'Signs, books and handwriting don’t draw letters the way a textbook does. Five letters cause most of the trouble.',
     practise: 'Practise reading them',
     faces: { serif: 'Books', sign: 'Shop signs', road: 'Road signs', round: 'Posters', pen: 'Handwriting', brush: 'Brush' },
+  },
+
+  lines: {
+    title: 'Read a whole line', link: 'Try whole lines', teaser: 'On a sign you read one word. Here are ten whole lines, such as a text message or a subway announcement.',
+    intro: 'You don’t need to know Korean. Each line holds names or words you will recognise once you have read them. Read it aloud, then answer.',
+    at: (n, all) => `Line ${n} of ${all}`, right: 'That’s right.', wrong: 'Not quite.', next: 'Next line', end: 'See how it went',
+    voices: 'There are no recordings of whole lines yet. The words with a button have one.',
+    score: (n, all) => `You understood ${n} of ${all} lines`, good: 'You read Korean writing, and it told you something. That is what the letters are for.',
+    missed: 'Lines you missed: ', more: 'Read the lines you missed aloud once more, slowly, block by block.', again: 'Read them again',
   },
 
   voices: {

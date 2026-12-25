@@ -279,6 +279,20 @@ export const LOOKS = [
 ];
 
 /** items: [Korean, what it says, small print]. `study` scenes show the meanings first. */
+/** Whole lines to read: [where, line, question, answers (the right one first), meaning, its parts, what to know about the sound]. */
+export const LINES = [
+  ['Café counter', '아이스 아메리카노 한 잔 주세요.', 'What does the customer order?', ['An iced americano', 'An iced café latte', 'A hot chocolate'], 'One iced americano, please.', [['아이스', 'iced'], ['아메리카노', 'americano'], ['한 잔', 'one cup'], ['주세요', 'please give me']]],
+  ['Text message', '호텔 로비에서 만나요.', 'Where do they meet?', ['In the hotel lobby', 'At the hotel bar', 'In a café'], 'Let’s meet in the hotel lobby.', [['호텔', 'hotel'], ['로비에서', 'in the lobby'], ['만나요', 'let’s meet']]],
+  ['Travel plan', '서울에서 부산까지 버스로 가요.', 'Which trip is it?', ['Seoul to Busan by bus', 'Seoul to Busan by taxi', 'Seoul to Incheon by bus'], 'I’m going from Seoul to Busan by bus.', [['서울에서', 'from Seoul'], ['부산까지', 'to Busan'], ['버스로', 'by bus'], ['가요', 'go']]],
+  ['On the subway', '이번 역은 명동, 명동역입니다.', 'Which stop is it?', ['Myeongdong', 'Hongdae', 'Gangnam'], 'This stop is Myeongdong, Myeongdong station.', [['이번 역은', 'this stop'], ['명동', 'Myeongdong'], ['명동역', 'Myeongdong station'], ['입니다', 'is']], 'You will read 입니다 everywhere. It is said 임니다: before ㄴ, the ㅂ turns into an m.'],
+  ['Meeting people', '마이클은 캐나다 사람이에요.', 'Where is Michael from?', ['Canada', 'Kenya', 'Australia'], 'Michael is Canadian.', [['마이클은', 'Michael'], ['캐나다', 'Canada'], ['사람', 'person'], ['이에요', 'is']]],
+  ['Outside a restaurant', '오늘의 메뉴: 치킨 샐러드', 'What is on today?', ['Chicken salad', 'Chicken sandwich', 'Tomato salad'], 'Today’s menu: chicken salad', [['오늘의', 'today’s'], ['메뉴', 'menu'], ['치킨', 'chicken'], ['샐러드', 'salad']], 'The 의 in 오늘의 means “of”. In this job most people say it like 에.'],
+  ['Guesthouse', '와이파이 비밀번호는 카운터에 있습니다.', 'What can you get at the counter?', ['The Wi-Fi password', 'A bus ticket', 'A towel'], 'The Wi-Fi password is at the counter.', [['와이파이', 'Wi-Fi'], ['비밀번호는', 'password'], ['카운터에', 'at the counter'], ['있습니다', 'there is']], 'A ㅆ underneath sounds like ㅅ underneath: the tongue stops the air.'],
+  ['Station board', '런던에서 파리까지 기차로 2시간', 'Which cities does the train connect?', ['London and Paris', 'London and Berlin', 'Lisbon and Paris'], 'London to Paris: 2 hours by train', [['런던에서', 'from London'], ['파리까지', 'to Paris'], ['기차로', 'by train'], ['2시간', '2 hours']]],
+  ['Concert poster', '콘서트 티켓은 인터넷에서 사세요.', 'Where are the tickets sold?', ['On the internet', 'At the supermarket', 'At the hotel'], 'Please buy your concert tickets on the internet.', [['콘서트', 'concert'], ['티켓은', 'ticket'], ['인터넷에서', 'on the internet'], ['사세요', 'please buy']]],
+  ['Social media', '주말에 제주에서 테니스를 쳤어요.', 'What did they play in Jeju?', ['Tennis', 'Golf', 'Table tennis'], 'I played tennis in Jeju at the weekend.', [['주말에', 'at the weekend'], ['제주에서', 'in Jeju'], ['테니스를', 'tennis'], ['쳤어요', 'played']]],
+];
+
 export const SCENES = [
   { name: 'Street', thing: 'these signs', face: 'sign', intro: 'You are looking for a few places. Every sign is a word you know from English.',
     items: [['버스', 'bus'], ['택시', 'taxi'], ['호텔', 'hotel'], ['카페', 'café'], ['마트', 'mart'], ['피자', 'pizza']] },

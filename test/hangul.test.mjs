@@ -11,6 +11,7 @@ import { sizes, worker } from '../tools/offline.mjs';
 import { COMMON } from '../tools/common-names.mjs';
 import { EDITIONS, exampleOf, modulesOf, pages, spellingsOf, wordsToWrite } from '../tools/pages.mjs';
 import { pickList, rate, verdict } from '../js/speed.js';
+import { recordedIn } from '../js/lines.js';
 import { chinese, english, japanese, listFrom, readingsFrom, spanish } from '../js/names.js';
 import * as ENGLISH from '../js/names.en.js';
 import { READINGS } from '../js/pinyin.js';
@@ -102,6 +103,11 @@ test('every edition has its own feedback form, with the finished lessons filled 
   assert.equal(url.pathname, `/forms/d/e/${FORMS.ja}/viewform`);
   assert.ok([...url.searchParams.values()].includes('1, 2, 5 / 16'));
   assert.ok(formLink('en', [], 14).includes('0+%2F+14'));
+});
+
+test('a part of a line plays only its own word', () => {
+  const some = { 서울: 1, 아이: 1, 사람: 1 };
+  assert.deepEqual(['서울에서', '아이스', '사람이에요', '사람', '가요'].map((x) => recordedIn(x, some)), ['서울', '', '사람', '사람', '']);
 });
 
 test('the reading-speed exercise puts accuracy before speed', () => {
@@ -417,7 +423,7 @@ for (const [lang, course] of Object.entries(COURSES))
 
 // ---------- each language edition ----------
 for (const [lang, course] of Object.entries(COURSES)) {
-  const { LESSONS, LETTERS, WORDS, knownAt, bottomsAt, CHART, FAMILIES, VOWEL_ROWS, GUESSES, LAB, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, LOAN_HINTS, CONTRASTS, CUES, SCENES, LOOKS, DOUBLE_BOTTOMS, wordsWith, EXTRA_WORDS, LISTEN_WORDS, T } = course;
+  const { LESSONS, LETTERS, WORDS, knownAt, bottomsAt, CHART, FAMILIES, VOWEL_ROWS, GUESSES, LAB, SAME_SOUND, STILL_DIFFERENT, SHARED_LETTER, LOAN_HINTS, CONTRASTS, CUES, SCENES, LINES, LOOKS, DOUBLE_BOTTOMS, wordsWith, EXTRA_WORDS, LISTEN_WORDS, T } = course;
   const last = LESSONS.length;
 
   test(`${lang}: typing the letters of any course word rebuilds it`, () => {
@@ -664,6 +670,22 @@ for (const [lang, course] of Object.entries(COURSES)) {
         }
     }
     for (const l of LOOKS) assert.ok(letters(l.sample).includes(l.letter), l.letter);
+  });
+
+  test(`${lang}: whole lines hold only what was taught, and each question has one answer`, () => {
+    const known = knownAt(last), bottoms = bottomsAt(last);
+    assert.equal(LINES.length, 10);
+    for (const [where, line, question, answers, means, parts, note = ''] of LINES) {
+      assert.ok(where && question && means, line);
+      assert.equal(new Set(answers).size, 3, line);
+      for (const b of line.match(/[가-힣]/g)) {
+        const [o, v, c] = split(b);
+        const told = c === 'ㅆ' && LINES.some(([, , , , , , n = '']) => n.includes('ㅆ')); // explained on the page itself
+        assert.ok(known.has(o) && known.has(v) && (!c || bottoms.has(c) || told), `${line}: ${b}`);
+      }
+      assert.ok(parts.every(([ko, meaning]) => line.includes(ko) && meaning), `${line}: parts`);
+      for (const w of note.match(/[가-힣]{2,}/g) ?? []) assert.ok(line.includes(w) || w === '임니다', `${line}: ${w}`);
+    }
   });
 
   test(`${lang}: double bottoms: each quiz has three different answers, and the right one keeps the letter that is said`, () => {

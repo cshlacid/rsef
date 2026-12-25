@@ -16,6 +16,7 @@ export const T = {
     keyboard: 'Practica con el teclado coreano – Hangul',
     speak: 'Di palabras coreanas en voz alta – Hangul',
     speed: 'Lee hangul más rápido',
+    lines: 'Lee frases en coreano – Hangul',
     carry: 'Tu progreso – Hangul',
   },
 
@@ -280,6 +281,15 @@ export const T = {
     looks: 'La misma letra con otros estilos', looksText: 'Los letreros, los libros y la escritura a mano no dibujan las letras como un libro de texto. Cinco letras causan casi todos los problemas.',
     practise: 'Practicar la lectura',
     faces: { serif: 'Libros', sign: 'Letreros de tienda', road: 'Señales', round: 'Carteles', pen: 'A mano', brush: 'Pincel' },
+  },
+
+  lines: {
+    title: 'Lee una frase entera', link: 'Leer frases enteras', teaser: 'En un letrero lees una palabra. Aquí tienes diez frases enteras, como un mensaje o un aviso del metro.',
+    intro: 'No hace falta saber coreano. En cada frase hay nombres o palabras que reconocerás al leerlos. Léela en voz alta y responde.',
+    at: (n, all) => `Frase ${n} de ${all}`, right: 'Correcto.', wrong: 'No es eso.', next: 'Siguiente frase', end: 'Ver el resultado',
+    voices: 'Todavía no hay grabaciones de frases enteras. Las palabras con botón sí tienen una.',
+    score: (n, all) => `Has entendido ${n} de ${all} frases`, good: 'Has leído un texto coreano y te ha dicho algo. Para eso sirven las letras.',
+    missed: 'Frases que fallaste: ', more: 'Vuelve a leer en voz alta las frases que fallaste, despacio, bloque a bloque.', again: 'Leerlas otra vez',
   },
 
   voices: {

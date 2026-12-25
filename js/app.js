@@ -17,6 +17,7 @@ import { startAnalytics, countPage, count, analyticsNote } from './analytics.js'
 import { feedbackCard, feedbackNote } from './feedback.js';
 import { keyboardPage } from './keyboard.js';
 import { speakPage } from './speak.js';
+import { linesPage } from './lines.js';
 import { speedPage } from './speed.js';
 import { installBox } from './install.js';
 import { keepLesson, offlineBox, startOffline } from './offline.js';
@@ -151,6 +152,7 @@ function lessonDone(result) {
       !LESSONS[id] && h('button', { className: shaky ? '' : 'primary', onclick: check }, T.check.start),
       on, !shaky && again,
       h('a', { className: 'button', href: to('speak') }, T.speak.after),
+      !LESSONS[id] && h('a', { className: 'button', href: to('lines') }, T.lines.link),
       !LESSONS[id] && h('a', { className: 'button', href: to('speed') }, T.speed.link),
       h('button', { onclick: () => lesson(l) }, T.lesson.again),
       h('a', { className: 'button', href: to('lessons') }, T.lesson.all)),
@@ -204,6 +206,7 @@ function checkDone(result) {
     h('div', { className: 'row' },
       wrong.length > 0 && h('button', { className: 'primary', onclick: () => begin('again', againPlan(wrong, id), { id }) }, T.lesson.missed(wrong.length)),
       h('a', { className: `button${wrong.length ? '' : ' primary'}`, href: to('signs') }, T.signs.title),
+      h('a', { className: 'button', href: to('lines') }, T.lines.link),
       h('a', { className: 'button', href: to('lessons') }, T.lesson.all)));
 }
 
@@ -356,6 +359,10 @@ function practicePage(problem) {
       h('p', {}, T.check.text),
       h('button', { onclick: check }, T.check.start)),
     h('section', { className: 'rule' },
+      h('h2', {}, T.lines.title),
+      h('p', {}, T.lines.teaser),
+      h('a', { className: 'button', href: to('lines') }, T.lines.link)),
+    h('section', { className: 'rule' },
       h('h2', {}, T.name.title),
       h('p', {}, T.name.teaser),
       h('a', { className: 'button', href: to('name') }, T.name.link)),
@@ -379,7 +386,7 @@ function practicePage(problem) {
 
 // ---------- menu and routing ----------
 /** Pages that aren't in the menu, with the menu entry they belong to. */
-const MORE = { speak: ['practice', speakPage], speed: ['practice', speedPage], keyboard: ['practice', keyboardPage], progress: ['lessons', carryPage], credits: ['', creditsPage] };
+const MORE = { speak: ['practice', speakPage], speed: ['practice', speedPage], lines: ['practice', linesPage], keyboard: ['practice', keyboardPage], progress: ['lessons', carryPage], credits: ['', creditsPage] };
 const PAGES = {
   lessons: [T.menu.lessons, lessonsPage],
   how: [T.menu.how, () => howPage(letterRows)],
