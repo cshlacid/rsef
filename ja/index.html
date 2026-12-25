@@ -109,7 +109,8 @@ try {
 </ol>
 <p><a href="chart/">全40文字の一覧表（印刷できます）</a><br><a href="write/">書き取り練習シート（印刷できます）</a><br><a href="name/">自分の名前をハングルで</a></p>
 </div>
-<!-- to here --><noscript>このサイトを使うにはJavaScriptを有効にしてください。</noscript></main>
+<!-- to here --><noscript>このサイトを使うにはJavaScriptを有効にしてください。</noscript><p id="stuck" role="alert" hidden>ページを開始できませんでした。<a href="">もう一度読み込む</a>か、だめならブラウザーを更新してください。</p></main>
+<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>
 <script type="module" src="../js/app.js"></script>
 </body>
 </html>

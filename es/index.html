@@ -109,7 +109,8 @@ try {
 </ol>
 <p><a href="chart/">Las 40 letras en una página, para imprimir</a><br><a href="write/">Hojas de escritura para imprimir</a><br><a href="name/">Tu nombre en hangul</a></p>
 </div>
-<!-- to here --><noscript>Este curso necesita JavaScript.</noscript></main>
+<!-- to here --><noscript>Este curso necesita JavaScript.</noscript><p id="stuck" role="alert" hidden>Esta página no ha arrancado. <a href="">Cárgala otra vez</a>. Si no funciona, actualiza el navegador.</p></main>
+<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>
 <script type="module" src="../js/app.js"></script>
 </body>
 </html>

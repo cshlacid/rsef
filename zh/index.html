@@ -109,7 +109,8 @@ try {
 </ol>
 <p><a href="chart/">一页看完40个字母（可打印）</a><br><a href="write/">书写练习纸（可打印）</a><br><a href="name/">用韩文写你的名字</a></p>
 </div>
-<!-- to here --><noscript>请启用 JavaScript 后使用本网站。</noscript></main>
+<!-- to here --><noscript>请启用 JavaScript 后使用本网站。</noscript><p id="stuck" role="alert" hidden>页面没能启动。请<a href="">重新加载</a>；如果还不行，请更新浏览器。</p></main>
+<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>
 <script type="module" src="../js/app.js"></script>
 </body>
 </html>

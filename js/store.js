@@ -34,6 +34,13 @@ function load() {
   return { done: {}, cards: {}, split: true };
 }
 const state = load();
+// The site may be open in a second tab. What was learned there must not be overwritten from here.
+const readAgain = () => {
+  for (const part of Object.keys(state)) delete state[part];
+  Object.assign(state, load());
+};
+globalThis.window?.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) readAgain(); });
+globalThis.window?.addEventListener('pageshow', (e) => { if (e.persisted) readAgain(); }); // the Back button woke up an old page
 const save = () => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));

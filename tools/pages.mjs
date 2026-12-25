@@ -134,6 +134,14 @@ export function modulesOf(entry, lang, seen = new Set()) {
   return seen;
 }
 const NOSCRIPT = { en: 'This course needs JavaScript.', es: 'Este curso necesita JavaScript.', ja: 'このサイトを使うにはJavaScriptを有効にしてください。', zh: '请启用 JavaScript 后使用本网站。' };
+/** Shown when the code can't be loaded or the browser is too old for it. The page that starts takes it away. */
+const STUCK = {
+  en: 'This page didn’t start. <a href="">Load it again</a>. If that doesn’t help, update your browser.',
+  es: 'Esta página no ha arrancado. <a href="">Cárgala otra vez</a>. Si no funciona, actualiza el navegador.',
+  ja: 'ページを開始できませんでした。<a href="">もう一度読み込む</a>か、だめならブラウザーを更新してください。',
+  zh: '页面没能启动。请<a href="">重新加载</a>；如果还不行，请更新浏览器。',
+};
+const WATCH = `<script>['error', 'unhandledrejection'].forEach(function (e) { addEventListener(e, function () { var p = document.getElementById('stuck'); if (p) p.hidden = false; }, true); });</script>`;
 
 /** At low priority: the styles, and with them the first thing to read, come before the code. */
 const preload = (files, up) => [...files].map((f) => `<link rel="modulepreload" fetchpriority="low" href="${up}js/${f}">`).join('\n');
@@ -153,7 +161,7 @@ const OWN = {
 const SITES = {
   script: 'app.js', css: ['fonts.css', 'style.css'],
   open: () => '<main id="app" tabindex="-1">',
-  close: (T, lang) => `<noscript><p>${NOSCRIPT[lang]}</p></noscript>\n`,
+  close: (T, lang) => `<noscript><p>${NOSCRIPT[lang]}</p></noscript><p id="stuck" role="alert" hidden>${STUCK[lang]}</p>\n`,
   files: (page, lang) => modulesOf('app.js', lang),
 };
 
@@ -193,6 +201,7 @@ ${header(lang, T, '../', here, (path) => `${up}${path}${twins ? `${page}/` : ''}
 ${kind.open(page)}
 ${main}
 ${kind.close(T, lang)}</main>
+${WATCH}
 <script type="module" src="${up}js/${kind.script}"></script>
 </body>
 </html>

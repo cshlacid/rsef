@@ -394,3 +394,6 @@ button.link { min-height: 0; padding: .3rem 0; border: 0; background: none; text
   .kbd button { font-size: 20px; }
   .kbd small { font-size: 12px; }
 }
+
+#stuck { position: sticky; bottom: 0; margin: 1rem 0 0; padding: .9rem 1rem; background: var(--surface); border: 2px solid var(--red); border-radius: 10px; }
+#stuck[hidden] { display: none; }
